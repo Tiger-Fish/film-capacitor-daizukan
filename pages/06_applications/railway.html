@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="鉄道用フィルムコンデンサを解説。新幹線・在来線のインバータフィルタ用コンデンサ、電圧クラス・規格の違い、DCリンク・スナバ・フィルタ回路での役割と指月電機・TDKなど代表製品。">
+  <title>鉄道用コンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <a class="sidebar-item" href="motor_running.html"><span class="item-num">06-9</span>家電モーターランニング</a>
+      <a class="sidebar-item active" href="railway.html"><span class="item-num">06-10</span>鉄道用</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">鉄道用コンデンサ</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-10</div>
+        <h1>鉄道用コンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Railway Traction Capacitors</small></h1>
+        <p class="hero-desc">新幹線・在来線の主回路インバータから補助電源装置まで、鉄道車両に搭載されるフィルムコンデンサを解説。架線電圧・電流方式の違いによる設計要件、DCリンク・フィルタ・スナバ各回路での役割を詳述します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">鉄道</span><span class="tag">新幹線</span><span class="tag">在来線</span>
+          <span class="tag">DCリンク</span><span class="tag">インバータ</span><span class="tag">フィルタコンデンサ</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="railway-power-system">鉄道の電力供給方式と電圧クラス</h2>
+        <p>
+          日本の鉄道は架線から供給される電力方式によって大きく2系統に分かれます。
+          コンデンサの設計要件（定格電圧・容量・サージ耐量）は電力方式と密接に関係します。
+        </p>
+
+        <!-- SVG: 鉄道電圧比較図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="580" height="230" viewBox="0 0 580 230" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="290" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">日本の鉄道電力方式と主な路線</text>
+            <!-- 新幹線列 -->
+            <rect x="30" y="40" width="240" height="80" rx="8" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="150" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6fa5">新幹線</text>
+            <text x="150" y="82" text-anchor="middle" font-size="11" fill="#333">架線電圧：AC 25 kV（50/60Hz）</text>
+            <text x="150" y="97" text-anchor="middle" font-size="10" fill="#555">東海道・山陽・東北・北海道など</text>
+            <text x="150" y="112" text-anchor="middle" font-size="10" fill="#555">整流後DC：約 3000〜3500 V</text>
+            <!-- 在来線列 -->
+            <rect x="310" y="40" width="240" height="140" rx="8" fill="#f5e8d5" stroke="#e67e22" stroke-width="2"/>
+            <text x="430" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">在来線</text>
+            <!-- DC 1500V -->
+            <rect x="320" y="75" width="105" height="55" rx="5" fill="#fdf2e4" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="372" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">DC 1500V</text>
+            <text x="372" y="108" text-anchor="middle" font-size="9" fill="#555">東海道・山手線</text>
+            <text x="372" y="120" text-anchor="middle" font-size="9" fill="#555">阪急・地下鉄など</text>
+            <!-- AC 20kV -->
+            <rect x="435" y="75" width="105" height="55" rx="5" fill="#fdf2e4" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="487" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">AC 20 kV</text>
+            <text x="487" y="108" text-anchor="middle" font-size="9" fill="#555">信越・東北在来線</text>
+            <text x="487" y="120" text-anchor="middle" font-size="9" fill="#555">北陸・九州（在来）</text>
+            <!-- その他 -->
+            <rect x="320" y="138" width="220" height="32" rx="5" fill="#f0f0f0" stroke="#999" stroke-width="1"/>
+            <text x="430" y="158" text-anchor="middle" font-size="10" fill="#555">路面電車・ケーブルカー：DC 600V / DC 750V</text>
+            <!-- 矢印ラベル -->
+            <text x="150" y="145" text-anchor="middle" font-size="10" fill="#555" font-style="italic">コンデンサ定格：DC 3000〜4500V 級</text>
+            <text x="430" y="190" text-anchor="middle" font-size="10" fill="#555" font-style="italic">コンデンサ定格：DC 1800〜2800V 級（DC 1500V 系）</text>
+            <text x="290" y="215" text-anchor="middle" font-size="10" fill="#888">※整流後DCバス電圧に対し 1.1〜1.5 倍の定格電圧品を選定</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">日本の鉄道電力方式。整流後の DC バス電圧によりコンデンサの定格が決まる</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>路線種別</th><th>架線電圧</th><th>整流後DC電圧（目安）</th><th>コンデンサ定格電圧（目安）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>新幹線</strong></td><td>AC 25 kV（50/60 Hz）</td><td>DC 3000〜3500 V</td><td>DC 3600〜4500 V</td></tr>
+            <tr><td><strong>在来線（直流電化）</strong></td><td>DC 1500 V</td><td>DC 1500〜1800 V</td><td>DC 1800〜2800 V</td></tr>
+            <tr><td><strong>在来線（交流電化）</strong></td><td>AC 20 kV（50/60 Hz）</td><td>DC 2200〜2800 V</td><td>DC 3000〜3600 V</td></tr>
+            <tr><td><strong>路面電車・地下鉄</strong></td><td>DC 600 / 750 V</td><td>DC 750〜900 V</td><td>DC 900〜1500 V</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="circuit-applications">車両内コンデンサの用途</h2>
+
+        <h3 id="dc-link">主回路 DC リンクコンデンサ</h3>
+        <p>
+          鉄道車両の主回路は「パンタグラフ → 変圧器（交流車）または直流フィルタ → コンバータ → DC バス → インバータ → 主電動機」の構成です。
+          <strong>DC リンクコンデンサ</strong>はインバータ直前の DC バスに並列接続され、
+          スイッチング電流の平滑と電圧スパイク吸収を担います。
+        </p>
+        <p>
+          車両用途では容量は数百〜数千 µF に及び、単一の素子ではなく
+          <strong>複数の高耐圧フィルムコンデンサ素子を直並列</strong>に接続して設計されます。
+          要求される耐振動・耐衝撃性能は車載（EV）よりさらに厳しく、
+          JIS E 4031（鉄道車両用電気品振動試験）への適合が求められます。
+        </p>
+
+        <!-- SVG: 鉄道主回路ブロック図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="620" height="170" viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="310" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">鉄道主回路構成（交流電化車両の例）</text>
+            <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#555"/></marker></defs>
+            <!-- パンタグラフ -->
+            <polygon points="30,60 50,90 10,90" fill="none" stroke="#555" stroke-width="2"/>
+            <line x1="30" y1="90" x2="30" y2="120" stroke="#555" stroke-width="2"/>
+            <text x="30" y="140" text-anchor="middle" font-size="9" fill="#555">パンタグラフ</text>
+            <text x="30" y="153" text-anchor="middle" font-size="9" fill="#555">AC 25kV</text>
+            <!-- 変圧器 -->
+            <line x1="50" y1="75" x2="90" y2="75" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="90" y="55" width="70" height="40" rx="5" fill="#e8f4fd" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="125" y="79" text-anchor="middle" font-size="10" fill="#4a6fa5" font-weight="bold">変圧器</text>
+            <!-- コンバータ -->
+            <line x1="160" y1="75" x2="195" y2="75" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="195" y="55" width="70" height="40" rx="5" fill="#e8f4fd" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="230" y="72" text-anchor="middle" font-size="10" fill="#4a6fa5" font-weight="bold">AC/DC</text>
+            <text x="230" y="84" text-anchor="middle" font-size="10" fill="#4a6fa5">コンバータ</text>
+            <!-- DCフィルタ -->
+            <line x1="265" y1="75" x2="300" y2="75" stroke="#e74c3c" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="300" y="55" width="80" height="40" rx="5" fill="#fde8cc" stroke="#e67e22" stroke-width="2"/>
+            <text x="340" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">DC フィルタ</text>
+            <text x="340" y="86" text-anchor="middle" font-size="10" fill="#e67e22">L + C（フィルム）</text>
+            <!-- インバータ -->
+            <line x1="380" y1="75" x2="415" y2="75" stroke="#e74c3c" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="415" y="55" width="70" height="40" rx="5" fill="#dce8f5" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="450" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a6fa5">インバータ</text>
+            <text x="450" y="84" text-anchor="middle" font-size="10" fill="#555">IGBT/SiC</text>
+            <!-- モーター -->
+            <line x1="485" y1="75" x2="520" y2="75" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+            <ellipse cx="560" cy="75" rx="40" ry="28" fill="#f5d5e8" stroke="#9b59b6" stroke-width="1.5"/>
+            <text x="560" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b59b6">主電動機</text>
+            <text x="560" y="84" text-anchor="middle" font-size="9" fill="#9b59b6">（誘導/PM）</text>
+            <!-- DCリンク矢印 -->
+            <line x1="340" y1="95" x2="340" y2="125" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="340" y="142" text-anchor="middle" font-size="9" fill="#e67e22">DCリンクコンデンサ</text>
+            <text x="340" y="155" text-anchor="middle" font-size="9" fill="#e67e22">（フィルムコンデンサ）</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">交流電化車両の主回路構成。DC フィルタ部とインバータ入力部にフィルムコンデンサが必須</figcaption>
+        </figure>
+
+        <h3 id="filter">DC フィルタコンデンサ</h3>
+        <p>
+          直流電化区間では架線からの DC 1500V を直接インバータに供給しますが、
+          架線電圧には高調波・サージが重畳します。
+          <strong>DC フィルタ</strong>（リアクトル L + フィルムコンデンサ C）でこれを除去してから
+          インバータに供給します。
+        </p>
+        <p>
+          フィルタコンデンサには高いサージ電圧耐量と長期の AC リプル重畳耐性が求められます。
+          DC 1500V 区間では定格 DC 1800〜2500V 品が一般的に使われ、
+          自己回復性（セルフヒーリング）を持つ MKP フィルムが標準的です。
+        </p>
+
+        <h3 id="snubber">スナバコンデンサ</h3>
+        <p>
+          主回路 IGBT/GCT のスイッチングサージを吸収する<strong>スナバコンデンサ</strong>にも
+          フィルムコンデンサが使われます。
+          パルス電流が大電流（数十〜数百 A）・高 dV/dt で繰り返し印加されるため、
+          低 ESR・低 ESL・高パルス耐量が必要です。
+        </p>
+
+        <h3 id="auxiliary">補助電源装置（SIV）</h3>
+        <p>
+          客室照明・空調・制御電源を供給する<strong>静止形インバータ（SIV）</strong>にも
+          DC リンクコンデンサが使われます。
+          SIV は主回路より小容量（数十〜百数十 kVA）ですが、
+          民生用インバータより高い信頼性・長寿命が求められます。
+        </p>
+
+        <h2 id="voltage-comparison">新幹線と在来線の設計の違い</h2>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>在来線（DC 1500V）</th><th>新幹線（AC 25kV）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DC バス電圧</td><td>1500〜1800 V</td><td>3000〜3500 V</td></tr>
+            <tr><td>コンデンサ定格電圧</td><td>DC 1800〜2800 V</td><td>DC 3600〜4500 V</td></tr>
+            <tr><td>容量（DCリンク）</td><td>数百〜2000 µF</td><td>数十〜数百 µF（高電圧化で縮小）</td></tr>
+            <tr><td>サージ電圧</td><td>定格の 1.5〜2 倍</td><td>定格の 1.3〜1.5 倍</td></tr>
+            <tr><td>耐振動</td><td>JIS E 4031 Lv.2</td><td>JIS E 4031 Lv.2〜3</td></tr>
+            <tr><td>使用環境温度</td><td>−30°C〜+70°C</td><td>−30°C〜+70°C</td></tr>
+            <tr><td>設計寿命</td><td>30〜40 年（車体寿命に合わせる）</td><td>30〜40 年</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">鉄道用コンデンサの特殊要件</div>
+          <p>
+            鉄道車両のコンデンサは民生・産業用と比較して以下の点が特殊です：<br>
+            <strong>① 超長寿命設計</strong> — 車体寿命（30〜40 年）に合わせた設計が必要。
+            定期的な絶縁検査やコンデンサ容量測定が保守で実施される。<br>
+            <strong>② 振動・衝撃耐性</strong> — JIS E 4031 に基づく厳格な振動試験適合が必要。
+            レール継ぎ目・ポイント通過時の衝撃に耐える機械強度が求められる。<br>
+            <strong>③ 難燃性</strong> — 車両内火災防止のため外装材・充填材の難燃規格（JIS E 7105等）への適合が必要。<br>
+            <strong>④ トレーサビリティ</strong> — 鉄道事業者向け製品は製造ロット・試験成績書の完全な記録保持が必要。
+          </p>
+        </div>
+
+        <h2 id="shinkansen-detail">新幹線用コンデンサの詳細</h2>
+        <p>
+          東海道新幹線（N700系）・東北新幹線（E5系）などの最新車両は
+          <strong>SiC-MOSFET（またはハイブリッド IGBT）</strong>を主回路に採用し始めており、
+          スイッチング速度の高速化に伴い低 ESL コンデンサへの需要が高まっています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>新幹線車両</th><th>使用素子</th><th>DC バス電圧</th><th>コンデンサ容量（推定）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>700 系（引退済）</td><td>IGBT（2.5 kV 級）</td><td>約 2800 V</td><td>数百 µF × 直並列</td></tr>
+            <tr><td>N700 系・N700S</td><td>SiC-MOSFET（3.3 kV 級）</td><td>約 2800〜3000 V</td><td>低 ESL 品に切替進む</td></tr>
+            <tr><td>E5 系・E7 系</td><td>IGBT（2.5〜3.3 kV 級）</td><td>約 2800 V</td><td>フィルムコンデンサ標準採用</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="dc-railways">在来線（DC 1500V）の詳細</h2>
+        <p>
+          JR 東日本 E235 系・E233 系などの在来線電車では
+          主回路 IGBT インバータの DC リンクコンデンサとして
+          <strong>DC 2000〜2500V 定格のフィルムコンデンサ</strong>が標準的に使われます。
+          架線電圧が 1500V であっても、
+          回生制動や架線電圧変動によって実際の DC バス電圧は 1700〜1800V に達することがあるため、
+          十分なマージンが必要です。
+        </p>
+
+        <h2 id="manufacturers">代表的なメーカーと製品</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>主な製品</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>指月電機製作所</strong></td>
+              <td>SH シリーズ（高耐圧 DC リンク）</td>
+              <td>国内鉄道用の豊富な実績。大型パワエレ向け DCリンク・スナバ特化。鉄道・車載分野で長期供給体制</td>
+            </tr>
+            <tr>
+              <td><strong>TDK（EPCOS）</strong></td>
+              <td>B25670（Rail シリーズ）</td>
+              <td>鉄道向け高信頼品。高耐圧・高リプル耐量・振動規格対応</td>
+            </tr>
+            <tr>
+              <td><strong>Vishay</strong></td>
+              <td>MKP1848 HV Rail</td>
+              <td>2000〜4500V 定格。超低 ESL・バスバー対応設計</td>
+            </tr>
+            <tr>
+              <td><strong>Cornell Dubilier</strong></td>
+              <td>975D / SCD Rail Grade</td>
+              <td>超低 ESL（&lt;10 nH）・SiC 次世代対応・高パルス耐量</td>
+            </tr>
+            <tr>
+              <td><strong>Electronicon</strong></td>
+              <td>E62 / E50 シリーズ</td>
+              <td>ドイツ製大型電力用。欧州鉄道（ICE・TGV 系）への採用実績</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">鉄道用コンデンサの調達・保守</div>
+          <p>
+            鉄道車両の保守部品として長期（20〜30 年）供給が求められるため、
+            メーカーへの長期供給契約（LTB: Last Time Buy）や
+            製造終了予告（YTEOL）情報の管理が重要です。<br>
+            また、コンデンサの<strong>定期絶縁測定</strong>（絶縁抵抗・tanδ 測定）を
+            車両の定期検査（全検・重検）に組み込む事業者も多く、
+            測定値の推移を追跡して予防保全に活用しています。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="motor_running.html" class="prev">← 家電モーターランニング</a>
+        <a href="../07_manufacturers/overview.html" class="next">メーカー概要 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

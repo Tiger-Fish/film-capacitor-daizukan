@@ -550,9 +550,16 @@ tbody tr:hover { background: rgba(0,119,204,0.05); }
 }
 
 .card-header {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: var(--text-inverse);
   padding: 20px 24px;
+}
+
+.card-header strong,
+.card-header h1,
+.card-header h2,
+.card-header h3 {
+  color: inherit;
 }
 
 .card-body { padding: 20px 24px; }
@@ -814,7 +821,9 @@ pre code {
 /* ============================================================
    検索結果
    ============================================================ */
-#search-results {
+#search-results,
+#header-search-results,
+#hero-search-results {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -829,7 +838,9 @@ pre code {
   display: none;
 }
 
-#search-results.visible { display: block; }
+#search-results.visible,
+#header-search-results.visible,
+#hero-search-results.visible { display: block; }
 
 .search-result-item {
   padding: 12px 16px;

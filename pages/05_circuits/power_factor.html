@@ -174,10 +174,10 @@
           </p>
         </div>
 
-        <h2 id="capacitor-type">力率改善用コンデンサの特徴</h2>
+        <h2 id="lv-capacitor">低圧系（200V/400V系）進相コンデンサ</h2>
         <p>
-          力率改善用（進相コンデンサ）は常時 AC 電圧が印加される<strong>AC 定格品</strong>で、
-          一般の DC 定格フィルムコンデンサとは異なる設計が必要です。
+          工場・ビルの低圧受電設備（AC 200〜480 V）に設置する進相コンデンサです。
+          適用規格は <strong>IEC 60831</strong>（低圧電力用コンデンサ）です。
         </p>
         <table>
           <thead>
@@ -192,6 +192,148 @@
             <tr><td>誘電体</td><td>PP（MKP）が標準。低 tanδ・長寿命</td></tr>
           </tbody>
         </table>
+
+        <h3 id="lv-wiring">低圧コンデンサの結線方式</h3>
+        <p>
+          低圧進相コンデンサは通常<strong>デルタ（△）結線</strong>で接続されます。
+          デルタ結線では単相コンデンサに線間電圧が直接印加されるため、
+          スター結線と比べて同じ系統電圧でも各素子への印加電圧が√3 倍高くなります。
+          その分、同一補償容量 Qc を得るのに必要な静電容量は 1/3 で済み、
+          小型・低コストな素子で実現できます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>結線方式</th><th>素子印加電圧</th><th>必要静電容量</th><th>特徴</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>デルタ（△）</strong></td>
+              <td>線間電圧 V<sub>L</sub></td>
+              <td>Q<sub>c</sub> / (2πf · V<sub>L</sub>²) × 1/3</td>
+              <td>低圧で一般的。コンパクト。素子間短絡時に系統に影響</td>
+            </tr>
+            <tr>
+              <td><strong>スター（Y）</strong></td>
+              <td>相電圧 V<sub>L</sub>/√3</td>
+              <td>Q<sub>c</sub> / (2πf · V<sub>L</sub>²) × 1</td>
+              <td>素子絶縁が容易。高圧系で主流。不平衡時に中性点電位上昇</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="hv-capacitor">高圧系（3300V/6600V系）電力用コンデンサ</h2>
+        <p>
+          大工場・変電所の高圧受電設備（3.3 kV / 6.6 kV）に設置する大容量コンデンサバンクです。
+          適用規格は <strong>IEC 60871</strong>（高圧電力用コンデンサ）です。
+          数十 kvar 〜 数 Mvar の補償容量を、多数の素子を直並列に組み合わせて実現します。
+        </p>
+
+        <!-- SVG: 高圧コンデンサバンク -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="500" height="240" viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="250" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">高圧コンデンサバンク（スター結線 例）</text>
+            <!-- 三相ライン -->
+            <line x1="50" y1="50" x2="130" y2="50" stroke="#e74c3c" stroke-width="2.5"/>
+            <line x1="50" y1="120" x2="130" y2="120" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="50" y1="190" x2="130" y2="190" stroke="#3498db" stroke-width="2.5"/>
+            <text x="30" y="54" font-size="11" fill="#e74c3c" font-weight="bold">R相</text>
+            <text x="30" y="124" font-size="11" fill="#27ae60" font-weight="bold">S相</text>
+            <text x="30" y="194" font-size="11" fill="#3498db" font-weight="bold">T相</text>
+            <!-- 直列リアクトル -->
+            <rect x="130" y="38" width="40" height="24" rx="4" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <text x="150" y="54" text-anchor="middle" font-size="9" fill="#9b59b6">SR 6%</text>
+            <rect x="130" y="108" width="40" height="24" rx="4" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <text x="150" y="124" text-anchor="middle" font-size="9" fill="#9b59b6">SR 6%</text>
+            <rect x="130" y="178" width="40" height="24" rx="4" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <text x="150" y="194" text-anchor="middle" font-size="9" fill="#9b59b6">SR 6%</text>
+            <!-- コンデンサ素子（Y結線） -->
+            <line x1="170" y1="50" x2="280" y2="50" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="170" y1="120" x2="280" y2="120" stroke="#27ae60" stroke-width="1.5"/>
+            <line x1="170" y1="190" x2="280" y2="190" stroke="#3498db" stroke-width="1.5"/>
+            <!-- コンデンサ記号（3個並列を直列2段） -->
+            <g transform="translate(280,50)">
+              <line x1="0" y1="0" x2="0" y2="70" stroke="#555" stroke-width="1.5"/>
+              <rect x="-18" y="20" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+              <rect x="-18" y="38" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+              <text x="25" y="35" font-size="9" fill="#555">×n 直列</text>
+            </g>
+            <g transform="translate(280,120)">
+              <line x1="0" y1="0" x2="0" y2="70" stroke="#555" stroke-width="1.5"/>
+              <rect x="-18" y="20" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+              <rect x="-18" y="38" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+            </g>
+            <g transform="translate(280,190)">
+              <line x1="0" y1="0" x2="0" y2="44" stroke="#555" stroke-width="1.5"/>
+              <rect x="-18" y="10" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+              <rect x="-18" y="28" width="36" height="12" rx="2" fill="#4a9eff" opacity="0.7"/>
+            </g>
+            <!-- 中性点 -->
+            <line x1="280" y1="120" x2="280" y2="234" stroke="#555" stroke-width="1.5"/>
+            <line x1="280" y1="50" x2="280" y2="50" stroke="#555" stroke-width="1.5"/>
+            <line x1="280" y1="234" x2="340" y2="234" stroke="#555" stroke-width="1.5"/>
+            <text x="350" y="238" font-size="10" fill="#555">中性点（N）</text>
+            <!-- ラベル -->
+            <text x="250" y="228" text-anchor="middle" font-size="10" fill="#555">※各相：複数素子を直並列接続</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">高圧コンデンサバンクの典型構成（6% 直列リアクトル付きスター結線）</figcaption>
+        </figure>
+
+        <h3 id="hv-wiring">高圧コンデンサの結線方式</h3>
+        <p>
+          高圧コンデンサバンクでは素子の絶縁管理が容易な<strong>スター（Y）結線</strong>が主流です。
+          中性点を接地または絶縁することで、不平衡保護リレーの整定が容易になります。
+        </p>
+        <table>
+          <thead>
+            <tr><th>電圧クラス</th><th>標準結線</th><th>1素子定格電圧</th><th>直列段数の目安</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3300 V 系</strong></td>
+              <td>スター（Y）</td>
+              <td>AC 415〜660 V</td>
+              <td>3〜5 直列</td>
+            </tr>
+            <tr>
+              <td><strong>6600 V 系</strong></td>
+              <td>スター（Y）</td>
+              <td>AC 415〜660 V</td>
+              <td>6〜10 直列</td>
+            </tr>
+            <tr>
+              <td><strong>66〜154 kV 系</strong></td>
+              <td>スター（Y）複数バンク</td>
+              <td>AC 415〜660 V</td>
+              <td>多数直並列（H ブリッジ保護）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr><th>項目</th><th>低圧（IEC 60831）</th><th>高圧（IEC 60871）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>電圧範囲</td><td>AC 100〜1000 V</td><td>AC 1 kV 超</td></tr>
+            <tr><td>容量許容差</td><td>−5〜+10%</td><td>0〜+10%</td></tr>
+            <tr><td>過電圧耐量</td><td>1.1 倍連続</td><td>1.1 倍連続・1.2 倍 5 min</td></tr>
+            <tr><td>過電流耐量</td><td>定格の 1.3 倍</td><td>定格の 1.3 倍</td></tr>
+            <tr><td>tanδ</td><td>≤ 0.002</td><td>≤ 0.0008（より厳格）</td></tr>
+            <tr><td>保護方式</td><td>内蔵ヒューズ / 外部ヒューズ</td><td>内蔵ヒューズ + 不平衡保護リレー</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">国内主要メーカー（高圧・低圧電力用コンデンサ）</div>
+          <p>
+            <strong>Nichicon（ニチコン）</strong> — 低圧電力用コンデンサ（AC フィルタ・進相コンデンサ）で国内トップシェア。
+            ECQ シリーズほか、低圧補償ユニット製品も展開。<br>
+            <strong>日新電機</strong> — 高圧・特別高圧の電力用コンデンサバンク・SVR・SVC を手掛ける専業メーカー。
+            変電所向け大容量バンクの設計・施工実績が豊富。<br>
+            <strong>指月電機製作所</strong> — 高耐圧・大容量の DCリンクおよびパワエレ向けコンデンサで実績。
+            鉄道・車載用を中心に大型スナバ・進相コンデンサも製造。
+          </p>
+        </div>
 
       </article>
 

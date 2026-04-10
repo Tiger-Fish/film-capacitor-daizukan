@@ -28,6 +28,8 @@
       <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
       <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
       <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <a class="sidebar-item" href="motor_running.html"><span class="item-num">06-9</span>家電モーターランニング</a>
+      <a class="sidebar-item" href="railway.html"><span class="item-num">06-10</span>鉄道用</a>
       <div class="sidebar-section-title">ツール・参考</div>
       <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
     </nav>
@@ -169,6 +171,178 @@
             <tr><td>Cornell Dubilier</td><td>975D / SCD Series</td><td>超低 ESL（&lt;10 nH）・SiC 最適化</td></tr>
           </tbody>
         </table>
+
+        <h2 id="market-growth">市場成長と将来展望</h2>
+        <p>
+          EV/HEV インバータ用フィルムコンデンサは、フィルムコンデンサ市場全体の中で
+          最も急成長しているセグメントです。
+          世界のEV販売台数は 2020 年の約 300 万台から 2030 年には 3,000 万台超が見込まれており、
+          それに伴いDCリンクコンデンサの需要も 10 倍規模へ拡大すると予測されています。
+        </p>
+
+        <!-- SVG: EV市場成長 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="540" height="220" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="270" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">世界EV販売台数と車載コンデンサ市場（推計）</text>
+            <g transform="translate(55,40)">
+              <line x1="0" y1="0" x2="0" y2="140" stroke="#999" stroke-width="1"/>
+              <line x1="0" y1="140" x2="420" y2="140" stroke="#999" stroke-width="1"/>
+              <!-- Y軸ラベル -->
+              <text x="-8" y="143" text-anchor="end" font-size="9" fill="#555">0</text>
+              <text x="-8" y="108" text-anchor="end" font-size="9" fill="#555">500万</text>
+              <text x="-8" y="73" text-anchor="end" font-size="9" fill="#555">1500万</text>
+              <text x="-8" y="38" text-anchor="end" font-size="9" fill="#555">3000万</text>
+              <!-- バー: 2020〜2030 -->
+              <rect x="10"  y="132" width="40" height="8"  fill="#0077cc" rx="2" opacity="0.8"/>
+              <rect x="70"  y="126" width="40" height="14" fill="#0077cc" rx="2" opacity="0.8"/>
+              <rect x="130" y="112" width="40" height="28" fill="#0077cc" rx="2" opacity="0.8"/>
+              <rect x="190" y="98"  width="40" height="42" fill="#0077cc" rx="2" opacity="0.8"/>
+              <rect x="250" y="80"  width="40" height="60" fill="#0077cc" rx="2" opacity="0.8"/>
+              <rect x="310" y="55"  width="40" height="85" fill="#27ae60" rx="2" opacity="0.7"/>
+              <rect x="370" y="15"  width="40" height="125" fill="#27ae60" rx="2" opacity="0.7"/>
+              <!-- X軸ラベル -->
+              <text x="30"  y="155" text-anchor="middle" font-size="10" fill="#555">2020</text>
+              <text x="90"  y="155" text-anchor="middle" font-size="10" fill="#555">2022</text>
+              <text x="150" y="155" text-anchor="middle" font-size="10" fill="#555">2024</text>
+              <text x="210" y="155" text-anchor="middle" font-size="10" fill="#555">2025</text>
+              <text x="270" y="155" text-anchor="middle" font-size="10" fill="#555">2026</text>
+              <text x="330" y="155" text-anchor="middle" font-size="10" fill="#555">2028</text>
+              <text x="390" y="155" text-anchor="middle" font-size="10" fill="#555">2030予</text>
+              <!-- 凡例 -->
+              <rect x="290" y="0" width="12" height="10" fill="#0077cc" opacity="0.8" rx="2"/>
+              <text x="306" y="9" font-size="9" fill="#555">実績</text>
+              <rect x="290" y="14" width="12" height="10" fill="#27ae60" opacity="0.7" rx="2"/>
+              <text x="306" y="23" font-size="9" fill="#555">予測</text>
+            </g>
+            <text x="270" y="210" text-anchor="middle" font-size="10" fill="#888">出典：IEA Global EV Outlook 等各種市場調査より推計</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">世界EV販売台数の推移と予測。2030年に向けた急拡大が続く</figcaption>
+        </figure>
+
+        <h2 id="thermal-management">熱設計とライフ推定</h2>
+        <p>
+          車載環境ではコンデンサのホットスポット温度が寿命に直結します。
+          ケース内温度の管理と ripple 電流による内部発熱の両方を考慮する必要があります。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">コンデンサホットスポット温度の推定</div>
+          <div class="formula-content">T<sub>HS</sub> = T<sub>ambient</sub> + ΔT<sub>ripple</sub> = T<sub>amb</sub> + I<sub>rms</sub>² × ESR × R<sub>th</sub></div>
+          <div class="formula-note">
+            T<sub>amb</sub>: コンデンサ周辺の雰囲気温度（冷却器出口温度 + マージン）<br>
+            I<sub>rms</sub>: リプル電流実効値 [A]　ESR: コンデンサの等価直列抵抗 [Ω]<br>
+            R<sub>th</sub>: コンデンサの熱抵抗（コア〜ケース〜冷却媒体）[°C/W]<br>
+            EV では冷却水温度 65〜70°C + ΔT で設計することが多い
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">電圧加速・温度加速 複合ライフ推定</div>
+          <div class="formula-content">L = L<sub>0</sub> × (V<sub>0</sub>/V)<sup>n</sup> × exp[E<sub>a</sub>/k × (1/T − 1/T<sub>0</sub>)]</div>
+          <div class="formula-note">
+            n ≈ 9〜11（PP フィルム）、E<sub>a</sub> ≈ 1.0〜1.4 eV<br>
+            EV 用コンデンサは定格の 80〜85% デレーティング + ホットスポット ≤ 85°C が一般的設計目標
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>運転条件</th><th>ホットスポット目標</th><th>電圧デレーティング</th><th>想定寿命</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>400 V 乗用車</td><td>≤ 85°C</td><td>80%（400 V → 320 V 相当）</td><td>15 年 / 150,000 km</td></tr>
+            <tr><td>800 V 乗用車</td><td>≤ 85°C</td><td>80%（800 V → 640 V 相当）</td><td>15 年 / 200,000 km</td></tr>
+            <tr><td>商用 BEV（バス・トラック）</td><td>≤ 95°C</td><td>75〜80%</td><td>12 年 / 1,000,000 km</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="obc">OBC・DC-DC コンバータ用途</h2>
+        <p>
+          EV の電力変換システムにはインバータ以外にも複数のコンデンサ用途があります：
+        </p>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>OBC（車載充電器）</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              AC 200V → DC 400/800V 変換。X2 フィルタコンデンサ（入力 EMI）＋ DC リンク。
+              6.6〜22 kW クラスが主流。PFC 回路にも使用。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>DC-DC コンバータ</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              高圧バッテリー（400/800V）→ 12/48V 補機電源に変換。
+              スナバコンデンサ・共振コンデンサとして MKP が採用される。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>超急速充電（CHAdeMO / CCS）</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              充電器側（地上設備）の AC/DC コンバータにも大容量 DC リンクが必要。
+              150〜350 kW 機では Electronicon・Cornell Dubilier の大型品が使われる。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>電動 4WD / e-アクスル</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              フロント／リアそれぞれに独立インバータを持つ 4WD は
+              コンデンサが 2〜3 個搭載される。超小型・高耐熱が求められる。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="esl-reduction">低 ESL 実現技術</h2>
+        <p>
+          SiC デバイスのスイッチング速度（dV/dt）に対応するため、
+          コンデンサ自体の構造も進化しています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>技術</th><th>概要</th><th>ESL 目安</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>スプレッドリード</strong></td>
+              <td>端子を広げて磁束のキャンセル面積を拡大</td>
+              <td>20〜50 nH</td>
+            </tr>
+            <tr>
+              <td><strong>フラットケース（バスバー直結）</strong></td>
+              <td>薄型筐体で電流ループ面積を最小化。ラミネートバスバーに埋め込み</td>
+              <td>5〜20 nH</td>
+            </tr>
+            <tr>
+              <td><strong>多素子並列（分散配置）</strong></td>
+              <td>小容量素子を複数並列。ESL = ESL<sub>単体</sub>/n</td>
+              <td>2〜10 nH</td>
+            </tr>
+            <tr>
+              <td><strong>ラミネートバスバー内蔵</strong></td>
+              <td>バスバーと一体化したモジュール設計。インダクタンス最小化</td>
+              <td>&lt; 5 nH</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">今後の技術動向</div>
+          <p>
+            <strong>全固体電池（ASSBs）</strong> の実用化が進むと充放電特性が変わり、
+            DCリンクのリプル電流要求が緩和される可能性がありますが、
+            充電電圧が 500〜1000 V 以上に高まることが予想され、
+            コンデンサの高耐圧化は引き続き重要な課題です。<br>
+            また <strong>GaN デバイス</strong> の採用（OBC 主力化）により、
+            さらに高周波での低 ESR・低 ESL 要求が高まる見込みです。
+          </p>
+        </div>
 
       </article>
 

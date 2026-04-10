@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="家電製品のモーターランニングコンデンサを解説。エアコン・洗濯機・換気扇の単相誘導電動機における進相コンデンサの原理・容量選定・規格・交換時の注意点。">
+  <title>家電モーターランニング | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <a class="sidebar-item active" href="motor_running.html"><span class="item-num">06-9</span>家電モーターランニング</a>
+      <a class="sidebar-item" href="railway.html"><span class="item-num">06-10</span>鉄道用</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">家電モーターランニング</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-9</div>
+        <h1>家電モーターランニング<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Motor Running Capacitor for Home Appliances</small></h1>
+        <p class="hero-desc">エアコン・洗濯機・換気扇などの単相誘導電動機に搭載されるランニングコンデンサ。起動から定常運転まで常時 AC 電圧が印加される AC 定格品であり、長寿命・低 tanδ・高温耐性が求められます。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">モーターランニング</span><span class="tag">進相コンデンサ</span><span class="tag">単相誘導電動機</span>
+          <span class="tag">エアコン</span><span class="tag">洗濯機</span><span class="tag">換気扇</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="principle">単相誘導電動機とランニングコンデンサ</h2>
+        <p>
+          三相電動機と異なり、<strong>単相誘導電動機</strong>は単相 AC のみでは回転磁界が発生せず、
+          自力では起動できません。コンデンサを補助巻線（補助コイル）に直列接続することで
+          主巻線との位相差を作り出し、擬似的な二相回転磁界を発生させます。
+        </p>
+        <p>
+          <strong>ランニングコンデンサ（Run Capacitor）</strong> は起動後も常時接続されたままで、
+          運転中も電動機の効率と力率を改善します。これは起動後に回路から切り離される
+          スタートコンデンサ（Start Capacitor）とは異なる用途です。
+        </p>
+
+        <!-- SVG: 単相誘導電動機の接続図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="500" height="200" viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="250" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">単相誘導電動機の接続（コンデンサランモータ）</text>
+            <!-- AC 電源 -->
+            <ellipse cx="55" cy="110" rx="30" ry="20" fill="none" stroke="#555" stroke-width="2"/>
+            <text x="55" y="107" text-anchor="middle" font-size="10" fill="#555">AC</text>
+            <text x="55" y="120" text-anchor="middle" font-size="10" fill="#555">100/200V</text>
+            <!-- 主巻線 -->
+            <line x1="85" y1="95" x2="180" y2="95" stroke="#4a6fa5" stroke-width="2"/>
+            <line x1="85" y1="125" x2="180" y2="125" stroke="#4a6fa5" stroke-width="2"/>
+            <rect x="180" y="82" width="70" height="26" rx="4" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="215" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a6fa5">主巻線</text>
+            <text x="215" y="111" text-anchor="middle" font-size="9" fill="#4a6fa5">（M コイル）</text>
+            <!-- 補助巻線 -->
+            <line x1="85" y1="95" x2="130" y2="95" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="130" y1="95" x2="130" y2="145" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="130" y1="145" x2="180" y2="145" stroke="#e74c3c" stroke-width="1.5"/>
+            <rect x="180" y="135" width="70" height="20" rx="4" fill="none" stroke="#e74c3c" stroke-width="2"/>
+            <text x="215" y="149" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">補助巻線（S）</text>
+            <!-- コンデンサ -->
+            <line x1="250" y1="82" x2="310" y2="82" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="310" y1="82" x2="310" y2="98" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="295" y1="98" x2="325" y2="98" stroke="#e74c3c" stroke-width="2"/>
+            <line x1="295" y1="106" x2="325" y2="106" stroke="#e74c3c" stroke-width="2"/>
+            <line x1="310" y1="106" x2="310" y2="125" stroke="#e74c3c" stroke-width="1.5"/>
+            <line x1="310" y1="125" x2="250" y2="125" stroke="#e74c3c" stroke-width="1.5"/>
+            <text x="340" y="108" font-size="10" fill="#e74c3c" font-weight="bold">C</text>
+            <text x="338" y="119" font-size="9" fill="#e74c3c">ランニング</text>
+            <!-- モーター -->
+            <ellipse cx="420" cy="110" rx="45" ry="35" fill="none" stroke="#27ae60" stroke-width="2"/>
+            <text x="420" y="107" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">モーター</text>
+            <text x="420" y="122" text-anchor="middle" font-size="10" fill="#27ae60">（回転子）</text>
+            <line x1="250" y1="95" x2="375" y2="95" stroke="#27ae60" stroke-width="1.5"/>
+            <line x1="250" y1="125" x2="375" y2="125" stroke="#27ae60" stroke-width="1.5"/>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">コンデンサランモータの接続図。補助巻線とランニングコンデンサが常時接続される</figcaption>
+        </figure>
+
+        <h2 id="applications">主な搭載機器</h2>
+
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>エアコン（室内機・室外機）</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              <ul style="margin:0;padding-left:1.2em;">
+                <li>室内機ファンモーター：1〜5 µF / AC 250〜450V</li>
+                <li>室外機コンプレッサー：20〜60 µF / AC 370〜440V</li>
+                <li>室外機ファン：2〜10 µF / AC 370〜440V</li>
+              </ul>
+              <p style="margin-top:8px;">インバータ制御エアコンではコンデンサ不要のブラシレス DC モーターが増えているが、廉価機や室外機コンプレッサーには依然ランニングコンデンサが使われる。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>洗濯機</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              <ul style="margin:0;padding-left:1.2em;">
+                <li>洗濯・脱水モーター：6〜20 µF / AC 250〜450V</li>
+                <li>縦型全自動洗濯機に多く搭載</li>
+              </ul>
+              <p style="margin-top:8px;">ドラム式洗濯機ではインバータモーター（BLDC）が主流になり、コンデンサランモータ式は縦型機や廉価モデルに残っている。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>換気扇・循環ファン</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              <ul style="margin:0;padding-left:1.2em;">
+                <li>天井埋込換気扇：1〜3 µF / AC 250V</li>
+                <li>レンジフード：2〜4 µF / AC 250V</li>
+                <li>循環ポンプ（給湯・床暖）：4〜10 µF / AC 200〜250V</li>
+              </ul>
+              <p style="margin-top:8px;">小型ファンでは定格 250V、大型レンジフードや業務用では 400〜450V 品が使われる。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>ポンプ・その他</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              <ul style="margin:0;padding-left:1.2em;">
+                <li>給水ポンプ・水中ポンプ：10〜30 µF / AC 370〜440V</li>
+                <li>冷蔵庫コンプレッサー：1〜3 µF / AC 250V</li>
+                <li>除湿機・乾燥機：4〜8 µF / AC 250V</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="specifications">ランニングコンデンサの仕様要件</h2>
+        <p>
+          ランニングコンデンサは常時 AC 電圧が印加されるため、
+          <strong>AC 定格</strong>の製品でなければなりません。
+          DC 定格品（電解コンデンサなど）を代用すると過大電流による焼損・発火の危険があります。
+        </p>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>一般家電用</th><th>業務用・大型機</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>定格電圧</td><td>AC 250〜370 V</td><td>AC 440〜525 V</td></tr>
+            <tr><td>容量範囲</td><td>1〜30 µF</td><td>20〜100 µF</td></tr>
+            <tr><td>容量許容差</td><td>±5%（一般）</td><td>±5%（モーター特性影響大）</td></tr>
+            <tr><td>最高使用温度</td><td>70〜85°C</td><td>85〜105°C</td></tr>
+            <tr><td>耐久性</td><td>10〜15 年</td><td>10〜20 年</td></tr>
+            <tr><td>誘電体</td><td>PP（MKP）</td><td>PP（MKP）</td></tr>
+            <tr><td>安全規格</td><td>JIS C 4908（日本）、IEC 60252（国際）</td><td>同左</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">ランニングコンデンサ交換時の注意点</div>
+          <p>
+            家電修理でコンデンサを交換する際は以下を確認してください：<br>
+            1. <strong>AC 定格</strong>品であること（DC 定格品は使用不可）<br>
+            2. <strong>容量（µF）</strong>は元の値と一致させること（±5% 以内推奨）<br>
+            3. <strong>定格電圧</strong>は元の値以上のものを使用<br>
+            4. <strong>最高温度</strong>は元の品と同等以上<br>
+            容量が大きすぎると電流過大・モーター過熱、小さすぎるとトルク不足・振動が発生します。
+          </p>
+        </div>
+
+        <h2 id="failure-mode">劣化・故障モード</h2>
+        <p>
+          ランニングコンデンサは家電の中でも比較的故障頻度が高い部品です。
+          主な劣化原因は<strong>熱による誘電体の経年劣化</strong>と
+          <strong>過電圧・突入電流</strong>によるダメージです。
+        </p>
+        <table>
+          <thead>
+            <tr><th>故障モード</th><th>症状</th><th>原因</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>容量低下</strong></td>
+              <td>モーター始動不良・トルク低下・騒音増加</td>
+              <td>誘電体の経年劣化・熱ストレス</td>
+            </tr>
+            <tr>
+              <td><strong>絶縁抵抗低下</strong></td>
+              <td>漏れ電流増大・発熱・ブレーカートリップ</td>
+              <td>湿気侵入・過電圧ストレス</td>
+            </tr>
+            <tr>
+              <td><strong>開放（断線）</strong></td>
+              <td>モーター起動不能・唸り音のみで回転しない</td>
+              <td>内部ヒューズ断線・電極蒸散</td>
+            </tr>
+            <tr>
+              <td><strong>短絡</strong></td>
+              <td>ブレーカートリップ・焦げ臭・外装膨張</td>
+              <td>過電圧・過電流・絶縁破壊</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="product-standard">適用規格と代表製品</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>IEC 60252-1</strong></td><td>AC モーター用コンデンサ（ランニング・スタート）の総合規格</td></tr>
+            <tr><td><strong>JIS C 4908</strong></td><td>日本工業規格の電動機用コンデンサ規格。IEC 60252 に整合</td></tr>
+            <tr><td><strong>UL 810</strong></td><td>北米市場向けコンデンサ規格</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">代表的な製品・メーカー</div>
+          <p>
+            <strong>Nichicon</strong> — 日本国内向け AC モーター用コンデンサを広くカバー。
+            ECQ シリーズ（AC 250〜450 V）が家電・空調に多く採用されている。<br>
+            <strong>TDK（EPCOS）</strong> — B32 シリーズ AC フィルムコンデンサは世界的に流通し、
+            家電・産業用モーター向けに対応。高温グレード（+105°C）も展開。<br>
+            <strong>Panasonic</strong> — ECW-F シリーズ。国内家電メーカーへの安定供給で実績多数。<br>
+            <strong>KEMET / Vishay</strong> — 欧米家電・業務用空調向け。IEC 60252 準拠品を多品種展開。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="medical.html" class="prev">← 医療機器</a>
+        <a href="railway.html" class="next">鉄道用 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>
