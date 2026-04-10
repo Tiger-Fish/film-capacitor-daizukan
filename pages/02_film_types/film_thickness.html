@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサにおけるフィルム厚みと耐電圧・容量密度・自己回復性・薄膜化技術の関係を詳解。1μm〜15μmの厚み範囲別特性データ付き。">
+  <title>フィルム厚みと特性の関係 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    /* 棒グラフ風の可視化 */
+    .bar-chart {
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+    .bar-label {
+      width: 90px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+    .bar-track {
+      flex: 1;
+      background: var(--bg-code);
+      border-radius: 4px;
+      height: 22px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      transition: width 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="../01_basics/what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item" href="pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item active" href="film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="../03_manufacturing/deposition.html"><span class="item-num">03-2</span>蒸着工程</a>
+      <a class="sidebar-item" href="../03_manufacturing/slitting.html"><span class="item-num">03-3</span>スリット工程</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>パラメータ早見表</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>計算式集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#02_film_types">フィルム材料</a><span class="sep">/</span>
+        <span class="current">フィルム厚みと特性の関係</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🧪 フィルム材料 02-5</div>
+        <h1>フィルム厚みと特性の関係<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Film Thickness and Capacitor Characteristics</small></h1>
+        <p class="hero-desc">フィルムコンデンサの性能を決定づける最重要パラメータの一つ「フィルム厚み」。耐電圧・容量密度・自己回復性・小型化・製造難度との関係を定量的に解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">フィルム厚み</span><span class="tag">耐電圧</span><span class="tag">容量密度</span>
+          <span class="tag">自己回復</span><span class="tag">薄膜化</span><span class="tag">小型化</span><span class="tag">ディレーティング</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">フィルム厚みが全てを決める</h2>
+        <p>
+          フィルムコンデンサの静電容量は <strong>C = ε₀·ε<sub>r</sub>·A/d</strong> で決まります。
+          分母にある <em>d（フィルム厚み）</em> は、容量・耐電圧・信頼性・サイズ・コストに直結する
+          最も重要な設計パラメータです。
+        </p>
+        <p>
+          フィルムを薄くすれば（d↓）容量が増え小型化できますが、
+          耐電圧が下がり欠陥の影響が大きくなります。
+          逆に厚くすれば（d↑）高耐電圧になりますが、容量が減り大型化します。
+          この<em>トレードオフ</em>を理解することがコンデンサ設計・選定の核心です。
+        </p>
+
+        <h2 id="thickness-voltage">フィルム厚みと耐電圧の関係</h2>
+        <p>
+          コンデンサの定格電圧（V<sub>R</sub>）はフィルムの絶縁破壊電圧（BDV、単位 V/μm）と
+          フィルム厚み（d）の積に安全率（デレーティング係数 k）を乗じて決まります。
+        </p>
+
+        <div class="formula-box">
+          <strong>V<sub>R</sub> = BDV × d × k</strong>
+          <div style="margin-top:10px;font-size:0.875rem;text-align:left;display:inline-block;">
+            <div>V<sub>R</sub>：定格電圧 [V]</div>
+            <div>BDV：絶縁破壊電圧 [V/μm]（PPで500〜700 V/μm）</div>
+            <div>d：フィルム厚み [μm]</div>
+            <div>k：安全率（通常 0.3〜0.5）</div>
+          </div>
+          <div class="formula-label">式1 — 定格電圧の設計式（簡略）</div>
+        </div>
+
+        <p>例：PP フィルム（BDV = 600 V/μm）、厚み 5 μm、k = 0.4 の場合：</p>
+        <div class="formula-box" style="font-size:1rem;">
+          V<sub>R</sub> = 600 × 5 × 0.4 = <strong>1200 V</strong>
+          <div class="formula-label">例：5 μm PP フィルムの概算定格電圧</div>
+        </div>
+
+        <h3 id="thickness-voltage-table">フィルム厚みと定格電圧の目安（PPフィルム）</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>フィルム厚み</th><th>概算 DC 定格電圧</th><th>概算 AC 定格電圧</th><th>代表的な用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.5〜2 μm</td><td>50〜100 V</td><td>50〜63 V AC</td><td>低電圧民生・通信機器</td></tr>
+              <tr><td>2.5〜3 μm</td><td>100〜250 V</td><td>100〜160 V AC</td><td>一般電子機器・EMIフィルタ</td></tr>
+              <tr><td>4〜6 μm</td><td>400〜1000 V</td><td>250〜630 V AC</td><td>スナバ・DCリンク・モーター</td></tr>
+              <tr><td>8〜12 μm</td><td>1000〜3000 V</td><td>630〜2000 V AC</td><td>高電圧DCリンク・パルス電源</td></tr>
+              <tr><td>15〜25 μm</td><td>3000〜10000 V</td><td>2000〜6600 V AC</td><td>高圧力率改善・電力設備</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <strong>複数層巻きによる高耐電圧化</strong>
+            単一フィルムの薄膜化に頼らず、2枚のフィルムを重ねて巻くことで実効的なフィルム厚みを倍にし、
+            耐電圧を向上させる方法も多用されます。大型高電圧コンデンサでは数枚重ねが一般的です。
+          </div>
+        </div>
+
+        <h2 id="thickness-capacitance">フィルム厚みと容量密度</h2>
+        <p>
+          容量密度（単位体積あたりの容量）はフィルムを薄くするほど向上します。
+          厚みを半分にすると、同じ外形で容量が約2倍になります。
+          これが「薄膜化 = 小型・大容量化」の直接的な理由です。
+        </p>
+
+        <!-- 容量密度の棒グラフ（相対値）-->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:20px 24px;margin:20px 0;">
+          <div style="font-weight:700;font-size:0.85rem;color:var(--color-primary);margin-bottom:16px;">図1 — 同材料・同面積での容量（相対値、10μmを基準100とした場合）</div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">2 μm</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#0077cc,#00c4ff);">500（5倍）</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">4 μm</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#0077cc,#4db8ff);">250（2.5倍）</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">6 μm</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:33%;background:linear-gradient(90deg,#1a2744,#0077cc);">167（1.7倍）</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">10 μm（基準）</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:20%;background:#1a2744;">100（基準）</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">15 μm</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:13%;background:#4a5568;">67</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.72rem;color:var(--text-muted);margin-top:8px;margin-bottom:0;">※ 材料・電極面積・ターン数を同一条件とした相対比較。実際は製造上の制約（巻取りテンション・スリット精度）により最薄膜の実現難度が高くなる。</p>
+        </div>
+
+        <h2 id="self-healing-thickness">フィルム厚みと自己回復性</h2>
+        <p>
+          自己回復のメカニズムは「欠陥部での局所電流→局所発熱→蒸着膜の蒸発・絶縁化」です。
+          フィルムが薄いと以下の影響があります。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>厚みの傾向</th><th>自己回復への影響</th><th>説明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>薄いフィルム（2〜4 μm）</strong></td>
+                <td>自己回復エネルギーが小さい → 回復しやすい</td>
+                <td>欠陥部の局所電界が高く、少ないエネルギーで蒸着膜が蒸発する。ただし周囲への影響範囲も大きくなりやすい。</td>
+              </tr>
+              <tr>
+                <td><strong>厚いフィルム（10 μm以上）</strong></td>
+                <td>自己回復エネルギーが大きい → 回復エネルギーも大きくなる</td>
+                <td>欠陥部の電界集中が弱まるため、より大きなエネルギーが必要。大エネルギーの放電は周囲の正常膜へのダメージリスクがある。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="thinning-technology">薄膜化技術の現状と限界</h2>
+        <p>
+          フィルムの薄膜化はコンデンサメーカーにとって技術的な競争領域の一つです。
+          現在の工業生産レベルでの薄膜化の限界と課題を整理します。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>材料</th><th>現在の工業的最薄膜</th><th>薄膜化の主な制約</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PP（BOPP）</strong></td>
+                <td>約 2.5〜3 μm</td>
+                <td>延伸時の破断リスク・ピンホール増加。高結晶性で均質延伸が難しい。</td>
+              </tr>
+              <tr>
+                <td><strong>PET</strong></td>
+                <td>約 1.5〜2 μm</td>
+                <td>PPより延伸加工性が良好で薄膜化しやすい。1.5μm以下では均質性確保が課題。</td>
+              </tr>
+              <tr>
+                <td><strong>PPS</strong></td>
+                <td>約 1.9〜2 μm</td>
+                <td>高融点・高結晶性で延伸困難。量産での安定歩留まり確保が課題。</td>
+              </tr>
+              <tr>
+                <td><strong>PEN</strong></td>
+                <td>約 2〜3 μm</td>
+                <td>PETより剛直で延伸難度が高い。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="derating">電圧ディレーティングと厚みの関係</h2>
+        <p>
+          フィルムコンデンサの寿命は印加電圧と温度に強く依存します。
+          定格電圧に対する実使用電圧の比（ディレーティング率）を下げるほど、寿命が延びます。
+          一般的な目安は次の通りです。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ディレーティング率</th><th>寿命への効果（目安）</th><th>推奨場面</th></tr></thead>
+            <tbody>
+              <tr><td><strong>100%（定格電圧で使用）</strong></td><td>設計寿命通り</td><td>短期使用・コスト最優先</td></tr>
+              <tr><td><strong>80%</strong></td><td>寿命約2〜4倍</td><td>一般産業・民生の標準設計</td></tr>
+              <tr><td><strong>60〜70%</strong></td><td>寿命約5〜10倍</td><td>車載・高信頼性産業</td></tr>
+              <tr><td><strong>50%以下</strong></td><td>寿命大幅延長</td><td>高温環境・医療・インフラ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body">
+            <strong>薄膜コンデンサを高ディレーティングで使う設計</strong>
+            薄膜フィルムを使った大容量コンデンサを、余裕を持った電圧ディレーティングで使うことで、
+            「小型・大容量・長寿命」を同時に実現できます。
+            例えば定格630 Vのコンデンサを400 Vシステムで使う（ディレーティング63%）ことで、
+            厚膜の定格400 V品と同等以上の信頼性が期待できます。
+          </div>
+        </div>
+
+        <h2 id="defect-density">フィルム厚みと欠陥密度</h2>
+        <p>
+          フィルムを薄くするほど単位面積あたりのピンホール（製造欠陥）密度が増加する傾向があります。
+          ただし、メタライズドフィルムコンデンサでは自己回復性がこれを補完します。
+        </p>
+        <p>
+          欠陥が多い薄膜フィルムほど、初期の電圧印加で多くの自己回復が生じますが、
+          これらの欠陥が回復した後は安定した動作が期待できます。
+          この「ならし運転（エージング）」効果により、出荷前に一定電圧を印加して
+          初期欠陥を意図的に回復させる工程（エージング試験）を実施するメーカーもあります。
+        </p>
+
+        <h2 id="practical-guide">フィルム厚み選定の実践ガイド</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>設計目標</th><th>フィルム厚みの方向性</th><th>注意点</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>大容量・小型化</td>
+                <td>薄くする（2〜4 μm）</td>
+                <td>耐電圧が下がるため、電圧ディレーティング設計が重要</td>
+              </tr>
+              <tr>
+                <td>高耐電圧（kV以上）</td>
+                <td>厚くする（8〜25 μm）または複数層</td>
+                <td>サイズ・重量が増加する。電力用コンデンサの主流</td>
+              </tr>
+              <tr>
+                <td>パルス・大dv/dt耐量</td>
+                <td>中〜厚め（6〜12 μm）</td>
+                <td>薄膜では単回の絶縁破壊で局所的な大ダメージが生じやすい</td>
+              </tr>
+              <tr>
+                <td>長寿命・高信頼性</td>
+                <td>厚め＋高ディレーティング</td>
+                <td>フィルム厚みを余裕持ちで選び、実電圧を定格の60〜70%以下に</td>
+              </tr>
+              <tr>
+                <td>コスト最小化</td>
+                <td>必要十分な薄さ（PETで2〜3 μm）</td>
+                <td>薄膜化は材料コストを下げるが、製造難度と歩留まりを考慮</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="summary">まとめ</h2>
+        <p>
+          フィルム厚みはコンデンサ設計の根本パラメータです。
+          薄くすれば容量密度・小型化に有利ですが耐電圧・信頼性とのトレードオフがあります。
+          実用設計では次の3点を常に意識してください。
+        </p>
+        <ul>
+          <li><strong>定格電圧 × ディレーティング率</strong> ≥ 最大印加電圧（ピーク含む）</li>
+          <li><strong>温度環境に応じたディレーティング</strong>：高温ほど電圧ディレーティングを下げる</li>
+          <li><strong>材料とフィルム厚みの組み合わせ</strong>：PPは薄膜化に製造コストがかかるが特性優秀、PETは薄膜化しやすくコスト有利</li>
+        </ul>
+        <p>
+          フィルム材料カテゴリの総まとめとして、<a href="../09_selection/derating.html">パラメータ早見表</a>で全材料・構造の特性を一括比較できます。
+        </p>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="pen_film.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">PEN（ポリエチレンナフタレート）フィルム</span>
+        </a>
+        <a class="page-nav-item next" href="../03_manufacturing/overview.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">製造工程全体像</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="pp_film.html">PPフィルム</a>
+          <a href="pet_film.html">PETフィルム</a>
+          <a href="pps_film.html">PPSフィルム</a>
+          <a href="pen_film.html">PENフィルム</a>
+          <a href="film_thickness.html">フィルム厚みと特性</a>
+        </div>
+        <div class="footer-col">
+          <h4>製造工程</h4>
+          <a href="../03_manufacturing/overview.html">製造工程全体像</a>
+          <a href="../03_manufacturing/deposition.html">蒸着工程</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../09_selection/derating.html">パラメータ早見表</a>
+          <a href="../10_reference/formulas.html">計算式集</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

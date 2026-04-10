@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="風力発電コンバータにおけるフィルムコンデンサの役割。MW級DCリンク・ピッチ制御バックアップ・洋上風力の塩害対応・20年寿命設計を解説。">
+  <title>風力発電 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item active" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">風力発電</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-4</div>
+        <h1>風力発電<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Wind Power Converter</small></h1>
+        <p class="hero-desc">MW 級風力タービンの電力変換コンバータ、ピッチ制御のバックアップ電源、洋上風力の過酷環境対応まで。風力発電に求められる大容量・高信頼性フィルムコンデンサを解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">風力コンバータ</span><span class="tag">MW級</span><span class="tag">ピッチ制御</span>
+          <span class="tag">洋上風力</span><span class="tag">塩害</span><span class="tag">20年寿命</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="wind-system">風力発電システムの構成</h2>
+        <p>
+          現代の大型風力タービン（2〜15 MW）は可変速運転のため
+          <strong>フルコンバータ方式</strong>または<strong>二重給電誘導発電機（DFIG）方式</strong>を採用し、
+          フィルムコンデンサは主に以下の場所に使用されます：
+        </p>
+        <ul>
+          <li><strong>メインコンバータ DC リンク</strong> — 発電機側と系統側の AC-DC-AC 変換の中間バス</li>
+          <li><strong>ピッチ制御システムのバックアップ</strong> — 停電時のブレード緊急フェザリング用エネルギー源</li>
+          <li><strong>フィルタコンデンサ</strong> — 系統連系のハーモニクス除去</li>
+        </ul>
+
+        <h2 id="main-converter">メインコンバータ DC リンク</h2>
+        <p>
+          3 MW タービンの DC リンクは通常 DC 1050〜1150 V で、
+          数百 μF〜数 mF の大型電力用フィルムコンデンサが使用されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>タービン定格</th><th>DC バス電圧</th><th>DC リンク容量目安</th><th>コンデンサ形状</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1〜2 MW</td><td>DC 700〜1100 V</td><td>2〜5 mF</td><td>角型ケース・ネジ端子</td></tr>
+            <tr><td>3〜5 MW</td><td>DC 1050〜1200 V</td><td>5〜15 mF（並列バンク）</td><td>大型円筒・バスバー</td></tr>
+            <tr><td>8〜15 MW（洋上）</td><td>DC 3000〜3300 V（中圧）</td><td>バンク設計</td><td>特注大型品</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="pitch-control">ピッチ制御バックアップ</h2>
+        <p>
+          ブレードのピッチ（迎角）を制御するサーボシステムは、
+          送電事故・停電時でも確実にブレードをフェザー位置（風を逃がす姿勢）に
+          戻さなければなりません。
+          バックアップエネルギー源として以下が使われます：
+        </p>
+        <ul>
+          <li><strong>鉛蓄電池</strong> — 従来方式。低温性能が課題</li>
+          <li><strong>リチウムイオン電池</strong> — 近年普及。温度管理必要</li>
+          <li><strong>大容量フィルムコンデンサ（ウルトラキャパシタ補助）</strong> — 瞬時大電流対応</li>
+        </ul>
+        <p>
+          フィルムコンデンサはピッチドライブの DC リンク平滑コンデンサとして、
+          DC 48〜400 V、数百 μF 規模で採用されています。
+          電池と並用してパルス電流をコンデンサで供給し、電池の寿命を延ばす設計が一般的です。
+        </p>
+
+        <h2 id="offshore">洋上風力の過酷環境</h2>
+        <p>
+          洋上風力（オフショア）は設置・保守コストが高く、
+          コンポーネントには 20〜25 年の無故障動作が求められます。
+          フィルムコンデンサへの追加要求：
+        </p>
+        <table>
+          <thead>
+            <tr><th>環境因子</th><th>洋上の過酷さ</th><th>コンデンサ対策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>塩分（NaCl 含む空気）</td><td>コネクタ・端子腐食</td><td>防錆端子・完全封止ケース・コンフォーマルコーティング</td></tr>
+            <tr><td>高湿度（常時 90〜100% RH）</td><td>漏れ電流増大・絶縁劣化</td><td>ポッティング封止・シリコーン充填</td></tr>
+            <tr><td>温度変動（−30〜+60°C）</td><td>熱疲労・界面剥離</td><td>PP 誘電体（広温度安定性）</td></tr>
+            <tr><td>振動（波・タワー共振）</td><td>ハンダクラック・部品脱落</td><td>ネジ端子固定・ポッティング充填</td></tr>
+            <tr><td>雷サージ</td><td>過電圧・絶縁破壊</td><td>避雷器協調・十分な耐圧余裕</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="dfig">DFIG 方式のコンデンサ</h2>
+        <p>
+          二重給電誘導発電機（DFIG）方式では、
+          発電機出力の約 30% のみをコンバータ（ロータ側インバータ）が処理するため
+          DC リンクは比較的小型です。
+          しかし系統故障時の FRT（故障乗越え）能力確保のため、
+          DC リンクには制動抵抗と合わせてフィルムコンデンサが使われます。
+        </p>
+
+        <h2 id="standards">適用規格</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 61400-1/3</td><td>風力タービンの設計・安全要件（陸上/洋上）</td></tr>
+            <tr><td>IEC 61400-21</td><td>系統連系の電力品質測定</td></tr>
+            <tr><td>GL/DNV 認証</td><td>風力タービン型式認証（コンポーネントレベル含む）</td></tr>
+            <tr><td>IEC 60068-2（環境試験）</td><td>塩水噴霧・湿熱・振動・衝撃</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="solar_inverter.html" class="prev">← 太陽光発電</a>
+        <a href="audio.html" class="next">オーディオ機器 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

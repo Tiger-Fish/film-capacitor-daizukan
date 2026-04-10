@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PPSフィルムコンデンサの耐熱特性・車載AEC-Q200対応・鉛フリーリフロー耐熱を解説。ポリフェニレンサルファイドフィルムを用いたMKI型の全て。">
+  <title>PPS（ポリフェニレンサルファイド）フィルム | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="../01_basics/what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item active" href="pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item" href="pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item" href="film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <div class="sidebar-section-title">回路・応用</div>
+      <div class="sidebar-category"><span class="cat-icon">🚗</span>06 用途・アプリケーション</div>
+      <a class="sidebar-item" href="../06_applications/ev_inverter.html"><span class="item-num">06-1</span>自動車（EV・HV）</a>
+      <div class="sidebar-section-title">メーカー・規格</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格・標準</div>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-3</span>AEC-Q200</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#02_film_types">フィルム材料</a><span class="sep">/</span>
+        <span class="current">PPS（ポリフェニレンサルファイド）フィルム</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🧪 フィルム材料 02-3</div>
+        <h1>PPS（ポリフェニレンサルファイド）フィルム<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Polyphenylene Sulfide — MKI Type</small></h1>
+        <p class="hero-desc">最高使用温度150℃・鉛フリーリフロー対応を実現した車載向けフィルムコンデンサ材料。ポリフェニレンサルファイド（PPS）フィルムの耐熱特性・AEC-Q200対応・主要製品を詳解します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">PPS</span><span class="tag">ポリフェニレンサルファイド</span><span class="tag">MKI</span>
+          <span class="tag">耐熱150℃</span><span class="tag">車載</span><span class="tag">AEC-Q200</span>
+          <span class="tag">SMDリフロー</span><span class="tag">ECHU</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">PPSフィルムとは</h2>
+        <p>
+          ポリフェニレンサルファイド（Polyphenylene Sulfide、略称 PPS）は、
+          フェニレン基とサルファイド基が交互に連なった結晶性エンジニアリングプラスチックです。
+          高融点（約280℃）・優れた耐熱性・耐薬品性・難燃性を持ち、
+          フィルムコンデンサ用材料として1990年代後半から実用化されました。
+        </p>
+        <p>
+          PPSフィルムを用いたコンデンサは <em>MKI</em> と呼ばれ、
+          <strong>最高使用温度 150℃・鉛フリーはんだリフロー対応（260℃ピーク）</strong>という
+          PP・PETでは達成できなかった車載 SMD 対応を実現しています。
+          パナソニックの「ECHUシリーズ」・村田製作所の「ECPU/PHEシリーズ」などが代表製品です。
+        </p>
+
+        <h2 id="properties">主要な電気・物理特性</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>特性項目</th><th>代表値</th><th>条件・備考</th></tr></thead>
+            <tbody>
+              <tr><td><strong>比誘電率 ε<sub>r</sub></strong></td><td>2.9〜3.0</td><td>1 kHz、23℃</td></tr>
+              <tr><td><strong>誘電損失 tanδ</strong></td><td>0.0002〜0.0005</td><td>1 kHz、23℃（PPに近い低損失）</td></tr>
+              <tr><td><strong>絶縁破壊電圧（BDV）</strong></td><td>400〜500 V/μm</td><td>AC、23℃</td></tr>
+              <tr><td><strong>体積抵抗率</strong></td><td>&gt;10¹⁶ Ω·cm</td><td>23℃、DC</td></tr>
+              <tr><td><strong>温度係数（容量）</strong></td><td>−50〜+100 ppm/℃</td><td>温度変化に対して極めて安定</td></tr>
+              <tr><td><strong>最高使用温度</strong></td><td>150 ℃</td><td>連続使用。融点：約280℃</td></tr>
+              <tr><td><strong>リフローはんだ耐熱</strong></td><td>260℃/30s（IPC/JEDEC）</td><td>鉛フリーSAC305リフロー対応</td></tr>
+              <tr><td><strong>吸水率</strong></td><td>&lt;0.05%</td><td>PPと同等の低吸水性</td></tr>
+              <tr><td><strong>難燃性</strong></td><td>UL94 V-0（本来の樹脂）</td><td>自己消火性を持つ</td></tr>
+              <tr><td><strong>フィルム厚み（コンデンサ用）</strong></td><td>1.9〜6 μm</td><td>薄膜化は PP・PET より困難</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-success">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <strong>PPSの「三拍子」：低損失・高耐熱・SMD対応</strong>
+            PPSは PP に迫る低tanδ（0.0002〜0.0005）を持ちながら、
+            150℃の高温使用と260℃リフローをクリアします。
+            「低損失かつ高温対応かつSMD」という、PP・PET・電解コンデンサでは実現できない
+            三つの要件を同時に満たす材料です。
+          </div>
+        </div>
+
+        <h2 id="thermal">耐熱特性の詳細</h2>
+        <p>
+          PPSフィルムコンデンサの容量温度特性は、−55℃〜+150℃の広い範囲で変化率が±3%以内（製品により±1%以内）という
+          優れた安定性を示します。これはPETの±5〜10%、電解コンデンサの数十%変化と比べて圧倒的に安定です。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>温度</th><th>容量変化率（代表値）</th><th>tanδ変化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>−55℃</td><td>+1〜+2%</td><td>わずか増加</td></tr>
+              <tr><td>+25℃（基準）</td><td>0%</td><td>基準値</td></tr>
+              <tr><td>+85℃</td><td>−1〜0%</td><td>ほぼ変化なし</td></tr>
+              <tr><td>+125℃</td><td>−1〜−2%</td><td>わずか増加</td></tr>
+              <tr><td>+150℃</td><td>−2〜−3%</td><td>やや増加</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="aec-q200">AEC-Q200 車載信頼性要件への対応</h2>
+        <p>
+          車載電子部品には AEC-Q200（受動部品の車載信頼性規格）への適合が求められます。
+          PPSフィルムコンデンサは以下の試験をクリアして車載採用されています。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>試験項目</th><th>試験条件（代表）</th><th>PPS対応状況</th></tr></thead>
+            <tbody>
+              <tr><td>高温動作寿命試験</td><td>125℃、定格電圧、1000 h</td><td>◎ 対応</td></tr>
+              <tr><td>温度サイクル試験</td><td>−55℃〜+125℃、1000サイクル</td><td>◎ 対応</td></tr>
+              <tr><td>高温高湿バイアス試験</td><td>85℃/85%RH、定格電圧、1000 h</td><td>◎ 対応</td></tr>
+              <tr><td>振動試験</td><td>20〜2000 Hz、各軸</td><td>◎ 対応（チップ固着）</td></tr>
+              <tr><td>はんだ耐熱試験</td><td>260℃×30s</td><td>◎ 対応（鉛フリーリフロー）</td></tr>
+              <tr><td>ESD（静電気）試験</td><td>IEC61000-4-2</td><td>◎ 対応</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="products">代表的なPPSフィルムコンデンサ製品</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>メーカー</th><th>シリーズ名</th><th>容量範囲</th><th>定格電圧</th><th>特徴</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>パナソニック</td>
+                <td><strong>ECHU（X）シリーズ</strong></td>
+                <td>100 pF〜10 μF</td>
+                <td>50〜630 V</td>
+                <td>車載AEC-Q200。積層型SMD。サイズ0402〜2220。</td>
+              </tr>
+              <tr>
+                <td>村田製作所</td>
+                <td><strong>ECPU / PHE シリーズ</strong></td>
+                <td>100 pF〜2.2 μF</td>
+                <td>50〜250 V</td>
+                <td>SMD・高温対応。車載・産業用。</td>
+              </tr>
+              <tr>
+                <td>KEMET</td>
+                <td><strong>PHE450 シリーズ</strong></td>
+                <td>1 nF〜3.3 μF</td>
+                <td>63〜630 V</td>
+                <td>AEC-Q200。リード付き・SMD両対応。</td>
+              </tr>
+              <tr>
+                <td>TDK</td>
+                <td><strong>B32 PPS シリーズ</strong></td>
+                <td>1 nF〜1 μF</td>
+                <td>50〜630 V</td>
+                <td>標準リード付き・AEC-Q200対応品あり。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="applications">主な用途</h2>
+        <ul>
+          <li><strong>車載ECU・パワーモジュール</strong>：エンジン制御・パワートレイン・ボディ制御モジュール（BCM）のデカップリング・フィルタ</li>
+          <li><strong>EV/HVインバータ補助回路</strong>：IGBTゲートドライバー・スナバ（小型・高温対応品）</li>
+          <li><strong>カーオーディオ・ADAS</strong>：信号結合・ノイズフィルタ</li>
+          <li><strong>産業用高温機器</strong>：モーター制御・工業炉制御</li>
+          <li><strong>航空・宇宙</strong>：高信頼性・広温度範囲要求</li>
+        </ul>
+
+        <h2 id="limitations">PPSフィルムの限界・注意点</h2>
+        <ul>
+          <li><strong>高コスト</strong>：PPS樹脂・フィルム製造コストが高く、PETの数倍〜10倍のコスト差がある。高温対応が不要な用途では採用しにくい。</li>
+          <li><strong>小型容量が主体</strong>：薄膜化の難度からnF〜数μFレンジが主体。PPのような大容量（100 μF以上）品は一般的でない。</li>
+          <li><strong>入手性</strong>：PETやPPに比べてメーカー数が少なく、代替品の入手性を確認する必要がある。</li>
+          <li><strong>脆性</strong>：PPSは機械的に硬く脆い面があり、実装後の基板曲げ試験（フレキシブル基板）では割れリスクに注意。</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="pet_film.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">PET（ポリエステル）フィルム</span>
+        </a>
+        <a class="page-nav-item next" href="pen_film.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">PEN（ポリエチレンナフタレート）フィルム</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="pp_film.html">PPフィルム</a>
+          <a href="pet_film.html">PETフィルム</a>
+          <a href="pps_film.html">PPSフィルム</a>
+          <a href="pen_film.html">PENフィルム</a>
+        </div>
+        <div class="footer-col">
+          <h4>車載・規格</h4>
+          <a href="../06_applications/ev_inverter.html">EV・HV向け</a>
+          <a href="../08_standards/automotive.html">AEC-Q200</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

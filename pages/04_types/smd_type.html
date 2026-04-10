@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SMD型フィルムコンデンサを詳解。リフロー実装条件・ランドパターン設計・吸湿管理・車載AEC-Q200対応品の特性と選定ポイント。">
+  <title>SMD型フィルムコンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item active" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">SMD型</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-4</div>
+        <h1>SMD型フィルムコンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Surface Mount Device Type</small></h1>
+        <p class="hero-desc">自動実装機対応のチップ型フィルムコンデンサ。リフロー実装条件・ランドパターン設計・AEC-Q200 車載対応品の要件など、実装技術者が押さえておくべき情報を網羅します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">SMD</span><span class="tag">チップ型</span><span class="tag">リフロー</span>
+          <span class="tag">AEC-Q200</span><span class="tag">ランドパターン</span><span class="tag">車載</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="smd-structure">SMD フィルムコンデンサの構造</h2>
+        <p>
+          SMD（表面実装）型フィルムコンデンサは、積層素子の両端面にメタリコン溶射した電極に
+          さらに<strong>ニッケル／スズめっき</strong>を施して外部電極を形成したチップ部品です。
+          外部電極の積層構造（Zn溶射 → Niバリア → Snめっき）がはんだ付け性と信頼性を確保します。
+        </p>
+
+        <!-- SVG: SMDチップ断面 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="560" height="180" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="280" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">SMDチップ外部電極の断面構造</text>
+            <!-- 素子本体 -->
+            <rect x="120" y="50" width="320" height="90" rx="4" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="280" y="100" text-anchor="middle" font-size="12" fill="#4a6fa5">積層素子</text>
+            <!-- 左端子 -->
+            <rect x="85" y="50" width="35" height="90" fill="#aaa" rx="2"/>
+            <rect x="70" y="55" width="15" height="80" fill="#c0392b" opacity="0.7" rx="2"/>
+            <rect x="55" y="60" width="15" height="70" fill="#f39c12" opacity="0.7" rx="2"/>
+            <!-- 右端子 -->
+            <rect x="440" y="50" width="35" height="90" fill="#aaa" rx="2"/>
+            <rect x="475" y="55" width="15" height="80" fill="#c0392b" opacity="0.7" rx="2"/>
+            <rect x="490" y="60" width="15" height="70" fill="#f39c12" opacity="0.7" rx="2"/>
+            <!-- 凡例 -->
+            <rect x="80" y="158" width="12" height="10" fill="#aaa"/>
+            <text x="96" y="168" font-size="10" fill="#555">Zn溶射</text>
+            <rect x="155" y="158" width="12" height="10" fill="#c0392b" opacity="0.7"/>
+            <text x="171" y="168" font-size="10" fill="#555">Niめっき</text>
+            <rect x="235" y="158" width="12" height="10" fill="#f39c12" opacity="0.7"/>
+            <text x="251" y="168" font-size="10" fill="#555">Snめっき</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">SMD チップの外部電極 3 層構造（Zn→Ni→Sn）</figcaption>
+        </figure>
+
+        <h2 id="reflow">リフロー実装条件</h2>
+        <p>
+          フィルムコンデンサは熱に敏感な PP / PET / PPS フィルムを内包するため、
+          リフロー条件の管理が重要です。各材質の耐熱性を考慮した実装プロファイルを選択します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>条件項目</th><th>鉛フリーはんだ（SAC305）</th><th>フィルムコンデンサ限界</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ピーク温度</td><td>245〜260°C</td><td>260°C（PPS・PEN 品）／ 250°C（PET 品）</td></tr>
+            <tr><td>260°C 以上の時間</td><td>≤ 30 s</td><td>≤ 10 s（推奨）</td></tr>
+            <tr><td>プリヒート（150〜200°C）</td><td>60〜120 s</td><td>120 s 以下</td></tr>
+            <tr><td>昇温速度</td><td>≤ 3°C/s</td><td>≤ 2°C/s（推奨）</td></tr>
+            <tr><td>冷却速度</td><td>≤ 6°C/s</td><td>≤ 4°C/s（熱衝撃防止）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">PP フィルム品のリフロー適性</div>
+          <p>
+            PP の融点は約 165°C のため、一般的な鉛フリーリフロー（260°C ピーク）には
+            PP チップ品はほぼ対応していません。
+            PP 誘電体の SMD 品が必要な場合は、専用低温はんだ（SnBi 系：ピーク 170°C）
+            または専用設計品（特殊高耐熱外装）を使用します。
+          </p>
+        </div>
+
+        <h2 id="land-pattern">ランドパターン設計</h2>
+        <p>
+          SMD フィルムコンデンサのランドパターンは IPC-7351 に準拠して設計します。
+          フィルムコンデンサは MLCC より本体寸法公差が大きい場合があるため、
+          ランドを若干大きめ（推奨 +0.1〜0.2 mm）に設定すると実装不良が低減します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>EIA サイズ</th><th>ランド幅（mm）</th><th>ランド長（mm）</th><th>ギャップ（mm）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0603</td><td>1.0</td><td>0.8</td><td>0.8</td></tr>
+            <tr><td>0805</td><td>1.4</td><td>1.0</td><td>1.2</td></tr>
+            <tr><td>1206</td><td>1.8</td><td>1.2</td><td>1.8</td></tr>
+            <tr><td>1210</td><td>2.6</td><td>1.5</td><td>1.8</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="automotive">AEC-Q200 車載対応品</h2>
+        <p>
+          車載電装品向けフィルムコンデンサは AEC-Q200（受動部品の信頼性規格）への適合が
+          必要です。主要な試験要件は以下の通りです：
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験項目</th><th>AEC-Q200 要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>高温負荷寿命（HTOL）</td><td>最高温度 + 定格電圧 × 1000 h、容量変化 ±5% 以内</td></tr>
+            <tr><td>温度サイクル</td><td>−55°C〜+125°C（150°C 品）× 1000 サイクル</td></tr>
+            <tr><td>耐湿負荷</td><td>85°C / 85% RH × 1000 h（定格電圧印加）</td></tr>
+            <tr><td>はんだ耐熱</td><td>260°C / 10 s × 3 回</td></tr>
+            <tr><td>耐振動</td><td>20 g / 10〜2000 Hz × 各軸 12 h</td></tr>
+            <tr><td>耐機械衝撃</td><td>500 g / 1 ms</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="product-examples">代表的な AEC-Q200 対応 SMD 品</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>シリーズ名</th><th>誘電体</th><th>最高温度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Panasonic</td><td>ECHU（X）</td><td>PPS</td><td>150°C</td></tr>
+            <tr><td>KEMET</td><td>PHE450 / R82</td><td>PPS / PET</td><td>150°C / 125°C</td></tr>
+            <tr><td>Murata</td><td>ECPU</td><td>PPS</td><td>150°C</td></tr>
+            <tr><td>TDK</td><td>FG シリーズ</td><td>PEN / PPS</td><td>125〜150°C</td></tr>
+            <tr><td>WIMA</td><td>SMD series</td><td>PP / PET</td><td>105〜125°C</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="stacked_type.html" class="prev">← 積層型</a>
+        <a href="power_type.html" class="next">電力用 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

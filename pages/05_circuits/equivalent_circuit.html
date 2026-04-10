@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの等価回路を詳解。ESR・ESL・IRの物理的意味、周波数依存性、LCRメータによる測定方法、SPICEモデル作成まで解説。">
+  <title>等価回路 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item active" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">回路特性</a><span class="sep">/</span>
+        <span class="current">等価回路</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-2</div>
+        <h1>等価回路<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Equivalent Circuit Model</small></h1>
+        <p class="hero-desc">実際のコンデンサを忠実に表現する等価回路モデル。ESR・ESL・IR 各パラメータの物理的起源と周波数依存性を理解し、SPICE シミュレーションへの活用まで解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">等価回路</span><span class="tag">ESR</span><span class="tag">ESL</span>
+          <span class="tag">絶縁抵抗</span><span class="tag">SPICE</span><span class="tag">インピーダンス</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="esr">ESR（等価直列抵抗）</h2>
+        <p>
+          ESR はコンデンサの損失成分を一つの直列抵抗で表したものです。
+          物理的には次の成分の和です：
+        </p>
+        <ul>
+          <li><strong>蒸着電極膜抵抗</strong> — シート抵抗 × 形状係数（長さ/幅）</li>
+          <li><strong>メタリコン接触抵抗</strong> — 溶射膜と蒸着膜の接触部</li>
+          <li><strong>誘電体損失</strong> — tanδ × (1/ωC)（周波数に反比例）</li>
+          <li><strong>リード線・端子抵抗</strong> — 特に大電流品では無視できない</li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="formula-title">ESR と誘電正接 tanδ の関係</div>
+          <div class="formula-content">ESR = tanδ / (2πf · C)</div>
+          <div class="formula-note">
+            f: 測定周波数 [Hz]、C: 容量 [F]<br>
+            例：C = 100 nF、tanδ = 0.001、f = 1 kHz の場合<br>
+            ESR = 0.001 / (2π × 1000 × 100×10⁻⁹) ≈ 1.59 Ω
+          </div>
+        </div>
+
+        <h3>ESR の周波数依存性</h3>
+        <p>
+          ESR は周波数によって変化します。低周波では誘電体損失項が支配し ESR は高め、
+          高周波では電極膜抵抗・表皮効果が支配します。
+          フィルムコンデンサは中間周波帯（1 kHz〜数 MHz）で ESR が比較的安定しているのが特長です。
+        </p>
+
+        <h2 id="esl">ESL（等価直列インダクタンス）</h2>
+        <p>
+          ESL はリード線・電極・内部配線の寄生インダクタンスを等価的に一つの直列インダクタで表したものです。
+        </p>
+        <table>
+          <thead>
+            <tr><th>ESL の発生源</th><th>寄与度（典型）</th><th>低減策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>リード線（ラジアル品）</td><td>最大（10〜50 nH）</td><td>リード短縮・SMD 化</td></tr>
+            <tr><td>巻回電流経路</td><td>中（5〜20 nH）</td><td>積層構造・低インダクタンス巻き</td></tr>
+            <tr><td>メタリコン端面</td><td>小（1〜3 nH）</td><td>広面積メタリコン</td></tr>
+            <tr><td>PCB パターン</td><td>回路依存（1〜10 nH）</td><td>ビア直下配置・短配線</td></tr>
+          </tbody>
+        </table>
+
+        <div class="formula-box">
+          <div class="formula-title">自己共振周波数（SRF）</div>
+          <div class="formula-content">f<sub>SRF</sub> = 1 / (2π√(ESL · C))</div>
+          <div class="formula-note">
+            ESL = 10 nH、C = 100 nF の場合：<br>
+            f<sub>SRF</sub> = 1 / (2π√(10×10⁻⁹ × 100×10⁻⁹)) ≈ 5.03 MHz
+          </div>
+        </div>
+
+        <h2 id="ir">IR（絶縁抵抗）</h2>
+        <p>
+          絶縁抵抗 IR はコンデンサの C と並列に存在する高抵抗で、
+          DC 漏れ電流の経路を表します。
+          PP フィルムの IR は 10,000〜100,000 MΩ（または MΩ·μF で時定数表記）と非常に高く、
+          DC 回路でのエネルギー保持特性が優れます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>IR（典型）</th><th>DC 保持時定数（C=1μF）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP</td><td>≥ 100,000 MΩ</td><td>≥ 100,000 s（約 28 時間）</td></tr>
+            <tr><td>PET</td><td>≥ 15,000 MΩ</td><td>≥ 15,000 s</td></tr>
+            <tr><td>PPS</td><td>≥ 10,000 MΩ</td><td>≥ 10,000 s</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="frequency-plot">インピーダンス周波数特性（グラフ解説）</h2>
+        <!-- SVG: インピーダンス-周波数グラフ（対数スケール概念図） -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="580" height="260" viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="290" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">インピーダンス－周波数特性（概念図）</text>
+            <!-- 軸 -->
+            <line x1="60" y1="220" x2="540" y2="220" stroke="#333" stroke-width="1.5"/>
+            <line x1="60" y1="40" x2="60" y2="220" stroke="#333" stroke-width="1.5"/>
+            <!-- 軸ラベル -->
+            <text x="300" y="248" text-anchor="middle" font-size="11" fill="#555">周波数 → （対数スケール）</text>
+            <text x="20" y="135" text-anchor="middle" font-size="11" fill="#555" transform="rotate(-90,20,135)">|Z| [Ω] →</text>
+            <!-- 周波数目盛 -->
+            <text x="110" y="235" text-anchor="middle" font-size="10" fill="#888">1kHz</text>
+            <text x="210" y="235" text-anchor="middle" font-size="10" fill="#888">10kHz</text>
+            <text x="310" y="235" text-anchor="middle" font-size="10" fill="#888">100kHz</text>
+            <text x="410" y="235" text-anchor="middle" font-size="10" fill="#888">1MHz</text>
+            <text x="510" y="235" text-anchor="middle" font-size="10" fill="#888">10MHz</text>
+            <!-- インピーダンス曲線（容量性 → SRF → 誘導性） -->
+            <path d="M60,50 Q110,120 210,160 Q280,185 330,190 Q360,190 380,185 Q420,165 480,100 L540,60" fill="none" stroke="#4a6fa5" stroke-width="2.5"/>
+            <!-- SRF 点 -->
+            <circle cx="330" cy="190" r="5" fill="#e74c3c"/>
+            <line x1="330" y1="195" x2="330" y2="220" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="330" y="212" text-anchor="middle" font-size="10" fill="#e74c3c">SRF</text>
+            <!-- ESR ライン -->
+            <line x1="60" y1="190" x2="540" y2="190" stroke="#e74c3c" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+            <text x="545" y="193" font-size="10" fill="#e74c3c">ESR</text>
+            <!-- 領域ラベル -->
+            <text x="150" y="100" text-anchor="middle" font-size="11" fill="#4a6fa5">容量性</text>
+            <text x="150" y="113" text-anchor="middle" font-size="10" fill="#888">Z ≈ 1/ωC</text>
+            <text x="460" y="100" text-anchor="middle" font-size="11" fill="#9b59b6">誘導性</text>
+            <text x="460" y="113" text-anchor="middle" font-size="10" fill="#888">Z ≈ ωESL</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">コンデンサのインピーダンス周波数特性。SRF でインピーダンス最小（= ESR）、以降は誘導性</figcaption>
+        </figure>
+
+        <h2 id="measurement">LCR メータによる測定</h2>
+        <table>
+          <thead>
+            <tr><th>測定パラメータ</th><th>推奨周波数</th><th>注意事項</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>容量 C・tanδ</td><td>1 kHz（小容量は 10 kHz）</td><td>測定電圧 0.5〜1 V<sub>rms</sub></td></tr>
+            <tr><td>ESR（広帯域）</td><td>10 kHz〜1 MHz</td><td>SRF 近傍で測定すると最小値</td></tr>
+            <tr><td>ESL</td><td>SRF 以上の周波数</td><td>ESL = (Z²−ESR²) / (2πf)²</td></tr>
+            <tr><td>絶縁抵抗 IR</td><td>DC（定格電圧）</td><td>1 分後の安定値を読み取る</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="spice">SPICE モデルの作成</h2>
+        <p>
+          SPICE シミュレーターでコンデンサをモデル化する場合、
+          基本的な RLC 直列モデルは以下の記述で表現できます：
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">SPICE サブサーキット（基本 RLC モデル）</div>
+          <div class="formula-content" style="font-family:monospace;font-size:0.9em;text-align:left;white-space:pre;">.SUBCKT CAP_FILM A K
+L1  A  1  {ESL}
+R1  1  2  {ESR}
+C1  2  K  {C}
+R2  2  K  {IR}
+.ENDS</div>
+          <div class="formula-note">ESL・ESR・C・IR の値をデータシートから代入して使用。<br>より高精度なモデルは周波数依存 ESR を追加する。</div>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="overview.html" class="prev">← 回路特性概要</a>
+        <a href="filter.html" class="next">EMIフィルタ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

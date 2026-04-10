@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの結合・バイパス用途を解説。信号結合・DCカット・電源デカップリングの回路設計、容量値の選定根拠、音響機器での音質への影響。">
+  <title>結合・バイパス回路 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item active" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">回路特性</a><span class="sep">/</span>
+        <span class="current">結合・バイパス</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-6</div>
+        <h1>結合・バイパス回路<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Coupling &amp; Bypass</small></h1>
+        <p class="hero-desc">アナログ信号の段間結合（AC 結合）・電源デカップリング・DC カットなど、フィルムコンデンサの基本用途を解説。容量値の設計根拠から、オーディオ回路での品種選定まで網羅します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">AC結合</span><span class="tag">DCカット</span><span class="tag">デカップリング</span>
+          <span class="tag">バイパス</span><span class="tag">オーディオ</span><span class="tag">遮断周波数</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="coupling">信号結合コンデンサ（AC 結合・DC カット）</h2>
+        <p>
+          アナログ回路の段間にコンデンサを挿入することで、
+          前段の DC バイアス電圧を後段に伝えずに AC 信号成分のみを通過させます。
+          これを <strong>AC 結合</strong>または <strong>DC カット</strong>と呼びます。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">結合コンデンサの遮断周波数（−3 dB）</div>
+          <div class="formula-content">f<sub>c</sub> = 1 / (2π · C · R<sub>load</sub>)</div>
+          <div class="formula-note">
+            f<sub>c</sub> 以下の周波数は −20 dB/dec で減衰する。<br>
+            例：R<sub>load</sub> = 10 kΩ、f<sub>c</sub> = 20 Hz（可聴帯域下限）の場合<br>
+            C = 1/(2π × 20 × 10,000) ≈ <strong>0.8 μF → 1 μF 選定</strong>
+          </div>
+        </div>
+
+        <h3>オーディオ回路での結合コンデンサ</h3>
+        <p>
+          オーディオアンプの段間結合コンデンサは音質に影響すると言われており、
+          特に真空管アンプ・ハイエンドオーディオでは品種選択に注意が払われます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>品種</th><th>音質評価（経験的）</th><th>tanδ</th><th>コスト</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MKP（PP）</td><td>透明感・低域が締まる</td><td>≤0.001</td><td>中〜高</td></tr>
+            <tr><td>MKT（PET）</td><td>温かみ・コストパフォーマンス良好</td><td>≤0.010</td><td>低</td></tr>
+            <tr><td>金属箔 PP（KP）</td><td>解像度・ダイナミクス最高</td><td>≤0.0005</td><td>高</td></tr>
+            <tr><td>PTFE</td><td>超低損失・ニュートラル</td><td>≤0.0002</td><td>非常に高</td></tr>
+          </tbody>
+        </table>
+        <div class="callout callout-info">
+          <div class="callout-title">音質差の科学的根拠</div>
+          <p>
+            コンデンサの音質差は測定可能な範囲（tanδ・非線形性・誘電吸収）で説明できます。
+            誘電吸収（Dielectric Absorption：DA）は印加電圧を急に除去した後にわずかな電荷が
+            再現象として現れる特性で、MKP（DA ≈ 0.01%）は PET（DA ≈ 0.2〜0.5%）より
+            大幅に低く、波形の正確な再現に有利です。
+          </p>
+        </div>
+
+        <h2 id="bypass">バイパスコンデンサ（デカップリング）</h2>
+        <p>
+          電源ラインに並列接続して高周波の電源インピーダンスを低下させるコンデンサを
+          <strong>バイパスコンデンサ</strong>または<strong>デカップリングコンデンサ</strong>と呼びます。
+          スイッチングノイズ・ロジック回路の瞬時電流変動を局所的に供給します。
+        </p>
+
+        <h3>バイパス容量値の選定</h3>
+        <div class="formula-box">
+          <div class="formula-title">必要バイパス容量の推算</div>
+          <div class="formula-content">C ≥ I<sub>transient</sub> × Δt / ΔV<sub>allow</sub></div>
+          <div class="formula-note">
+            I<sub>transient</sub>: 瞬時電流変動 [A]<br>
+            Δt: 応答時間 [s]（通常 1/f<sub>sw</sub> 程度）<br>
+            ΔV<sub>allow</sub>: 許容電源電圧変動 [V]（通常 V<sub>cc</sub> × 1〜5%）
+          </div>
+        </div>
+
+        <h3>複数容量の並列使用</h3>
+        <p>
+          広い周波数帯域をカバーするため、異なる容量値のコンデンサを並列に使用します。
+          各コンデンサの SRF 付近でインピーダンスが最小になるため、
+          異なる SRF の組み合わせが実効的な低インピーダンス帯域を拡大します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>コンデンサ</th><th>容量</th><th>SRF（目安）</th><th>担当周波数帯</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>電解コンデンサ</td><td>100〜1000 μF</td><td>10〜100 kHz</td><td>低周波バルク電荷供給</td></tr>
+            <tr><td>MKT フィルム</td><td>0.1〜10 μF</td><td>0.5〜5 MHz</td><td>中周波スイッチングノイズ</td></tr>
+            <tr><td>MKP 積層 SMD</td><td>1〜100 nF</td><td>5〜50 MHz</td><td>高周波デカップリング</td></tr>
+            <tr><td>MLCC（0402）</td><td>10〜100 nF</td><td>50〜500 MHz</td><td>超高周波 IC ノイズ</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="dc-cut-highvoltage">高電圧回路の DC カット</h2>
+        <p>
+          高電圧回路（数百〜数 kV）の信号結合には、
+          高耐圧フィルムコンデンサが必要です。
+          PP 誘電体の MKP は高電圧時の誘電体損失が低く、
+          また自己回復性があるため高電圧 DC カット用途に最適です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>定格電圧</th><th>推奨品種</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>オーディオ段間（低電圧）</td><td>50〜400 V</td><td>MKP / 金属箔 PP</td></tr>
+            <tr><td>スイッチング電源フィードバック</td><td>250〜630 V</td><td>MKP（ラジアル）</td></tr>
+            <tr><td>高圧アンプ・送信機</td><td>1〜10 kV</td><td>高耐圧 MKP / 油浸含浸型</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="snubber.html" class="prev">← スナバ回路</a>
+        <a href="power_factor.html" class="next">力率改善 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

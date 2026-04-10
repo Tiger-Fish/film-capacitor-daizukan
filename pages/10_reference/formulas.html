@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの設計に使う公式集。インピーダンス・共振・エネルギー・リプル電流・デレーティング・寿命推定・スナバ設計など実務公式を網羅。">
+  <title>公式集 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="../08_standards/safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item active" href="formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <span class="current">公式集</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📚 参考 10-2</div>
+        <h1>公式集<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Design Formulas for Film Capacitors</small></h1>
+        <p class="hero-desc">フィルムコンデンサの回路設計・部品選定・信頼性評価に使う計算式を体系的にまとめた実務リファレンスです。各公式には変数の定義・単位・使用場面を明記しています。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">インピーダンス</span><span class="tag">共振回路</span><span class="tag">エネルギー</span>
+          <span class="tag">スナバ</span><span class="tag">寿命推定</span><span class="tag">デレーティング</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="basic-formulas">基本特性公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">容量の基本式</div>
+          <div class="formula-content">C = ε<sub>0</sub> · ε<sub>r</sub> · A / d</div>
+          <div class="formula-note">
+            C：静電容量 [F]<br>
+            ε<sub>0</sub>：真空の誘電率（8.854 × 10⁻¹² F/m）<br>
+            ε<sub>r</sub>：比誘電率（PP：2.2、PET：3.3、PPS：3.0）<br>
+            A：電極面積 [m²]<br>
+            d：誘電体厚さ [m]
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">容量リアクタンス（容量性インピーダンス）</div>
+          <div class="formula-content">X<sub>C</sub> = 1 / (2π f C) = 1 / (ω C)</div>
+          <div class="formula-note">
+            f：周波数 [Hz]、ω = 2πf：角周波数 [rad/s]<br>
+            【例】C = 1 μF、f = 1 kHz：X<sub>C</sub> = 1/(2π × 1000 × 10⁻⁶) ≈ 159 Ω
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">等価直列インピーダンス（実用等価回路）</div>
+          <div class="formula-content">Z = √[ ESR² + (ωL − 1/ωC)² ]</div>
+          <div class="formula-note">
+            ESR：等価直列抵抗 [Ω]、L = ESL：等価直列インダクタンス [H]<br>
+            SRF（自己共振周波数）では ωL = 1/ωC となり Z = ESR（最小値）
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">自己共振周波数（SRF）</div>
+          <div class="formula-content">f<sub>SRF</sub> = 1 / (2π √(ESL · C))</div>
+          <div class="formula-note">
+            【例】ESL = 20 nH、C = 10 μF：<br>
+            f<sub>SRF</sub> = 1/(2π √(20×10⁻⁹ × 10×10⁻⁶)) = 1/(2π × 14.1 μs) ≈ <strong>11.3 kHz</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">誘電正接（損失角の正接）</div>
+          <div class="formula-content">tan δ = ESR · ω · C = ESR / X<sub>C</sub> = 1 / Q</div>
+          <div class="formula-note">
+            Q：品質係数（= 1/tan δ）<br>
+            【例】ESR = 5 mΩ、C = 100 μF、f = 1 kHz：<br>
+            tan δ = 0.005 × 2π × 1000 × 100×10⁻⁶ ≈ 3.14 × 10⁻³
+          </div>
+        </div>
+
+        <h2 id="energy-formulas">エネルギー・電力公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">蓄積エネルギー</div>
+          <div class="formula-content">E = ½ C V²</div>
+          <div class="formula-note">
+            E：エネルギー [J]、C：容量 [F]、V：電圧 [V]<br>
+            【例（AED）】C = 150 μF、V = 2000 V：E = ½ × 150×10⁻⁶ × 2000² = <strong>300 J</strong><br>
+            【例（DC バスリンク）】C = 1000 μF、V = 800 V：E = ½ × 10⁻³ × 640000 = <strong>320 J</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">誘電損失（自己発熱）</div>
+          <div class="formula-content">P = I<sub>rms</sub>² · ESR = V² · ω · C · tan δ（AC 印加時）</div>
+          <div class="formula-note">
+            P：損失電力 [W]、I<sub>rms</sub>：リプル電流実効値 [A]<br>
+            【例】I<sub>rms</sub> = 20 A、ESR = 3 mΩ：P = 400 × 0.003 = <strong>1.2 W</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">内部温度上昇（自己発熱）</div>
+          <div class="formula-content">ΔT = P · R<sub>th</sub> = I<sub>rms</sub>² · ESR · R<sub>th</sub></div>
+          <div class="formula-note">
+            R<sub>th</sub>：熱抵抗 [°C/W]（部品→周囲）<br>
+            【例】P = 1.2 W、R<sub>th</sub> = 5°C/W：ΔT = <strong>6°C</strong>
+          </div>
+        </div>
+
+        <h2 id="filter-formulas">フィルタ・共振回路公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">RC ローパスフィルタ カットオフ周波数</div>
+          <div class="formula-content">f<sub>c</sub> = 1 / (2π R C)</div>
+          <div class="formula-note">
+            【例】R = 1 kΩ、C = 100 nF：f<sub>c</sub> = 1/(2π × 1000 × 100×10⁻⁹) ≈ <strong>1.59 kHz</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">LC 共振周波数</div>
+          <div class="formula-content">f<sub>0</sub> = 1 / (2π √(L C))</div>
+          <div class="formula-note">
+            【例（IH 誘導加熱）】L = 50 μH、C = 10 μF：<br>
+            f<sub>0</sub> = 1/(2π √(50×10⁻⁶ × 10×10⁻⁶)) = 1/(2π × 7.07×10⁻⁴) ≈ <strong>7.12 kHz</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">共振回路の Q 値と帯域幅</div>
+          <div class="formula-content">Q = (1/R) √(L/C) = f<sub>0</sub> / BW</div>
+          <div class="formula-note">
+            BW：−3 dB 帯域幅 [Hz]<br>
+            Q 値が高いほどシャープな共振（フィルムコンデンサの高 Q が有利）
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">リプル電流による容量変化（近似）</div>
+          <div class="formula-content">ΔV = I · Δt / C（直流充電）または ΔV<sub>pp</sub> = I<sub>rms</sub> / (2π f C)（正弦波）</div>
+          <div class="formula-note">
+            ΔV：電圧リプル [V]<br>
+            【例】I<sub>rms</sub> = 5 A、f = 120 Hz、C = 1000 μF：<br>
+            ΔV<sub>pp</sub> = 5 / (2π × 120 × 10⁻³) ≈ <strong>6.6 V<sub>pp</sub></strong>
+          </div>
+        </div>
+
+        <h2 id="snubber-formulas">スナバ回路設計公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">RC スナバ：サージ電圧抑制</div>
+          <div class="formula-content">V<sub>surge</sub> = V<sub>DC</sub> + I<sub>peak</sub> √(L<sub>stray</sub> / C<sub>snubber</sub>)</div>
+          <div class="formula-note">
+            L<sub>stray</sub>：回路寄生インダクタンス [H]、I<sub>peak</sub>：ターンオフ電流 [A]<br>
+            【例】I<sub>peak</sub> = 50 A、L<sub>stray</sub> = 100 nH、C<sub>snubber</sub> = 1 μF：<br>
+            追加電圧 = 50 × √(100×10⁻⁹ / 10⁻⁶) = 50 × 0.316 ≈ <strong>15.8 V</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">スナバ抵抗損失</div>
+          <div class="formula-content">P<sub>snubber</sub> = ½ C<sub>s</sub> V<sub>DC</sub>² · f<sub>sw</sub></div>
+          <div class="formula-note">
+            C<sub>s</sub>：スナバ容量 [F]、f<sub>sw</sub>：スイッチング周波数 [Hz]<br>
+            【例】C<sub>s</sub> = 100 nF、V<sub>DC</sub> = 600 V、f<sub>sw</sub> = 10 kHz：<br>
+            P = ½ × 100×10⁻⁹ × 360000 × 10000 = <strong>180 W</strong>（注意：大きい）
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">ESL によるサージ電圧（コンデンサ内部）</div>
+          <div class="formula-content">V<sub>ESL</sub> = ESL · dI/dt</div>
+          <div class="formula-note">
+            【例】ESL = 20 nH、dI/dt = 1000 A/μs = 10⁹ A/s：<br>
+            V<sub>ESL</sub> = 20×10⁻⁹ × 10⁹ = <strong>20 V</strong>（低 ESL 品選択の重要性）
+          </div>
+        </div>
+
+        <h2 id="capacitor-combination">コンデンサの接続公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">並列接続</div>
+          <div class="formula-content">C<sub>total</sub> = C<sub>1</sub> + C<sub>2</sub> + … + C<sub>n</sub></div>
+          <div class="formula-note">
+            容量は加算。ESR・ESL は並列合成（1/ESR<sub>total</sub> = 1/ESR<sub>1</sub> + 1/ESR<sub>2</sub> + …）<br>
+            リプル電流定格も並列数倍に増加。
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">直列接続（耐電圧向上）</div>
+          <div class="formula-content">1/C<sub>total</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + … + 1/C<sub>n</sub></div>
+          <div class="formula-note">
+            同一容量 n 個直列：C<sub>total</sub> = C/n、耐電圧 = n × V<sub>R</sub><br>
+            電圧分担を均等化するためブリーダ抵抗（R<sub>bleeder</sub>）を並列接続すること。<br>
+            【ブリーダ抵抗設計】R<sub>bleeder</sub> ≪ 1/(ωC)（容量リアクタンスの 1/10 以下が目安）
+          </div>
+        </div>
+
+        <h2 id="life-estimation">寿命推定公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">電圧加速モデル（逆べき乗則）</div>
+          <div class="formula-content">L = L<sub>0</sub> × (V<sub>0</sub> / V)<sup>n</sup></div>
+          <div class="formula-note">
+            L<sub>0</sub>：定格電圧 V<sub>0</sub> での定格寿命、n = 9（PP の代表値）<br>
+            【例】630 V/1000 h 品を 450 V で使用：L = 1000 × (630/450)⁹ ≈ <strong>20,700 h</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">温度加速モデル（Arrhenius）</div>
+          <div class="formula-content">L = L<sub>0</sub> × exp[ E<sub>a</sub>/k × (1/T − 1/T<sub>0</sub>) ]</div>
+          <div class="formula-note">
+            E<sub>a</sub> = 0.7 eV（代表値）、k = 8.617 × 10⁻⁵ eV/K<br>
+            Dakin 則近似：10°C 下げると寿命 2 倍<br>
+            【例】85°C/1000 h 品を 65°C で使用：L ≈ 1000 × 2² = <strong>4,000 h</strong>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">電圧×温度 複合加速モデル</div>
+          <div class="formula-content">L = L<sub>0</sub> × (V<sub>0</sub>/V)<sup>n</sup> × exp[ E<sub>a</sub>/k × (1/T − 1/T<sub>0</sub>) ]</div>
+          <div class="formula-note">
+            両モデルを乗算。実設計では必ず複合モデルで評価する。<br>
+            動作温度 T には周囲温度 + 自己発熱 ΔT（= I²·ESR·R<sub>th</sub>）を加算する。
+          </div>
+        </div>
+
+        <h2 id="derating-formulas">デレーティング公式</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">電圧デレーティング：必要定格電圧</div>
+          <div class="formula-content">V<sub>rated</sub> ≥ V<sub>peak</sub> / k<sub>V</sub></div>
+          <div class="formula-note">
+            k<sub>V</sub>：デレーティング係数（民生 0.80 / 産業 0.70 / 高信頼 0.50〜0.60）<br>
+            V<sub>peak</sub> = V<sub>DC</sub> + V<sub>AC_peak</sub> + V<sub>surge</sub>（全成分を加算）
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">リプル電流温度補正係数</div>
+          <div class="formula-content">I<sub>allowable</sub> = I<sub>rated</sub> × k<sub>T</sub></div>
+          <div class="formula-note">
+            k<sub>T</sub>（70°C 基準）：25°C → 1.30、55°C → 1.10、85°C → 0.75、100°C → 0.50<br>
+            データシートの基準温度（多くは 70°C）を確認すること。
+          </div>
+        </div>
+
+        <h2 id="unit-conversion">単位換算・定数</h2>
+        <table>
+          <thead>
+            <tr><th>換算</th><th>値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 μF</td><td>10⁻⁶ F = 1,000 nF = 1,000,000 pF</td></tr>
+            <tr><td>1 nF</td><td>10⁻⁹ F = 1,000 pF</td></tr>
+            <tr><td>1 pF</td><td>10⁻¹² F</td></tr>
+            <tr><td>1 nH</td><td>10⁻⁹ H = 1,000 pH</td></tr>
+            <tr><td>1 mΩ</td><td>10⁻³ Ω</td></tr>
+            <tr><td>1 kV</td><td>10³ V</td></tr>
+            <tr><td>ε<sub>0</sub>（真空誘電率）</td><td>8.854 × 10⁻¹² F/m</td></tr>
+            <tr><td>k（Boltzmann 定数）</td><td>8.617 × 10⁻⁵ eV/K = 1.381 × 10⁻²³ J/K</td></tr>
+            <tr><td>1 eV</td><td>1.602 × 10⁻¹⁹ J</td></tr>
+            <tr><td>絶対温度変換</td><td>T [K] = T [°C] + 273.15</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="quick-reference">クイックリファレンス：公式一覧</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>公式</th><th>備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>容量リアクタンス</td><td>X<sub>C</sub> = 1/(2πfC)</td><td>単位 Ω</td></tr>
+            <tr><td>自己共振周波数</td><td>f<sub>SRF</sub> = 1/(2π√(LC))</td><td>L = ESL</td></tr>
+            <tr><td>エネルギー蓄積</td><td>E = ½CV²</td><td>単位 J</td></tr>
+            <tr><td>自己発熱</td><td>P = I²·ESR</td><td>単位 W</td></tr>
+            <tr><td>内部温度上昇</td><td>ΔT = P·R<sub>th</sub></td><td>単位 °C</td></tr>
+            <tr><td>RC カットオフ</td><td>f<sub>c</sub> = 1/(2πRC)</td><td>−3 dB 点</td></tr>
+            <tr><td>LC 共振</td><td>f<sub>0</sub> = 1/(2π√(LC))</td><td>単位 Hz</td></tr>
+            <tr><td>ESL サージ</td><td>V = ESL·dI/dt</td><td>単位 V</td></tr>
+            <tr><td>電圧加速寿命</td><td>L = L<sub>0</sub>·(V<sub>0</sub>/V)<sup>n</sup></td><td>n ≈ 9（PP）</td></tr>
+            <tr><td>温度加速寿命</td><td>L = L<sub>0</sub>·exp[E<sub>a</sub>/k·(1/T − 1/T<sub>0</sub>)]</td><td>E<sub>a</sub> ≈ 0.7 eV</td></tr>
+            <tr><td>直流充電電流</td><td>i(t) = (V/R)·e<sup>−t/(RC)</sup></td><td>時定数 τ = RC</td></tr>
+            <tr><td>電圧変化率</td><td>I = C·dV/dt</td><td>dV/dt 制限に使用</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">公式の適用精度について</div>
+          <p>
+            本ページの公式は実用的な設計計算に使用できますが、
+            ESR・ESL・tanδ は周波数・温度・電圧に依存するパラメータです。
+            精密な設計では各動作条件でのパラメータ値をデータシートまたは実測から取得し、
+            SPICE シミュレーション（各社提供モデル活用）と組み合わせて検証することを推奨します。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="glossary.html" class="prev">← 用語集</a>
+        <a href="faq.html" class="next">FAQ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサのメタリコン（亜鉛溶射）工程を解説。端面溶射の原理・亜鉛粒子の密着メカニズム・接触抵抗とESR・溶射条件管理を詳述。">
+  <title>メタリコン（端面溶射） | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item active" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">メタリコン（端面溶射）</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-7</div>
+        <h1>メタリコン<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Metallikon / Zinc Flame Spraying</small></h1>
+        <p class="hero-desc">巻回・積層素子の端面に亜鉛（Zn）を溶射し、内部蒸着電極と外部端子を低抵抗で接続する工程。ESR・接触信頼性・はんだ付け性を決定づける重要プロセスです。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">メタリコン</span><span class="tag">亜鉛溶射</span><span class="tag">端面電極</span>
+          <span class="tag">ESR</span><span class="tag">フレーム溶射</span><span class="tag">接触抵抗</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="what-is">メタリコンとは</h2>
+        <p>
+          <strong>メタリコン（Metallikon）</strong>とは、フィルムコンデンサ素子の端面に
+          溶融亜鉛粒子を高速で吹き付け、内部の蒸着アルミニウム電極と外部端子を電気的に接続する
+          <em>フレーム溶射（Flame Spraying）</em>技術です。
+        </p>
+        <p>
+          亜鉛ワイヤーをガスフレーム（酸素＋プロパン）で溶融し、圧縮空気で微粒子化・高速噴射します。
+          溶融粒子（直径 20〜100 μm）が端面に衝突・変形・固化することで多孔質の溶射膜を形成し、
+          各層の蒸着アルミ端部と接触します。
+        </p>
+
+        <!-- SVG: メタリコン工程概略 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="640" height="240" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">メタリコン溶射プロセス</text>
+            <!-- 溶射ガン -->
+            <rect x="30" y="80" width="120" height="60" rx="8" fill="#555" opacity="0.8"/>
+            <text x="90" y="107" text-anchor="middle" font-size="11" fill="#fff">溶射ガン</text>
+            <text x="90" y="122" text-anchor="middle" font-size="10" fill="#ddd">(Zn ワイヤ)</text>
+            <!-- フレーム -->
+            <ellipse cx="175" cy="110" rx="20" ry="12" fill="#f39c12" opacity="0.9"/>
+            <ellipse cx="190" cy="110" rx="14" ry="8" fill="#e74c3c" opacity="0.8"/>
+            <!-- 粒子噴射 -->
+            <defs>
+              <marker id="sprm" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                <polygon points="0 0,6 2.5,0 5" fill="#aaa"/>
+              </marker>
+            </defs>
+            <line x1="205" y1="110" x2="330" y2="110" stroke="#888" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#sprm)"/>
+            <!-- 粒子 -->
+            <circle cx="240" cy="105" r="4" fill="#aaa" opacity="0.8"/>
+            <circle cx="265" cy="115" r="3" fill="#aaa" opacity="0.8"/>
+            <circle cx="290" cy="107" r="5" fill="#aaa" opacity="0.8"/>
+            <circle cx="310" cy="113" r="3" fill="#aaa" opacity="0.8"/>
+            <!-- 素子（巻回型） -->
+            <rect x="340" y="50" width="160" height="120" rx="4" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <!-- 内部フィルム層 -->
+            <line x1="340" y1="72" x2="500" y2="72" stroke="#4a6fa5" stroke-width="1" opacity="0.5"/>
+            <line x1="340" y1="90" x2="500" y2="90" stroke="#4a6fa5" stroke-width="1" opacity="0.5"/>
+            <line x1="340" y1="108" x2="500" y2="108" stroke="#4a6fa5" stroke-width="1" opacity="0.5"/>
+            <line x1="340" y1="126" x2="500" y2="126" stroke="#4a6fa5" stroke-width="1" opacity="0.5"/>
+            <line x1="340" y1="144" x2="500" y2="144" stroke="#4a6fa5" stroke-width="1" opacity="0.5"/>
+            <text x="420" y="120" text-anchor="middle" font-size="11" fill="#4a6fa5">素子</text>
+            <!-- 溶射膜（左端面） -->
+            <rect x="330" y="50" width="16" height="120" fill="#aaa" opacity="0.85" rx="2"/>
+            <text x="338" y="185" text-anchor="middle" font-size="10" fill="#666">Zn溶射膜</text>
+            <!-- ガス供給 -->
+            <text x="90" y="165" text-anchor="middle" font-size="10" fill="#e74c3c">O₂ + C₃H₈</text>
+            <text x="90" y="178" text-anchor="middle" font-size="10" fill="#4a6fa5">圧縮空気</text>
+            <!-- 矢印ラベル -->
+            <text x="265" y="145" text-anchor="middle" font-size="10" fill="#888">溶融 Zn 粒子</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">フレーム溶射による亜鉛端面電極形成プロセス</figcaption>
+        </figure>
+
+        <h2 id="mechanism">密着メカニズム</h2>
+        <p>
+          亜鉛溶射膜がアルミ蒸着端面に密着する主なメカニズムは以下の3つです：
+        </p>
+        <ul>
+          <li><strong>機械的アンカー</strong> — 多孔質フィルム端面の凹凸に溶融粒子が入り込み固化</li>
+          <li><strong>拡散接合</strong> — 高温（>400°C）の粒子とアルミ膜の界面で Zn-Al 拡散層が形成</li>
+          <li><strong>酸化物除去</strong> — 高速衝突による Al₂O₃ 薄膜の破砕・露出でメタル接触が実現</li>
+        </ul>
+        <div class="callout callout-info">
+          <div class="callout-title">なぜ亜鉛（Zn）が選ばれるのか</div>
+          <p>
+            亜鉛は融点 419°C と比較的低く溶射が容易、アルミニウムとの接合性が良好、
+            電気抵抗率 5.9 × 10⁻⁸ Ω·m（アルミの約 2.2 倍）で電気特性も良好です。
+            またリード線はんだ付けや外部電極めっきとの親和性も高く、
+            コスト・加工性のバランスで最適な材料です。
+          </p>
+        </div>
+
+        <h2 id="esr-impact">ESR への影響</h2>
+        <p>
+          コンデンサの ESR（等価直列抵抗）は複数の成分から構成されますが、
+          メタリコン溶射の品質が支配的になる周波数帯では接触抵抗が支配的です。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">ESR の主な構成要素</div>
+          <div class="formula-content">ESR = R_film + R_contact + R_lead</div>
+          <div class="formula-note">
+            R_film: 蒸着膜抵抗（シート抵抗 × 形状係数）<br>
+            R_contact: メタリコン接触抵抗（溶射品質依存）<br>
+            R_lead: リード線・端子抵抗
+          </div>
+        </div>
+        <p>
+          溶射膜厚が薄すぎると接触抵抗が増大し ESR 上昇・発熱増加につながります。
+          一般的な溶射膜厚は <strong>0.3〜1.0 mm</strong> です。
+        </p>
+
+        <h2 id="spray-conditions">溶射条件管理</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>典型値</th><th>影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ワイヤ送り速度</td><td>3〜8 m/min</td><td>膜厚・粒子径</td></tr>
+            <tr><td>フレーム温度</td><td>2500〜3000°C（火炎）</td><td>溶融状態・密着強度</td></tr>
+            <tr><td>エア圧力</td><td>0.3〜0.6 MPa</td><td>粒子速度・粒径</td></tr>
+            <tr><td>スプレー距離</td><td>100〜200 mm</td><td>粒子温度・広がり</td></tr>
+            <tr><td>走査速度・回数</td><td>素子サイズ依存</td><td>均一性・膜厚</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="quality-check">溶射後品質確認</h2>
+        <table>
+          <thead>
+            <tr><th>検査項目</th><th>方法</th><th>管理値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>端面抵抗</td><td>4端子法</td><td>≤ 5 mΩ（素子サイズ依存）</td></tr>
+            <tr><td>溶射膜密着強度</td><td>引張試験（サンプリング）</td><td>≥ 5 MPa</td></tr>
+            <tr><td>容量値（初期）</td><td>LCR メータ（1 kHz）</td><td>設計値 ±2%</td></tr>
+            <tr><td>外観</td><td>目視・光学検査</td><td>剥離・空隙・異物なし</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">溶射前の素子乾燥の重要性</div>
+          <p>
+            素子内部に吸湿した状態でメタリコン溶射を行うと、
+            高温の溶融粒子が水分を急激に蒸発させ、内部層間にガス圧が生じて
+            フィルム剥離・破損が起きることがあります。
+            溶射前には必ず<a href="vacuum_drying.html">真空乾燥工程</a>を行います。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="stacking.html" class="prev">← 積層工程</a>
+        <a href="resin_filling.html" class="next">樹脂充填・封止 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

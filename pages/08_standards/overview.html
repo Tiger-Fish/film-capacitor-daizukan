@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの国際規格・安全規格概要。IEC 60384シリーズ・AEC-Q200・UL・PSE・RoHS/REACHなど主要規格の体系と相互関係を解説。">
+  <title>規格概要 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item active" href="overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <span class="current">規格概要</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📋 規格 08-1</div>
+        <h1>規格概要<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Standards Overview</small></h1>
+        <p class="hero-desc">フィルムコンデンサに関わる国際規格・安全規格・車載規格・環境規格の全体像を俯瞰します。IEC 60384 シリーズ・AEC-Q200・X2/Y2 安全規格・RoHS/REACH の体系と相互関係を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">IEC 60384</span><span class="tag">AEC-Q200</span><span class="tag">X2/Y2</span>
+          <span class="tag">UL</span><span class="tag">PSE</span><span class="tag">RoHS</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="standards-landscape">規格の全体像</h2>
+        <p>
+          フィルムコンデンサに関わる規格は目的別に大きく 4 つのカテゴリに分類されます。
+        </p>
+
+        <!-- SVG: 規格体系図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="600" height="280" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">フィルムコンデンサ関連規格の体系</text>
+            <!-- 4カテゴリ -->
+            <rect x="20"  y="40" width="130" height="220" rx="8" fill="#d5e8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="85"  y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6fa5">製品規格</text>
+            <text x="85"  y="82" text-anchor="middle" font-size="10" fill="#555">IEC 60384-1</text>
+            <text x="85"  y="97" text-anchor="middle" font-size="10" fill="#555">（通則）</text>
+            <text x="85" y="117" text-anchor="middle" font-size="10" fill="#555">IEC 60384-11</text>
+            <text x="85" y="132" text-anchor="middle" font-size="10" fill="#555">（MKT）</text>
+            <text x="85" y="152" text-anchor="middle" font-size="10" fill="#555">IEC 60384-16</text>
+            <text x="85" y="167" text-anchor="middle" font-size="10" fill="#555">（MKP）</text>
+            <text x="85" y="187" text-anchor="middle" font-size="10" fill="#555">IEC 60384-17</text>
+            <text x="85" y="202" text-anchor="middle" font-size="10" fill="#555">（含浸 MKP）</text>
+
+            <rect x="165" y="40" width="130" height="220" rx="8" fill="#fde8cc" stroke="#e67e22" stroke-width="2"/>
+            <text x="230" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">安全規格</text>
+            <text x="230" y="82"  text-anchor="middle" font-size="10" fill="#555">IEC 60384-14</text>
+            <text x="230" y="97"  text-anchor="middle" font-size="10" fill="#555">（X/Y クラス）</text>
+            <text x="230" y="117" text-anchor="middle" font-size="10" fill="#555">VDE 0565</text>
+            <text x="230" y="132" text-anchor="middle" font-size="10" fill="#555">（ドイツ）</text>
+            <text x="230" y="152" text-anchor="middle" font-size="10" fill="#555">UL 60384-14</text>
+            <text x="230" y="167" text-anchor="middle" font-size="10" fill="#555">（北米）</text>
+            <text x="230" y="187" text-anchor="middle" font-size="10" fill="#555">PSE / J 60384</text>
+            <text x="230" y="202" text-anchor="middle" font-size="10" fill="#555">（日本）</text>
+
+            <rect x="310" y="40" width="130" height="220" rx="8" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+            <text x="375" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">車載規格</text>
+            <text x="375" y="82"  text-anchor="middle" font-size="10" fill="#555">AEC-Q200</text>
+            <text x="375" y="97"  text-anchor="middle" font-size="10" fill="#555">Rev D（2021）</text>
+            <text x="375" y="117" text-anchor="middle" font-size="10" fill="#555">IATF 16949</text>
+            <text x="375" y="132" text-anchor="middle" font-size="10" fill="#555">（品質 MS）</text>
+            <text x="375" y="152" text-anchor="middle" font-size="10" fill="#555">AEC-Q004</text>
+            <text x="375" y="167" text-anchor="middle" font-size="10" fill="#555">（ESD ガイド）</text>
+
+            <rect x="455" y="40" width="130" height="220" rx="8" fill="#f5d5e8" stroke="#9b59b6" stroke-width="2"/>
+            <text x="520" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b59b6">環境規格</text>
+            <text x="520" y="82"  text-anchor="middle" font-size="10" fill="#555">RoHS 指令</text>
+            <text x="520" y="97"  text-anchor="middle" font-size="10" fill="#555">（EU 2011/65）</text>
+            <text x="520" y="117" text-anchor="middle" font-size="10" fill="#555">REACH 規則</text>
+            <text x="520" y="132" text-anchor="middle" font-size="10" fill="#555">（EC 1907/2006）</text>
+            <text x="520" y="152" text-anchor="middle" font-size="10" fill="#555">IEC 60068-2</text>
+            <text x="520" y="167" text-anchor="middle" font-size="10" fill="#555">（環境試験）</text>
+            <text x="520" y="187" text-anchor="middle" font-size="10" fill="#555">HALOGEN FREE</text>
+            <text x="520" y="202" text-anchor="middle" font-size="10" fill="#555">IEC 61249-2-21</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">フィルムコンデンサ関連規格の 4 カテゴリ</figcaption>
+        </figure>
+
+        <h2 id="iec60384">IEC 60384 シリーズ — 製品規格の基幹</h2>
+        <p>
+          IEC（国際電気標準会議）が制定するフィルムコンデンサの基本品種規格。
+          各パートが特定の誘電体・構造に対応しています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>規格番号</th><th>対象</th><th>主な規定内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 60384-1</td><td>通則（全コンデンサ共通）</td><td>試験方法・表示・一般要件</td></tr>
+            <tr><td>IEC 60384-2</td><td>超小型固定アルミ電解</td><td>（参考：電解コンデンサ）</td></tr>
+            <tr><td>IEC 60384-11</td><td>MKT（PET メタライズド）</td><td>電圧・容量・tanδ・寿命試験</td></tr>
+            <tr><td>IEC 60384-13</td><td>MKP（PP メタライズド）</td><td>電圧・容量・温度係数</td></tr>
+            <tr><td>IEC 60384-14</td><td>安全コンデンサ（X/Y クラス）</td><td>X1/X2/Y1/Y2 の定義・試験・認証</td></tr>
+            <tr><td>IEC 60384-16</td><td>固定フィルムコンデンサ（通信用）</td><td>高信頼グレード品質レベル</td></tr>
+            <tr><td>IEC 60384-17</td><td>含浸型 MKP（電力用）</td><td>大型電力用・含浸フィルムコンデンサ</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="safety-standards">安全規格（X2/Y2）</h2>
+        <p>
+          IEC 60384-14 に基づく安全コンデンサは国ごとに独自認証機関が認定を行います。
+          製品データシートの「Approvals」欄に認証マークが記載されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>認証機関</th><th>地域</th><th>認証マーク</th><th>根拠規格</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VDE（ドイツ電気技術者協会）</td><td>欧州（ドイツ基準）</td><td>VDE マーク</td><td>IEC 60384-14 / DIN VDE</td></tr>
+            <tr><td>ENEC（欧州規格認証）</td><td>EU・欧州全域</td><td>ENEC マーク</td><td>EN 60384-14</td></tr>
+            <tr><td>UL（アンダーライターズ・ラボラトリー）</td><td>北米</td><td>UL マーク</td><td>UL 60384-14</td></tr>
+            <tr><td>CSA（カナダ規格協会）</td><td>カナダ</td><td>CSA マーク</td><td>CAN/CSA C22.2</td></tr>
+            <tr><td>PSE（製品安全電気用品）</td><td>日本</td><td>PSE マーク</td><td>電気用品安全法 / J 60384</td></tr>
+            <tr><td>CQC（中国質量認証）</td><td>中国</td><td>CQC マーク</td><td>GB/T 14472</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="automotive-standards">車載規格（AEC-Q200）</h2>
+        <p>
+          AEC（Automotive Electronics Council）が制定する
+          受動部品向け信頼性認定規格。
+          AEC-Q200 Rev D（2010 年発行・2021 年改訂）が現行版です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験項目</th><th>試験条件</th><th>合否判定</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTOL（高温動作寿命）</td><td>最高温度 + V_R × 1000 h</td><td>ΔC ≤ ±5%、tanδ・IR 規格内</td></tr>
+            <tr><td>熱衝撃（TS）</td><td>−55°C ↔ +125°C × 1000 サイクル</td><td>外観・電気特性変化なし</td></tr>
+            <tr><td>湿中負荷（THB）</td><td>85°C / 85% RH / V_R × 1000 h</td><td>ΔC ≤ ±5%</td></tr>
+            <tr><td>半田耐熱</td><td>260°C リフロー × 3 回</td><td>外観・電気特性変化なし</td></tr>
+            <tr><td>振動</td><td>20 g / 10〜2000 Hz × 各軸 12 h</td><td>断線・容量変化なし</td></tr>
+            <tr><td>機械衝撃</td><td>500 g / 1 ms × 3 軸 3 方向</td><td>同上</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="environmental">環境規制</h2>
+        <table>
+          <thead>
+            <tr><th>規制</th><th>内容</th><th>フィルムコンデンサへの影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EU RoHS 指令（2011/65/EU）</td><td>有害 10 物質の使用制限（Pb・Hg・Cd・Cr6+・PBB・PBDE 等）</td><td>リード端子の鉛フリー化（2006 年以降標準化）</td></tr>
+            <tr><td>EU REACH 規則</td><td>化学物質の登録・評価・認可・制限</td><td>特定 SVHC 物質の含有量申告義務</td></tr>
+            <tr><td>ハロゲンフリー（IEC 61249-2-21）</td><td>臭素・塩素系難燃剤の使用制限</td><td>ケース樹脂・難燃剤の選定に影響</td></tr>
+            <tr><td>中国 RoHS（SJ/T 11363）</td><td>中国版有害物質規制</td><td>中国向け製品への CRoHS 対応証明</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="test-standards">環境試験規格（IEC 60068-2）</h2>
+        <p>
+          コンデンサの信頼性評価に使用する環境試験は IEC 60068-2 シリーズで規定されています：
+        </p>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>試験項目</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 60068-2-1</td><td>低温試験（−55°C 保管・動作）</td></tr>
+            <tr><td>IEC 60068-2-2</td><td>高温試験（+125°C 保管・動作）</td></tr>
+            <tr><td>IEC 60068-2-14</td><td>熱衝撃（急激な温度変化）</td></tr>
+            <tr><td>IEC 60068-2-30</td><td>温湿度サイクル試験</td></tr>
+            <tr><td>IEC 60068-2-6</td><td>正弦波振動試験</td></tr>
+            <tr><td>IEC 60068-2-27</td><td>衝撃試験（ハーフサイン波）</td></tr>
+            <tr><td>IEC 60068-2-11</td><td>塩水噴霧試験（塩害評価）</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="../07_manufacturers/comparison.html" class="prev">← メーカー比較</a>
+        <a href="iec60384.html" class="next">IEC 60384 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサを使ったEMIフィルタ設計を解説。差動モード・コモンモードノイズの違い、Lフィルタ・πフィルタ・T型フィルタの減衰特性、X2/Y2コンデンサの選定。">
+  <title>EMIフィルタ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item active" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">回路特性</a><span class="sep">/</span>
+        <span class="current">EMIフィルタ</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-3</div>
+        <h1>EMI フィルタ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">EMI Filter Design</small></h1>
+        <p class="hero-desc">スイッチング電源・インバータが発生する電磁雑音（EMI）を抑制するフィルタ回路。差動モードと コモンモードノイズの違い、各フィルタ構成の減衰特性、コンデンサ選定の実践知識を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">EMI</span><span class="tag">差動モード</span><span class="tag">コモンモード</span>
+          <span class="tag">Lフィルタ</span><span class="tag">πフィルタ</span><span class="tag">CISPR</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="noise-types">ノイズの種類：差動モードとコモンモード</h2>
+        <p>電源ラインに重畳するノイズは2種類に分類されます：</p>
+
+        <table>
+          <thead>
+            <tr><th>種別</th><th>経路</th><th>主な発生源</th><th>対策コンデンサ</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>差動モード（DM）</strong><br><em>ノーマルモード</em></td>
+              <td>L線→機器→N線</td>
+              <td>スイッチング電流リプル</td>
+              <td>X コンデンサ（L-N 間）</td>
+            </tr>
+            <tr>
+              <td><strong>コモンモード（CM）</strong></td>
+              <td>L/N線→機器→FG（アース）</td>
+              <td>寄生容量経由の漏れ電流</td>
+              <td>Y コンデンサ（L/N-FG 間）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- SVG: EMIフィルタ基本回路 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="620" height="190" viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="310" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a2744">AC 電源 EMI フィルタ（πフィルタ）回路</text>
+            <!-- L ライン -->
+            <line x1="20" y1="70" x2="100" y2="70" stroke="#c0392b" stroke-width="2"/>
+            <text x="10" y="75" font-size="11" fill="#c0392b" font-weight="bold">L</text>
+            <!-- Cx1 (X cap input) -->
+            <line x1="100" y1="70" x2="100" y2="95" stroke="#333" stroke-width="1.5"/>
+            <line x1="88" y1="95" x2="112" y2="95" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="88" y1="101" x2="112" y2="101" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="100" y1="101" x2="100" y2="120" stroke="#333" stroke-width="1.5"/>
+            <text x="118" y="100" font-size="10" fill="#4a6fa5">Cx1</text>
+            <!-- CM コイル L線 -->
+            <line x1="100" y1="70" x2="160" y2="70" stroke="#c0392b" stroke-width="2"/>
+            <path d="M160,70 q8,-14 16,0 q8,-14 16,0 q8,-14 16,0" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <line x1="208" y1="70" x2="270" y2="70" stroke="#c0392b" stroke-width="2"/>
+            <!-- Cy1 (Y cap L-FG) -->
+            <line x1="200" y1="70" x2="200" y2="88" stroke="#333" stroke-width="1.5"/>
+            <line x1="188" y1="88" x2="212" y2="88" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="188" y1="94" x2="212" y2="94" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="200" y1="94" x2="200" y2="155" stroke="#333" stroke-width="1.5"/>
+            <text x="216" y="93" font-size="10" fill="#27ae60">Cy1</text>
+            <!-- Cx2 (X cap output) -->
+            <line x1="270" y1="70" x2="270" y2="95" stroke="#333" stroke-width="1.5"/>
+            <line x1="258" y1="95" x2="282" y2="95" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="258" y1="101" x2="282" y2="101" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="270" y1="101" x2="270" y2="120" stroke="#333" stroke-width="1.5"/>
+            <text x="288" y="100" font-size="10" fill="#4a6fa5">Cx2</text>
+            <!-- 出力L線 -->
+            <line x1="270" y1="70" x2="600" y2="70" stroke="#c0392b" stroke-width="2"/>
+            <!-- N ライン -->
+            <line x1="20" y1="120" x2="100" y2="120" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="10" y="125" font-size="11" fill="#4a6fa5" font-weight="bold">N</text>
+            <!-- Cx1接続N -->
+            <line x1="100" y1="120" x2="270" y2="120" stroke="#4a6fa5" stroke-width="2"/>
+            <!-- CM コイル N線 -->
+            <line x1="160" y1="120" x2="160" y2="120" stroke="#4a6fa5" stroke-width="2"/>
+            <path d="M160,120 q8,-14 16,0 q8,-14 16,0 q8,-14 16,0" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <line x1="208" y1="120" x2="270" y2="120" stroke="#4a6fa5" stroke-width="2"/>
+            <!-- Cy2 N-FG -->
+            <line x1="230" y1="120" x2="230" y2="138" stroke="#333" stroke-width="1.5"/>
+            <line x1="218" y1="138" x2="242" y2="138" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="218" y1="144" x2="242" y2="144" stroke="#27ae60" stroke-width="2.5"/>
+            <line x1="230" y1="144" x2="230" y2="155" stroke="#333" stroke-width="1.5"/>
+            <text x="246" y="143" font-size="10" fill="#27ae60">Cy2</text>
+            <!-- 出力N線 -->
+            <line x1="270" y1="120" x2="600" y2="120" stroke="#4a6fa5" stroke-width="2"/>
+            <!-- FG ライン -->
+            <line x1="20" y1="155" x2="600" y2="155" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="8" y="160" font-size="11" fill="#27ae60" font-weight="bold">FG</text>
+            <!-- 接続点 -->
+            <line x1="200" y1="155" x2="230" y2="155" stroke="#27ae60" stroke-width="1.5"/>
+            <!-- ラベル -->
+            <text x="184" y="58" font-size="10" fill="#9b59b6">CMC</text>
+            <text x="20" y="178" font-size="10" fill="#555">←電源側</text>
+            <text x="540" y="178" font-size="10" fill="#555">負荷側→</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">AC 電源 EMI フィルタの基本構成（CMC: コモンモードチョーク、Cx: X コンデンサ、Cy: Y コンデンサ）</figcaption>
+        </figure>
+
+        <h2 id="filter-topologies">フィルタトポロジーと減衰特性</h2>
+        <table>
+          <thead>
+            <tr><th>トポロジー</th><th>構成</th><th>減衰傾斜</th><th>用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>C フィルタ</strong></td><td>コンデンサのみ</td><td>−20 dB/dec</td><td>軽微なノイズ・低コスト</td></tr>
+            <tr><td><strong>L フィルタ（LC）</strong></td><td>L + C の 1 段</td><td>−40 dB/dec</td><td>標準的なスイッチング電源</td></tr>
+            <tr><td><strong>π フィルタ（CLC）</strong></td><td>C + L + C の 2 段</td><td>−60 dB/dec</td><td>高減衰が必要な機器</td></tr>
+            <tr><td><strong>T フィルタ（LCL）</strong></td><td>L + C + L の 2 段</td><td>−60 dB/dec</td><td>低インピーダンス電源向け</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="capacitor-selection">コンデンサ選定のポイント</h2>
+
+        <h3>X コンデンサ（差動モード）</h3>
+        <ul>
+          <li><strong>容量値</strong>: 0.1〜0.47 μF が一般的。大きいほど低域まで減衰できるが漏れ電流増加</li>
+          <li><strong>定格電圧</strong>: AC 275 V または 305 V（IEC クラス X2）</li>
+          <li><strong>誘電体</strong>: MKP（低 tanδ）または MKT</li>
+          <li><strong>認証</strong>: VDE / UL / PSE 認定品を使用</li>
+        </ul>
+
+        <h3>Y コンデンサ（コモンモード）</h3>
+        <ul>
+          <li><strong>容量値</strong>: 1〜10 nF（漏れ電流規制で上限制約あり）</li>
+          <li><strong>定格電圧</strong>: AC 250〜400 V（IEC クラス Y2）</li>
+          <li><strong>漏れ電流制限</strong>: IEC 60335-1 で機器クラスごとに規定（例：家電 ≤ 0.75 mA、医療 ≤ 0.1 mA）</li>
+          <li><strong>誘電体</strong>: MKP（低 tanδ・低漏れ）</li>
+        </ul>
+
+        <h2 id="standards">EMC 規格と測定</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>対象</th><th>周波数範囲</th><th>限度値カテゴリ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CISPR 22 / EN 55022</td><td>IT 機器（伝導ノイズ）</td><td>150 kHz〜30 MHz</td><td>クラス A（産業）/ B（民生）</td></tr>
+            <tr><td>CISPR 11 / EN 55011</td><td>産業・科学・医療機器</td><td>150 kHz〜30 MHz</td><td>グループ 1/2、クラス A/B</td></tr>
+            <tr><td>IEC 61000-3-2</td><td>高調波電流（電源）</td><td>50/60 Hz 高調波</td><td>クラス A〜D</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">フィルタのインピーダンスマッチング</div>
+          <p>
+            フィルタの減衰特性は電源インピーダンス（通常 50 Ω、LISN 規定）と
+            負荷インピーダンスに依存します。
+            現実の回路では電源インピーダンスが低いため、
+            π フィルタでは入力側 C よりも出力側 C が効果的です。
+            SPICE シミュレーションで実際のインピーダンス条件を確認してから部品値を最終決定します。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="equivalent_circuit.html" class="prev">← 等価回路</a>
+        <a href="resonance.html" class="next">共振特性 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの積層工程を解説。巻回型との構造比較、積層素子の製造方法、層間精度・充填率・ESL低減効果を詳述。">
+  <title>積層工程 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item active" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">積層工程</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-6</div>
+        <h1>積層工程<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Stacking / Lamination Process</small></h1>
+        <p class="hero-desc">フィルムを巻回せず積み重ねて素子を形成する積層構造。巻回型との根本的な違い、製造プロセス、ESL・体積効率・精度面での優位性を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">積層</span><span class="tag">スタック</span><span class="tag">SMD</span>
+          <span class="tag">低ESL</span><span class="tag">チップ型</span><span class="tag">インダクタンス</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="vs-wound">巻回型との構造比較</h2>
+        <p>
+          フィルムコンデンサには<strong>巻回（Wound）型</strong>と<strong>積層（Stacked）型</strong>の2つの基本構造があります。
+          積層型は電流経路が短く、特に高周波特性（低 ESL）と体積効率で優れています。
+        </p>
+
+        <!-- SVG: 巻回型 vs 積層型 比較 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="640" height="200" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <!-- 巻回型 -->
+            <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">巻回型</text>
+            <!-- 巻回を円で表現 -->
+            <ellipse cx="160" cy="110" rx="70" ry="70" fill="none" stroke="#4a6fa5" stroke-width="12" opacity="0.3"/>
+            <ellipse cx="160" cy="110" rx="55" ry="55" fill="none" stroke="#4a6fa5" stroke-width="10" opacity="0.4"/>
+            <ellipse cx="160" cy="110" rx="40" ry="40" fill="none" stroke="#4a6fa5" stroke-width="8" opacity="0.5"/>
+            <ellipse cx="160" cy="110" rx="25" ry="25" fill="none" stroke="#4a6fa5" stroke-width="6" opacity="0.6"/>
+            <ellipse cx="160" cy="110" rx="10" ry="10" fill="#4a6fa5" opacity="0.7"/>
+            <text x="160" y="185" text-anchor="middle" font-size="11" fill="#555">円形断面・長い電流経路</text>
+            <!-- 積層型 -->
+            <text x="480" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">積層型</text>
+            <rect x="390" y="50" width="180" height="14" fill="#cce0f5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="68" width="180" height="14" fill="#4a6fa5" opacity="0.5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="86" width="180" height="14" fill="#cce0f5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="104" width="180" height="14" fill="#4a6fa5" opacity="0.5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="122" width="180" height="14" fill="#cce0f5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="140" width="180" height="14" fill="#4a6fa5" opacity="0.5" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="390" y="158" width="180" height="14" fill="#cce0f5" stroke="#4a6fa5" stroke-width="1"/>
+            <!-- 電極接続 -->
+            <rect x="370" y="50" width="20" height="122" fill="#f39c12" opacity="0.8" rx="2"/>
+            <rect x="570" y="50" width="20" height="122" fill="#e74c3c" opacity="0.8" rx="2"/>
+            <text x="480" y="185" text-anchor="middle" font-size="11" fill="#555">平板積層・短い電流経路・低ESL</text>
+            <!-- 中央区切り線 -->
+            <line x1="320" y1="20" x2="320" y2="190" stroke="#ccc" stroke-width="1" stroke-dasharray="4,4"/>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">巻回型（左）と積層型（右）の断面構造比較</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>特性</th><th>巻回型</th><th>積層型</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ESL（等価直列インダクタンス）</td><td>10〜100 nH</td><td>1〜10 nH（1/10 以下）</td></tr>
+            <tr><td>体積効率</td><td>中</td><td>高（充填率 90%+）</td></tr>
+            <tr><td>容量範囲</td><td>1 nF〜数 mF</td><td>1 pF〜数 μF</td></tr>
+            <tr><td>耐電圧</td><td>DC 50 V〜数 kV</td><td>DC 16 V〜1 kV</td></tr>
+            <tr><td>形状</td><td>円筒・ボックス型</td><td>チップ型（SMD）</td></tr>
+            <tr><td>製造難度</td><td>低（巻回機のみ）</td><td>高（積層精度が必要）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="manufacturing">積層素子の製造方法</h2>
+        <p>積層フィルムコンデンサの主な製造方式は以下の2種類です：</p>
+
+        <h3>① カット＆スタック方式</h3>
+        <p>
+          広幅メタライズドフィルムを所定寸法に切断し、切断片を交互にオフセットしながら積み重ねる方式です。
+          各層のアライメント精度（±0.1 mm 以下）が容量精度と耐電圧を決定します。
+        </p>
+
+        <h3>② ロールtoシート積層方式</h3>
+        <p>
+          2本のメタライズドフィルムロールから連続的に積層し、ブロック状に圧着後に個片カットする方式です。
+          高速・高量産に適し、スマートフォン向け小型 SMD 品の主流となっています。
+        </p>
+
+        <h2 id="esl-reduction">ESL 低減のメカニズム</h2>
+        <p>
+          積層構造で ESL が低い理由は、電流の往路と復路が積層方向で隣接し、
+          それぞれの磁界が打ち消し合うからです（磁束相殺効果）。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">積層構造の ESL 近似式</div>
+          <div class="formula-content">ESL ≈ μ₀ · t · W / (n · L)</div>
+          <div class="formula-note">
+            t: 1層の厚み [m]、W: 電極幅 [m]、n: 積層数、L: 電極長さ [m]<br>
+            積層数 n を増やすほど ESL が低減する。
+          </div>
+        </div>
+
+        <h2 id="pressing">積層ブロックの圧着と個片化</h2>
+        <p>
+          積み重ねた素子ブロックを加熱プレス（温度 80〜120°C、圧力 1〜5 MPa）で圧着し、
+          層間密着を高めます。その後ダイシングソーやレーザーカッターで個片に切断します。
+        </p>
+        <div class="callout callout-info">
+          <div class="callout-title">プレス条件と誘電体特性</div>
+          <p>
+            PP フィルムの積層品ではガラス転移温度（Tg ≈ 0°C）をはるかに超えた弾性領域での加工となるため、
+            プレス温度は融点（Tm ≈ 165°C）の半分以下に抑えます。
+            PET 積層品では Tg（≈78°C）近傍での軟化を利用して密着性を高めます。
+          </p>
+        </div>
+
+        <h2 id="quality">積層精度の管理</h2>
+        <table>
+          <thead>
+            <tr><th>管理項目</th><th>管理値（典型）</th><th>影響する特性</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>層間オフセット精度</td><td>±0.05〜0.1 mm</td><td>容量ばらつき・メタリコン接触面積</td></tr>
+            <tr><td>積層枚数</td><td>設定値 ±1 枚</td><td>容量値・耐電圧</td></tr>
+            <tr><td>プレス後厚み</td><td>設計値 ±2%</td><td>封止性・耐湿性</td></tr>
+            <tr><td>端面平坦度</td><td>反り ≤ 0.1 mm/10 mm</td><td>メタリコン均一性・はんだ実装性</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="winding.html" class="prev">← 巻取り工程</a>
+        <a href="metallikon.html" class="next">メタリコン →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

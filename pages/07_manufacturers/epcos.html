@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EPCOS（TDK傘下）フィルムコンデンサの歴史と製品解説。Siemens起源からTDK統合まで、B32xxxシリーズの命名体系・型番の読み方・TDKブランドとの関係を詳述。">
+  <title>EPCOS | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>07 メーカー</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">07-1</span>メーカー概要</a>
+      <a class="sidebar-item" href="vishay.html"><span class="item-num">07-2</span>Vishay</a>
+      <a class="sidebar-item" href="tdk.html"><span class="item-num">07-3</span>TDK</a>
+      <a class="sidebar-item" href="kemet.html"><span class="item-num">07-4</span>KEMET</a>
+      <a class="sidebar-item" href="panasonic.html"><span class="item-num">07-5</span>Panasonic</a>
+      <a class="sidebar-item" href="murata.html"><span class="item-num">07-6</span>Murata</a>
+      <a class="sidebar-item" href="cornell_dubilier.html"><span class="item-num">07-7</span>Cornell Dubilier</a>
+      <a class="sidebar-item" href="wima.html"><span class="item-num">07-8</span>WIMA</a>
+      <a class="sidebar-item" href="electronicon.html"><span class="item-num">07-9</span>Electronicon</a>
+      <a class="sidebar-item" href="nichicon.html"><span class="item-num">07-10</span>Nichicon</a>
+      <a class="sidebar-item" href="avx.html"><span class="item-num">07-11</span>AVX（京セラ）</a>
+      <a class="sidebar-item" href="wurth.html"><span class="item-num">07-12</span>Würth Elektronik</a>
+      <a class="sidebar-item active" href="epcos.html"><span class="item-num">07-13</span>EPCOS</a>
+      <a class="sidebar-item" href="mundorf.html"><span class="item-num">07-14</span>Mundorf</a>
+      <a class="sidebar-item" href="jb_capacitor.html"><span class="item-num">07-15</span>JB Capacitor</a>
+      <a class="sidebar-item" href="comparison.html"><span class="item-num">07-16</span>メーカー比較</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">メーカー概要</a><span class="sep">/</span>
+        <span class="current">EPCOS</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 メーカー 07-13</div>
+        <h1>EPCOS<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">現：TDK Electronics AG</small></h1>
+        <p class="hero-desc">Siemens とパナソニックの合弁から生まれ、2009 年に TDK に買収された EPCOS。B32xxx 型番体系は今もフィルムコンデンサ業界の標準的な参照品番として広く使われており、現在は TDK Electronics として事業継続しています。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">B32xxx</span><span class="tag">Siemens起源</span><span class="tag">TDK統合</span>
+          <span class="tag">型番体系</span><span class="tag">歴史的ブランド</span><span class="tag">欧州標準</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="history">EPCOS の歴史</h2>
+        <table>
+          <thead>
+            <tr><th>年</th><th>出来事</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1969 年</td><td>Siemens と松下電器がコンポーネント合弁会社「Siemens Matsushita Components」設立</td></tr>
+            <tr><td>1999 年</td><td>合弁解消・独立会社として「EPCOS AG」設立（フランクフルト上場）</td></tr>
+            <tr><td>2000 年代</td><td>欧州最大級のパッシブ部品メーカーとして成長。B32xxx 型番体系が業界標準化</td></tr>
+            <tr><td>2009 年</td><td>TDK Corporation が EPCOS を完全買収（約 11 億 USD）</td></tr>
+            <tr><td>2017 年</td><td>TDK 傘下の電子部品事業を「TDK Electronics AG」に統合</td></tr>
+            <tr><td>現在</td><td>「EPCOS」ブランドは製品型番に残存、法人名は TDK Electronics AG</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="b32xxx-naming">B32xxx 型番体系の読み方</h2>
+        <p>
+          EPCOS が確立した「B3xxxx」型番体系は、現在も TDK Electronics として
+          継続使用されており、業界での事実上の参照標準となっています。
+          クロスリファレンス検索でも広く参照されます。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">型番体系：B32921A3104K289</div>
+          <div class="formula-content" style="font-size:0.9em;">
+            <strong>B</strong> = EPCOS（B 始まりは EPCOS/TDK Electronics）<br>
+            <strong>32</strong> = フィルムコンデンサカテゴリ（32 = フィルム）<br>
+            <strong>9</strong> = サブカテゴリ（9 = 安全コンデンサ X/Y クラス）<br>
+            <strong>21</strong> = シリーズ番号（21 = X2、AC 275 V）<br>
+            <strong>A</strong> = バージョン（A = 標準）<br>
+            <strong>3</strong> = 電圧コード（3 = AC 275/305 V）<br>
+            <strong>104</strong> = 容量コード（10 × 10⁴ pF = 0.1 μF）<br>
+            <strong>K</strong> = 容量精度（K = ±10%）<br>
+            <strong>289</strong> = パッケージ寸法コード
+          </div>
+        </div>
+
+        <h2 id="series-map">主要シリーズマップ</h2>
+        <table>
+          <thead>
+            <tr><th>型番群</th><th>カテゴリ</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>B32520〜B32560</td><td>汎用 MKT（PET）ラジアル</td><td>結合・タイミング・民生</td></tr>
+            <tr><td>B32610〜B32660</td><td>汎用 MKP（PP）ラジアル</td><td>フィルタ・スナバ・産業</td></tr>
+            <tr><td>B32710〜B32790</td><td>MKP（PP）高圧・大容量</td><td>DC リンク・電力用</td></tr>
+            <tr><td>B32921〜B32926</td><td>X2 安全コンデンサ</td><td>EMI フィルタ・電源入力</td></tr>
+            <tr><td>B81122〜B81144</td><td>Y1/Y2 安全コンデンサ</td><td>コモンモード対策</td></tr>
+            <tr><td>B25630〜B25672</td><td>大型電力用・DC バスリンク</td><td>太陽光・風力・産業インバータ</td></tr>
+            <tr><td>B32778〜B32780</td><td>車載 DC バスリンク（AEC-Q200）</td><td>EV/HEV インバータ</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="tdk-transition">TDK 統合後の変化</h2>
+        <p>
+          TDK 買収後の主な変化点：
+        </p>
+        <ul>
+          <li><strong>ブランド表記</strong>：データシート・パッケージは「TDK」ロゴに変更。型番は B3xxxx のまま継続。</li>
+          <li><strong>製造拠点</strong>：ドイツ・エアランゲン工場を中心に継続。中国・インドへの一部移管。</li>
+          <li><strong>品質システム</strong>：TDK の IATF 16949 体制に統合。車載認定品の拡充。</li>
+          <li><strong>製品拡充</strong>：TDK の積層セラミック技術との融合製品（EMI フィルタモジュール等）。</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">「EPCOS」で検索すると TDK の製品が出る理由</div>
+          <p>
+            部品検索サイト（DigiKey・Mouser 等）では
+            メーカー名「EPCOS」と「TDK Electronics」が混在して表示されます。
+            同じ B32xxx 型番でも、製造年によって
+            データシート表紙が「EPCOS」か「TDK」かが異なります。
+            電気特性・寸法・認証は変わっていないため、
+            型番が一致していれば互換品として扱えます。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="wurth.html" class="prev">← Würth Elektronik</a>
+        <a href="mundorf.html" class="next">Mundorf →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

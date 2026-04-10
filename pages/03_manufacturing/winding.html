@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの巻取り工程を解説。2枚フィルムの精密巻回、巻取り張力・巻径・オフセット管理、扁平プレスまでを詳述。">
+  <title>巻取り工程 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item active" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">巻取り工程</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-5</div>
+        <h1>巻取り工程<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Winding Process</small></h1>
+        <p class="hero-desc">スリット済みの2枚メタライズドフィルムを精密に巻回してコンデンサ素子を形成する工程。巻取り張力・オフセット・巻径の管理が容量・ESR・耐圧に直接影響します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">巻取り</span><span class="tag">ワインダー</span><span class="tag">オフセット</span>
+          <span class="tag">扁平プレス</span><span class="tag">巻回素子</span><span class="tag">張力管理</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="principle">巻回の基本原理</h2>
+        <p>
+          巻回型フィルムコンデンサは、<strong>2枚のメタライズドフィルムを互いに逆向きにオフセット（片端出し）させながら同軸に巻回</strong>した構造です。
+          一方のフィルムの蒸着面（電極）が一方の端面から、もう一方のフィルムの蒸着面が反対の端面から、それぞれ突き出した形になります。
+        </p>
+        <p>
+          この構造により、後工程のメタリコン（亜鉛溶射）でそれぞれの電極が独立した外部端子として接続されます。
+        </p>
+
+        <!-- SVG: 巻回断面・オフセット図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="640" height="260" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <!-- ラベル -->
+            <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">巻回素子の断面とオフセット構造</text>
+            <!-- フィルム1（上） -->
+            <rect x="80" y="60" width="480" height="30" fill="#cce0f5" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="70" y="79" text-anchor="end" font-size="11" fill="#4a6fa5">フィルム1</text>
+            <!-- フィルム1 蒸着面（左端突き出し） -->
+            <rect x="60" y="60" width="520" height="10" fill="#4a6fa5" opacity="0.6"/>
+            <text x="60" y="52" text-anchor="start" font-size="10" fill="#4a6fa5">←電極面(蒸着)</text>
+            <!-- フィルム2（下） -->
+            <rect x="100" y="130" width="480" height="30" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+            <text x="90" y="149" text-anchor="end" font-size="11" fill="#27ae60">フィルム2</text>
+            <!-- フィルム2 蒸着面（右端突き出し） -->
+            <rect x="100" y="150" width="520" height="10" fill="#27ae60" opacity="0.6"/>
+            <text x="630" y="165" text-anchor="end" font-size="10" fill="#27ae60">電極面(蒸着)→</text>
+            <!-- オフセット矢印 -->
+            <defs><marker id="arw" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e74c3c"/></marker></defs>
+            <line x1="80" y1="200" x2="100" y2="200" stroke="#e74c3c" stroke-width="2" marker-end="url(#arw)"/>
+            <line x1="100" y1="200" x2="80" y2="200" stroke="#e74c3c" stroke-width="2" marker-end="url(#arw)"/>
+            <text x="90" y="215" text-anchor="middle" font-size="11" fill="#e74c3c">オフセット</text>
+            <text x="90" y="227" text-anchor="middle" font-size="10" fill="#e74c3c">0.5〜2mm</text>
+            <!-- メタリコン側 -->
+            <rect x="40" y="55" width="20" height="140" fill="#f39c12" opacity="0.7" rx="3"/>
+            <text x="50" y="210" text-anchor="middle" font-size="10" fill="#f39c12">端子A</text>
+            <rect x="580" y="55" width="20" height="140" fill="#e74c3c" opacity="0.7" rx="3"/>
+            <text x="590" y="210" text-anchor="middle" font-size="10" fill="#e74c3c">端子B</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">2枚フィルムのオフセット配置と各電極の端面突き出し構造</figcaption>
+        </figure>
+
+        <h2 id="winder">ワインダー（巻取り機）の構成</h2>
+        <p>
+          現代のフィルムコンデンサ用ワインダーは CNC 制御のマルチスピンドル構成が主流で、
+          1台で複数の素子を同時に巻回できます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>機構</th><th>機能</th><th>管理パラメータ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>巻取りスピンドル</td><td>フィルムを回転させ巻回する主軸</td><td>回転数（50〜2000 rpm）</td></tr>
+            <tr><td>テンション制御機構</td><td>フィルム張力をフィードバック制御</td><td>張力 0.1〜5 N（材質・厚み依存）</td></tr>
+            <tr><td>オフセット機構</td><td>2フィルム間の幅方向ずれを設定</td><td>オフセット量 0.5〜3 mm</td></tr>
+            <tr><td>巻長計測器</td><td>フィルム送り量をエンコーダで計測</td><td>巻長精度 ±0.1%</td></tr>
+            <tr><td>自動切断・端末処理</td><td>規定巻長でフィルムを切断し端部固定</td><td>テープ接着 or 静電吸着</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="tension-winding">巻取り張力と素子品質</h2>
+        <p>
+          巻取り張力は素子の内部応力・フィルム間密着度・ ESR に影響します。
+          張力が高すぎると：フィルム伸びによる容量変化、蒸着膜クラック、巻解け困難。
+          張力が低すぎると：層間ずれ・空隙発生、耐電圧低下、ESR 増大。
+        </p>
+        <div class="callout callout-info">
+          <div class="callout-title">テーパーテンション制御</div>
+          <p>
+            巻き始め（小径）から巻き終わり（大径）にかけて張力を徐々に下げる
+            <em>テーパーテンション</em>制御が標準的です。
+            張力テーパー率は 20〜40% が一般的で、大径・大容量品ほど重要になります。
+          </p>
+        </div>
+
+        <h2 id="flat-pressing">扁平プレス（偏平化）</h2>
+        <p>
+          円筒状に巻回された素子は、そのまま使用する場合（円形断面）と、
+          <strong>加圧プレスして扁平断面に変形させる場合</strong>があります。
+          扁平素子は体積効率が高く、基板実装型の小型コンデンサで広く採用されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>形状</th><th>特長</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>円形断面（ノンプレス）</td><td>残留応力なし・均一ESL</td><td>リード線付き大型品、ネジ端子品</td></tr>
+            <tr><td>扁平断面（プレス）</td><td>体積効率↑・薄型化可能</td><td>SMD チップ品、ボックス型ケース品</td></tr>
+          </tbody>
+        </table>
+        <p>
+          プレス工程では温度・圧力・時間のプロファイル管理が重要で、
+          特に PP フィルムでは 80〜100°C に加温してから加圧することで
+          フィルムの弾性回復（スプリングバック）を抑制します。
+        </p>
+
+        <h2 id="winding-count">巻長と容量計算</h2>
+        <div class="formula-box">
+          <div class="formula-title">巻回型コンデンサの容量計算</div>
+          <div class="formula-content">C = ε₀ · εᵣ · (2 × W × L) / d</div>
+          <div class="formula-note">
+            W: 有効電極幅 [m]、L: 巻長（フィルム送り量）[m]、d: フィルム厚 [m]<br>
+            係数 2 は 2 枚のフィルムを対向させることで容量が2倍になるため。<br>
+            ε₀ = 8.854 × 10⁻¹² F/m
+          </div>
+        </div>
+
+        <h2 id="defects">巻回不良と対策</h2>
+        <table>
+          <thead>
+            <tr><th>不良モード</th><th>原因</th><th>対策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>オフセットずれ</td><td>テンション不均一・蛇行</td><td>エッジセンサーによる幅方向位置制御</td></tr>
+            <tr><td>しわ・折れ</td><td>過大張力・ガイドロール汚染</td><td>テンション低減・定期クリーニング</td></tr>
+            <tr><td>容量ばらつき</td><td>巻長計測誤差</td><td>高精度エンコーダ（±0.01 mm 分解能）</td></tr>
+            <tr><td>端面不揃い</td><td>フィルム幅ばらつき</td><td>スリット精度向上・インライン幅測定</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="slitting.html" class="prev">← スリット工程</a>
+        <a href="stacking.html" class="next">積層工程 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの技術用語集。ESR・ESL・tanδ・Dakin則・自己回復・デレーティング・AEC-Q200・PPAP等、実務で使われる200語以上を和英対照で解説。">
+  <title>用語集 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="../08_standards/safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item active" href="glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <span class="current">用語集</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📚 参考 10-1</div>
+        <h1>用語集<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Glossary of Film Capacitor Terms</small></h1>
+        <p class="hero-desc">フィルムコンデンサの設計・評価・調達に使われる技術用語を和英対照で解説します。電気特性・材料・規格・製造・信頼性の各カテゴリに分類しています。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">電気特性</span><span class="tag">材料・誘電体</span><span class="tag">規格・認証</span>
+          <span class="tag">信頼性</span><span class="tag">製造</span><span class="tag">和英対照</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="glossary-electrical">電気特性用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Capacitance (C)</strong></td>
+              <td>静電容量</td>
+              <td>電荷を蓄える能力。単位 F（ファラド）。フィルムコンデンサでは pF〜μF 範囲。</td>
+            </tr>
+            <tr>
+              <td><strong>ESR</strong><br>Equivalent Series Resistance</td>
+              <td>等価直列抵抗</td>
+              <td>コンデンサを直列 RLC 等価回路で表したときの抵抗成分。自己発熱・エネルギー損失の主因。単位 mΩ〜Ω。</td>
+            </tr>
+            <tr>
+              <td><strong>ESL</strong><br>Equivalent Series Inductance</td>
+              <td>等価直列インダクタンス</td>
+              <td>リード・内部巻線の寄生インダクタンス。高周波でインピーダンスが上昇し共振周波数（SRF）を決める。単位 nH。</td>
+            </tr>
+            <tr>
+              <td><strong>tan δ</strong><br>Dissipation Factor</td>
+              <td>誘電正接（損失角の正接）</td>
+              <td>コンデンサの損失を表す無次元数。tan δ = ESR × ω × C。小さいほど高品質。PP 品は ≤0.0003 が典型。</td>
+            </tr>
+            <tr>
+              <td><strong>Q factor</strong></td>
+              <td>Q 値（品質係数）</td>
+              <td>Q = 1/tan δ。共振回路の選択度を示す。フィルムコンデンサは Q = 1000〜10000 と高い。</td>
+            </tr>
+            <tr>
+              <td><strong>IR</strong><br>Insulation Resistance</td>
+              <td>絶縁抵抗</td>
+              <td>DC 印加時の漏れ電流から計算する抵抗値。単位 MΩ または MΩ·μF（容量との積で表現）。</td>
+            </tr>
+            <tr>
+              <td><strong>SRF</strong><br>Self Resonant Frequency</td>
+              <td>自己共振周波数</td>
+              <td>ESL と C が共振する周波数。SRF = 1/(2π√(ESL·C))。SRF 以上ではコンデンサはインダクタとして振る舞う。</td>
+            </tr>
+            <tr>
+              <td><strong>Ripple Current</strong></td>
+              <td>リプル電流（重畳交流電流）</td>
+              <td>DC 電圧に重畳する AC 電流成分の実効値。ESR による自己発熱 P = I²·ESR。単位 A<sub>rms</sub>。</td>
+            </tr>
+            <tr>
+              <td><strong>Dielectric Absorption (DA)</strong></td>
+              <td>誘電吸収（残留電圧）</td>
+              <td>放電後に電荷が再蓄積する現象。DA（%）= V<sub>残留</sub>/V<sub>印加</sub> × 100。サンプル・ホールド回路に影響。</td>
+            </tr>
+            <tr>
+              <td><strong>Voltage Coefficient</strong></td>
+              <td>電圧係数</td>
+              <td>印加電圧によって容量値が変化する特性。フィルムコンデンサは電圧係数がほぼゼロ（セラミックより大幅に優秀）。</td>
+            </tr>
+            <tr>
+              <td><strong>Temperature Coefficient (TC)</strong></td>
+              <td>温度係数</td>
+              <td>温度変化に対する容量変化率。単位 ppm/°C。PP：−200、PET：+400〜+600、PPS：±100 が典型値。</td>
+            </tr>
+            <tr>
+              <td><strong>Rated Voltage (V<sub>R</sub>)</strong></td>
+              <td>定格電圧</td>
+              <td>連続動作可能な最大電圧。DC 定格と AC 定格（実効値）は別物。DC 定格 ≠ AC 定格 × √2。</td>
+            </tr>
+            <tr>
+              <td><strong>Surge Voltage</strong></td>
+              <td>サージ電圧</td>
+              <td>短時間のみ許容される過渡ピーク電圧。一般に定格の 1.2〜1.5 倍、数 ms 以内。</td>
+            </tr>
+            <tr>
+              <td><strong>dV/dt</strong></td>
+              <td>電圧変化率</td>
+              <td>電圧の時間微分 [V/μs]。コンデンサを流れるピーク電流 I = C × dV/dt。スナバ回路設計で重要。</td>
+            </tr>
+            <tr>
+              <td><strong>Impedance (Z)</strong></td>
+              <td>インピーダンス</td>
+              <td>交流に対する合成抵抗。Z = √[ESR² + (1/ωC − ωESL)²]。SRF 付近で最小になる。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="glossary-materials">材料・誘電体用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PP</strong><br>Polypropylene</td>
+              <td>ポリプロピレン</td>
+              <td>最も普及するフィルムコンデンサ誘電体。tanδ 最小クラス、温度係数 −200 ppm/°C、最高 105°C。</td>
+            </tr>
+            <tr>
+              <td><strong>PET</strong><br>Polyethylene Terephthalate</td>
+              <td>ポリエチレンテレフタレート（マイラー）</td>
+              <td>高誘電率（εr ≈ 3.3）、高容積効率。最高 125°C。MKT とも呼ぶ。コスト低い。</td>
+            </tr>
+            <tr>
+              <td><strong>PPS</strong><br>Polyphenylene Sulfide</td>
+              <td>ポリフェニレンサルファイド</td>
+              <td>最高 150°C 対応。温度係数 ±100 ppm/°C と安定。車載 SMD で使用。PET より高コスト。</td>
+            </tr>
+            <tr>
+              <td><strong>PTFE</strong><br>Polytetrafluoroethylene</td>
+              <td>ポリテトラフルオロエチレン（テフロン）</td>
+              <td>最高 200°C、DA 最小（0.01% 以下）、RF・マイクロ波・宇宙向け。高コスト。</td>
+            </tr>
+            <tr>
+              <td><strong>Metallized Film</strong></td>
+              <td>メタライズドフィルム</td>
+              <td>誘電体フィルムに金属（Al または Zn）を蒸着した電極構造。自己回復性あり。薄型・小型化に有利。</td>
+            </tr>
+            <tr>
+              <td><strong>Foil Capacitor</strong></td>
+              <td>金属箔コンデンサ</td>
+              <td>別体の金属箔（Al または Cu）を電極に使う構造。ESR・ESL は若干大きいが、パルス耐量・電流容量が優秀。</td>
+            </tr>
+            <tr>
+              <td><strong>Self-Healing</strong></td>
+              <td>自己回復（セルフヒーリング）</td>
+              <td>局所的に絶縁破壊が起きても、周囲の薄い金属蒸着膜が蒸発・絶縁化し機能を回復する特性。メタライズドフィルム特有。</td>
+            </tr>
+            <tr>
+              <td><strong>Impregnation</strong></td>
+              <td>含浸（インプレグネーション）</td>
+              <td>巻回体を絶縁油や樹脂で含浸すること。電力用大型コンデンサに適用し、耐電圧向上・放熱性改善。</td>
+            </tr>
+            <tr>
+              <td><strong>Dielectric Constant (εr)</strong></td>
+              <td>比誘電率</td>
+              <td>真空に対する誘電率の比。PP：2.2、PET：3.3、PPS：3.0、PTFE：2.1。εr が大きいほど同サイズで大容量。</td>
+            </tr>
+            <tr>
+              <td><strong>Dielectric Strength</strong></td>
+              <td>絶縁破壊電界強度</td>
+              <td>単位厚さあたりの絶縁破壊電圧 [V/μm または V/mm]。PP：550 V/μm、PET：580 V/μm が典型値。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="glossary-construction">構造・製造用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MKP</strong></td>
+              <td>メタライズドポリプロピレンコンデンサ</td>
+              <td>M = Metallized, K = ドイツ語 Kunststoff（プラスチック）, P = Polypropylene。</td>
+            </tr>
+            <tr>
+              <td><strong>MKT</strong></td>
+              <td>メタライズドポリエステルコンデンサ</td>
+              <td>T = Polyethylene Terephthalate（PET）。</td>
+            </tr>
+            <tr>
+              <td><strong>Wound / Stacked</strong></td>
+              <td>巻回型 / 積層型</td>
+              <td>フィルムを円筒状に巻いた構造（巻回型）と、矩形に重ねた構造（積層型）。積層型は ESL が低い。</td>
+            </tr>
+            <tr>
+              <td><strong>Schoopage / Schooping</strong></td>
+              <td>金属溶射（端面電極形成）</td>
+              <td>巻回・積層体の端面に亜鉛を溶射して電極を形成する工程。電気的接触面積を確保し ESR を低減。</td>
+            </tr>
+            <tr>
+              <td><strong>Lead Spacing</strong></td>
+              <td>リードピッチ</td>
+              <td>リード型コンデンサの 2 端子間の基板孔間距離（mm）。標準は 5/7.5/10/15/22.5/27.5 mm。</td>
+            </tr>
+            <tr>
+              <td><strong>SMD / SMT</strong></td>
+              <td>表面実装部品 / 表面実装技術</td>
+              <td>基板のランドパターンに半田付けして実装する部品形態。EIA コード（0402〜2220 等）で寸法を表す。</td>
+            </tr>
+            <tr>
+              <td><strong>Resin Encapsulation</strong></td>
+              <td>樹脂封止（エポキシモールド）</td>
+              <td>巻回体をエポキシ樹脂でコーティング・モールドし、耐湿性・機械強度を向上させる工程。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="glossary-standards">規格・認証用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AEC-Q200</strong></td>
+              <td>AEC-Q200（車載受動部品信頼性規格）</td>
+              <td>Automotive Electronics Council の受動部品信頼性認定規格。Rev D が現行。</td>
+            </tr>
+            <tr>
+              <td><strong>HTOL</strong><br>High Temperature Operating Life</td>
+              <td>高温動作寿命試験</td>
+              <td>最高温度・定格電圧で 1000 時間連続動作させ、容量変化・絶縁劣化を評価する加速試験。</td>
+            </tr>
+            <tr>
+              <td><strong>THB</strong><br>Temperature Humidity Bias</td>
+              <td>温湿中負荷試験</td>
+              <td>85°C/85% RH/定格電圧で 1000 時間。フィルム誘電体の吸湿劣化・端面腐食を評価。</td>
+            </tr>
+            <tr>
+              <td><strong>TC</strong><br>Thermal Cycling</td>
+              <td>熱サイクル試験</td>
+              <td>低温（−55°C）〜高温（T<sub>max</sub>）の急峻な温度変化を繰り返し、膨張収縮による機械ストレスを評価。</td>
+            </tr>
+            <tr>
+              <td><strong>PPAP</strong><br>Production Part Approval Process</td>
+              <td>量産部品承認プロセス</td>
+              <td>車載サプライヤーが新規部品の量産開始前に顧客へ提出する品質承認書類・サンプルのプロセス。</td>
+            </tr>
+            <tr>
+              <td><strong>APQP</strong><br>Advanced Product Quality Planning</td>
+              <td>先行品質計画</td>
+              <td>製品開発の各フェーズで品質を計画・管理するための IATF 16949 要求事項の枠組み。</td>
+            </tr>
+            <tr>
+              <td><strong>FMEA</strong><br>Failure Mode and Effects Analysis</td>
+              <td>故障モード影響解析</td>
+              <td>設計・プロセスの潜在的故障モードを事前に列挙し、発生度・重大度・検出度の RPN で優先順位付け。</td>
+            </tr>
+            <tr>
+              <td><strong>VDE</strong></td>
+              <td>ドイツ電気技術者協会認証</td>
+              <td>ドイツの安全認証機関。X/Y クラス安全コンデンサの主要認証で、欧州で広く要求される。</td>
+            </tr>
+            <tr>
+              <td><strong>ENEC</strong></td>
+              <td>欧州電気認証（European Norms Electrical Certification）</td>
+              <td>欧州 CE マーキングに対応した電気安全認証。VDE と相互承認関係にある。</td>
+            </tr>
+            <tr>
+              <td><strong>PSE</strong></td>
+              <td>電気用品安全法マーク（日本）</td>
+              <td>電気用品安全法に基づく日本の安全認証。X/Y コンデンサ含むスイッチング電源に適用。</td>
+            </tr>
+            <tr>
+              <td><strong>RoHS</strong><br>Restriction of Hazardous Substances</td>
+              <td>有害物質使用制限指令</td>
+              <td>EU の電子機器向け有害物質規制。Pb・Hg・Cd・Cr<sup>6+</sup>・PBB・PBDE・DEHP・BBP・DBP・DIBP を規制。</td>
+            </tr>
+            <tr>
+              <td><strong>REACH</strong></td>
+              <td>化学物質の登録・評価・認可・制限規則（EU）</td>
+              <td>EU の化学物質管理規則。SVHC（高懸念物質）を含む場合は届出・情報伝達義務あり。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="glossary-reliability">信頼性・寿命用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MTBF</strong><br>Mean Time Between Failures</td>
+              <td>平均故障間隔</td>
+              <td>修復可能なシステムの連続動作時間の平均。単位：時間。部品は MTTF（修復不能）で表すことも。</td>
+            </tr>
+            <tr>
+              <td><strong>FIT</strong><br>Failures In Time</td>
+              <td>FIT（故障率単位）</td>
+              <td>10⁹ 素子時間あたりの故障数。1 FIT = 10⁻⁹/h の故障率。医療機器は <1 FIT を要求することが多い。</td>
+            </tr>
+            <tr>
+              <td><strong>Arrhenius Model</strong></td>
+              <td>アレニウスモデル</td>
+              <td>温度と化学反応速度の関係を記述する活性化エネルギーモデル。絶縁劣化の温度加速に広く適用。</td>
+            </tr>
+            <tr>
+              <td><strong>Dakin's Rule</strong></td>
+              <td>Dakin 則</td>
+              <td>温度が 10°C 上昇するごとに絶縁材料の劣化速度が 2 倍になる（寿命半減）という経験則。Arrhenius の近似。</td>
+            </tr>
+            <tr>
+              <td><strong>Derating</strong></td>
+              <td>デレーティング</td>
+              <td>部品を定格より低いストレスで使用すること。電圧・温度・電流の各デレーティングがある。</td>
+            </tr>
+            <tr>
+              <td><strong>Bathtub Curve</strong></td>
+              <td>バスタブ曲線</td>
+              <td>故障率の時間変化モデル。初期故障期（減少）→偶発故障期（一定）→摩耗故障期（増加）の 3 期間。</td>
+            </tr>
+            <tr>
+              <td><strong>Weibull Distribution</strong></td>
+              <td>ワイブル分布</td>
+              <td>部品の寿命分布を記述する確率分布。形状パラメータ β で故障パターン（初期/偶発/摩耗）を表す。</td>
+            </tr>
+            <tr>
+              <td><strong>B10 Life</strong></td>
+              <td>B10 寿命</td>
+              <td>部品群の 10% が故障するまでの時間（10% 故障点の寿命）。AEC-Q200 の合否判定基準。</td>
+            </tr>
+            <tr>
+              <td><strong>LTB</strong><br>Last Time Buy</td>
+              <td>最終購入（ラストタイムバイ）</td>
+              <td>製造中止（EOL）前に長期保管用の在庫を確保するための最終購入機会。長寿命装置設計で重要。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="glossary-circuit">回路・応用用語</h2>
+        <table>
+          <thead>
+            <tr><th>用語（英語）</th><th>日本語</th><th>説明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Snubber</strong></td>
+              <td>スナバ回路</td>
+              <td>パワー半導体のスイッチング時に発生するサージ電圧・電流を吸収する RC または RCD 回路。フィルムコンデンサを使用。</td>
+            </tr>
+            <tr>
+              <td><strong>DC Bus Link Capacitor</strong></td>
+              <td>DC バスリンクコンデンサ</td>
+              <td>インバータ・モータドライブの整流後 DC 母線の電圧安定化用コンデンサ。大容量・大電流対応が必要。</td>
+            </tr>
+            <tr>
+              <td><strong>EMI Filter</strong></td>
+              <td>EMI フィルタ（ノイズフィルタ）</td>
+              <td>電磁干渉（EMI）を抑制するための LC フィルタ。X コンデンサ（ライン間）と Y コンデンサ（ライン－アース間）で構成。</td>
+            </tr>
+            <tr>
+              <td><strong>Power Factor Correction (PFC)</strong></td>
+              <td>力率改善</td>
+              <td>負荷の無効電力を補償し系統の力率を 1 に近づける回路技術。PFC 用コンデンサは AC 高電圧・大容量。</td>
+            </tr>
+            <tr>
+              <td><strong>Resonant Circuit</strong></td>
+              <td>共振回路</td>
+              <td>L と C が共振する回路。IH（誘導加熱）・無線充電・LLC コンバータで使用。フィルム Q 値の高さが重要。</td>
+            </tr>
+            <tr>
+              <td><strong>Sample and Hold</strong></td>
+              <td>サンプル・ホールド回路</td>
+              <td>アナログ信号を瞬時にサンプリングして保持する回路。誘電吸収（DA）が低いフィルムコンデンサが必須。</td>
+            </tr>
+            <tr>
+              <td><strong>Biphasic Truncated Exponential (BTE)</strong></td>
+              <td>二相性切り捨て指数波形</td>
+              <td>AED/ICD の除細動波形。正負 2 相で通電し心筋の再分極を促す。フィルムコンデンサ放電で生成。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">用語の追加・訂正について</div>
+          <p>
+            本用語集は代表的な技術用語を収録しています。
+            各用語の詳細な技術解説は本サイトの各ページ（誘電体比較・各メーカー・規格解説等）を参照してください。
+            公式集（10-2）では本用語集の用語に関連する計算式をまとめています。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="../09_selection/derating.html" class="prev">← デレーティング</a>
+        <a href="formulas.html" class="next">公式集 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

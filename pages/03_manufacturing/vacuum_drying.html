@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの真空乾燥工程を解説。吸湿除去の原理・乾燥条件（温度・真空度・時間）・乾燥不足が及ぼす影響と管理手法を詳述。">
+  <title>真空乾燥 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item active" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">真空乾燥</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-9</div>
+        <h1>真空乾燥<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Vacuum Drying</small></h1>
+        <p class="hero-desc">素子内部の吸着水分を除去する真空乾燥工程。乾燥不足はメタリコン不良・含浸不良・耐圧劣化の根本原因となります。温度・真空度・時間の最適化が信頼性の要です。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">真空乾燥</span><span class="tag">吸湿</span><span class="tag">水分除去</span>
+          <span class="tag">誘電正接</span><span class="tag">耐電圧</span><span class="tag">前処理</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="why-drying">なぜ真空乾燥が必要か</h2>
+        <p>
+          フィルム材料（PP・PET・PPS・PEN）はいずれも吸湿性を持ち、
+          大気中での保管・搬送・加工中に水分を吸着します。
+          素子内部に残留する水分は以下の問題を引き起こします：
+        </p>
+        <ul>
+          <li><strong>誘電正接（tanδ）の増大</strong> — 水分子の双極子損失により高周波特性悪化</li>
+          <li><strong>絶縁抵抗（IR）の低下</strong> — フィルム表面のイオン伝導が増加</li>
+          <li><strong>メタリコン不良</strong> — 溶射高温で水分蒸発→素子内部の気泡・剥離</li>
+          <li><strong>含浸不良</strong> — 含浸油と水分が共存すると乳化・劣化</li>
+          <li><strong>長期信頼性低下</strong> — Al 蒸着膜の酸化加速</li>
+        </ul>
+
+        <h2 id="mechanism">乾燥原理</h2>
+        <p>
+          水分の蒸発速度は圧力（蒸気圧）に依存します。
+          真空下では水の沸点が大幅に低下するため、低温でも効率的な乾燥が可能です。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">水の飽和蒸気圧と沸点</div>
+          <div class="formula-content">P_sat (kPa) → T_bp (°C)</div>
+          <div class="formula-note">
+            101.3 kPa（大気圧）→ 100°C<br>
+            10 kPa → 46°C<br>
+            1 kPa → 7°C<br>
+            0.1 kPa（100 Pa）→ −21°C<br>
+            真空度 100 Pa 以下では室温以下で沸騰するため、熱に弱いフィルムも安全に乾燥できる。
+          </div>
+        </div>
+
+        <h2 id="conditions">乾燥条件の設定</h2>
+        <p>材質・素子サイズ・前工程によって乾燥条件は異なります：</p>
+
+        <table>
+          <thead>
+            <tr><th>素子種別</th><th>乾燥温度</th><th>真空度</th><th>乾燥時間（目安）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP 巻回（小型 ≤ 100 nF）</td><td>60〜70°C</td><td>≤ 500 Pa</td><td>4〜8 h</td></tr>
+            <tr><td>PP 巻回（大型 ≥ 1 μF）</td><td>60〜70°C</td><td>≤ 200 Pa</td><td>12〜24 h</td></tr>
+            <tr><td>PET 巻回</td><td>80〜90°C</td><td>≤ 500 Pa</td><td>6〜12 h</td></tr>
+            <tr><td>PPS 素子</td><td>100〜120°C</td><td>≤ 200 Pa</td><td>8〜16 h</td></tr>
+            <tr><td>電力用大型素子</td><td>70〜90°C</td><td>≤ 100 Pa</td><td>24〜48 h</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">PP フィルムの温度上限</div>
+          <p>
+            PP の融点は約 165°C ですが、60〜70°C を超えると軟化が始まり、
+            重積されたロール・素子が変形するリスクがあります。
+            真空乾燥では「低温・長時間・高真空」が基本戦略です。
+          </p>
+        </div>
+
+        <h2 id="endpoint">乾燥終点の判定</h2>
+        <p>乾燥の完了確認には以下の方法を用います：</p>
+        <ul>
+          <li><strong>重量法</strong> — 乾燥前後の素子重量差が規定値（例: ≤ 0.1 wt%）以下になるまで</li>
+          <li><strong>真空計の安定確認</strong> — チャンバー内の水分蒸発が終われば圧力が安定する</li>
+          <li><strong>IR（絶縁抵抗）確認</strong> — 乾燥後サンプリングで絶縁抵抗が規格値以上であること</li>
+          <li><strong>tanδ 測定（サンプリング）</strong> — 規定の周波数で tanδ が設計値以内であること</li>
+        </ul>
+
+        <h2 id="post-drying">乾燥後の保管</h2>
+        <p>
+          真空乾燥後の素子は大気中に取り出すと即座に再吸湿が始まります。
+          次工程（含浸処理またはメタリコン）までの保管は低湿度環境（RH ≤ 20%）、
+          密閉容器内での管理が必要です。
+          放置可能時間は素子サイズ・材質によりますが、通常 24〜72 時間以内に次工程へ移行します。
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>材質</th><th>吸湿速度（目安）</th><th>乾燥後放置限界</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP</td><td>非常に低い（&lt; 0.01%/24h）</td><td>72 h（低湿度保管）</td></tr>
+            <tr><td>PET</td><td>中程度（≈ 0.1%/24h）</td><td>24 h</td></tr>
+            <tr><td>PPS</td><td>低い（&lt; 0.05%/24h）</td><td>48 h</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="resin_filling.html" class="prev">← 樹脂充填・封止</a>
+        <a href="impregnation.html" class="next">含浸処理 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

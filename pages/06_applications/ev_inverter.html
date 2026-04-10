@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EV/HEVインバータにおけるフィルムコンデンサの役割を解説。DCバスリンクの設計要件、SiC対応低ESL品、AEC-Q200認証、800Vアーキテクチャへの対応。">
+  <title>EV/HEVインバータ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item active" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">EV/HEVインバータ</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-2</div>
+        <h1>EV/HEV インバータ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Electric Vehicle Inverter</small></h1>
+        <p class="hero-desc">電気自動車・ハイブリッド車のモーター駆動インバータにおけるフィルムコンデンサの役割。DC バスリンク設計・SiC 対応・800 V アーキテクチャへの対応と AEC-Q200 認証要件を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">EV</span><span class="tag">DCバス</span><span class="tag">SiC-MOSFET</span>
+          <span class="tag">800Vアーキ</span><span class="tag">AEC-Q200</span><span class="tag">低ESL</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="role">EV インバータにおける役割</h2>
+        <p>
+          EV のパワートレインは「バッテリー → DC バス → インバータ → モーター」の構成で、
+          フィルムコンデンサは <strong>DC バスリンクコンデンサ</strong>として
+          インバータの直流入力側に並列接続されます。主な機能は：
+        </p>
+        <ul>
+          <li>スイッチング素子のオン・オフによるバス電圧リプルの平滑</li>
+          <li>パルス電流の局所供給（配線インダクタンスによる電圧スパイク抑制）</li>
+          <li>回生制動時のエネルギー一時蓄積</li>
+          <li>EMI ノイズのデカップリング</li>
+        </ul>
+
+        <!-- SVG: EV パワートレイン構成 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="640" height="160" viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">EV パワートレイン構成とDCバスリンクコンデンサ</text>
+            <defs><marker id="arv" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4a6fa5"/></marker></defs>
+            <!-- バッテリー -->
+            <rect x="20" y="55" width="90" height="60" rx="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+            <text x="65" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">バッテリー</text>
+            <text x="65" y="97" text-anchor="middle" font-size="10" fill="#555">400/800V</text>
+            <!-- DC バス -->
+            <line x1="110" y1="70" x2="200" y2="70" stroke="#c0392b" stroke-width="2" marker-end="url(#arv)"/>
+            <line x1="110" y1="100" x2="200" y2="100" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="155" y="62" text-anchor="middle" font-size="10" fill="#555">DC バス</text>
+            <!-- DCリンクコンデンサ -->
+            <rect x="195" y="50" width="70" height="70" rx="6" fill="#fde8cc" stroke="#e67e22" stroke-width="2"/>
+            <text x="230" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">DCリンク</text>
+            <text x="230" y="93" text-anchor="middle" font-size="10" fill="#e67e22">コンデンサ</text>
+            <text x="230" y="107" text-anchor="middle" font-size="10" fill="#e67e22">（フィルム）</text>
+            <!-- インバータ -->
+            <rect x="295" y="45" width="120" height="80" rx="6" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="355" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6fa5">インバータ</text>
+            <text x="355" y="95" text-anchor="middle" font-size="10" fill="#555">SiC/IGBT</text>
+            <!-- モーター -->
+            <rect x="455" y="50" width="90" height="70" rx="6" fill="#f5d5e8" stroke="#9b59b6" stroke-width="2"/>
+            <text x="500" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b59b6">モーター</text>
+            <text x="500" y="97" text-anchor="middle" font-size="10" fill="#555">3相AC</text>
+            <!-- 矢印 -->
+            <line x1="265" y1="85" x2="293" y2="85" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arv)"/>
+            <line x1="415" y1="85" x2="453" y2="85" stroke="#9b59b6" stroke-width="2" marker-end="url(#arv)"/>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">EV パワートレインにおける DC リンクコンデンサの位置</figcaption>
+        </figure>
+
+        <h2 id="design-requirements">設計要件</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>400 V アーキ（従来型）</th><th>800 V アーキ（最新型）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>定格 DC 電圧</td><td>450〜500 V</td><td>850〜1000 V</td></tr>
+            <tr><td>容量</td><td>300〜700 μF</td><td>100〜300 μF（高電圧化で低減可）</td></tr>
+            <tr><td>リプル電流（最大）</td><td>100〜300 A<sub>rms</sub></td><td>200〜500 A<sub>rms</sub></td></tr>
+            <tr><td>ESL</td><td>≤ 50 nH</td><td>≤ 20 nH（SiC 対応）</td></tr>
+            <tr><td>最高温度</td><td>85〜105°C（ホットスポット）</td><td>105〜125°C</td></tr>
+            <tr><td>寿命目標</td><td>10〜15 年 / 150,000 km</td><td>15 年 / 200,000 km+</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="sic-impact">SiC 化の影響</h2>
+        <p>
+          SiC-MOSFET の普及（2020 年代）はコンデンサ要求を大きく変えました：
+        </p>
+        <ul>
+          <li><strong>スイッチング速度の増大</strong> — dV/dt が IGBT の 3〜10 倍（50〜100 V/ns）→ 低 ESL が必須</li>
+          <li><strong>スイッチング周波数の増加</strong> — 10〜20 kHz → 50〜100 kHz → リプル電流が高周波化</li>
+          <li><strong>小型化トレンド</strong> — 高効率化で発熱が減り、コンデンサを小型化できる</li>
+          <li><strong>耐熱要求の増加</strong> — SiC モジュール周辺は 125°C 以上になる場合があり、コンデンサの耐熱性が問われる</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">800 V アーキテクチャの利点</div>
+          <p>
+            800 V バッテリーシステム（Porsche Taycan、Hyundai IONIQ6 等）は
+            同じ電力でも電流が半減するため配線・コネクタを細くでき、
+            超高速充電（350 kW+）が可能になります。
+            コンデンサは定格電圧が 2 倍になりますが、電流は減るため
+            実質的な容量（μF）は小さくできます。
+          </p>
+        </div>
+
+        <h2 id="aec-q200">AEC-Q200 認証要件</h2>
+        <p>
+          車載フィルムコンデンサには AEC-Q200 Rev D（2010/2021）への適合が必須です。
+          DC バスリンク用の主要試験項目：
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験</th><th>条件</th><th>判定基準</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTOL（高温動作寿命）</td><td>最高温度 + V<sub>R</sub> × 1000 h</td><td>ΔC ≤ ±5%、tanδ・IR 規格内</td></tr>
+            <tr><td>熱衝撃</td><td>−55°C ↔ +125°C × 1000 サイクル</td><td>外観・電気特性</td></tr>
+            <tr><td>湿中負荷</td><td>85°C / 85% RH × 1000 h、V<sub>R</sub> 印加</td><td>ΔC ≤ ±5%</td></tr>
+            <tr><td>振動</td><td>20 g / 10〜2000 Hz × 各軸 12 h</td><td>断線・外観・容量</td></tr>
+            <tr><td>耐機械衝撃</td><td>500 g / 1 ms × 3 方向</td><td>同上</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="product-trend">製品トレンドと代表メーカー</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>製品シリーズ</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vishay</td><td>MKP1848 HV / DC-Link</td><td>超低 ESL・フラットケース・バスバー対応</td></tr>
+            <tr><td>TDK</td><td>B25670 / B32778</td><td>高リプル耐量・広容量ラインナップ</td></tr>
+            <tr><td>KEMET</td><td>C4AE / C4AJ (AEC-Q200)</td><td>車載認定・高温対応</td></tr>
+            <tr><td>Panasonic</td><td>ECWF EV Series</td><td>小型・高エネルギー密度</td></tr>
+            <tr><td>Cornell Dubilier</td><td>975D / SCD Series</td><td>超低 ESL（&lt;10 nH）・SiC 最適化</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="overview.html" class="prev">← 応用概要</a>
+        <a href="solar_inverter.html" class="next">太陽光発電 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

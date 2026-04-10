@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="車載フィルムコンデンサの規格解説。AEC-Q200 Rev D全試験項目・IATF 16949品質システム・PPAP・APQP・8Dレポートなど車載サプライチェーンの実務を詳述。">
+  <title>車載規格 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expand="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item active" href="automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">規格概要</a><span class="sep">/</span>
+        <span class="current">車載規格</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📋 規格 08-4</div>
+        <h1>車載規格<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Automotive Standards — AEC-Q200</small></h1>
+        <p class="hero-desc">車載フィルムコンデンサに必須の AEC-Q200 Rev D 全試験項目・合否基準、IATF 16949 品質システム、PPAP・APQP などサプライチェーン要件の実務解説。EV/HEV 対応での特別要求事項も含みます。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">AEC-Q200</span><span class="tag">IATF 16949</span><span class="tag">PPAP</span>
+          <span class="tag">HTOL</span><span class="tag">熱衝撃</span><span class="tag">EV対応</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="aec-overview">AEC-Q200 とは</h2>
+        <p>
+          AEC（Automotive Electronics Council）は Chrysler・Ford・GM の 3 社が
+          1994 年に設立した車載電子部品の信頼性標準化機関です。
+          AEC-Q200 は受動部品（コンデンサ・抵抗・インダクタ等）向けの
+          信頼性認定規格で、現行版は <strong>Rev D（2010 年発行、2021 年改訂）</strong>です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>対象部品</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AEC-Q100</td><td>集積回路（IC）</td></tr>
+            <tr><td>AEC-Q101</td><td>ディスクリート半導体（ダイオード・トランジスタ）</td></tr>
+            <tr><td>AEC-Q200</td><td>受動部品（コンデンサ・抵抗・インダクタ等）</td></tr>
+            <tr><td>AEC-Q004</td><td>ESD ガイドライン</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="stress-tests">AEC-Q200 ストレス試験一覧</h2>
+        <p>
+          AEC-Q200 Rev D では以下の試験が規定されています。
+          フィルムコンデンサに適用される主要試験を示します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験番号</th><th>試験名</th><th>条件</th><th>判定基準</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Test 1</td><td>HTOL（高温動作寿命）</td><td>T_max + V_R × 1000 h</td><td>ΔC ≤ ±5%、tanδ・IR 規格内</td></tr>
+            <tr><td>Test 2</td><td>TC（熱衝撃）</td><td>−55°C ↔ +T_max × 1000 サイクル（液槽またはエアー）</td><td>外観・電気特性変化なし</td></tr>
+            <tr><td>Test 3</td><td>TMCL（熱機械サイクル）</td><td>−55°C ↔ +125°C × ランプ 2°C/min × 1000 サイクル</td><td>外観・電気特性変化なし</td></tr>
+            <tr><td>Test 4</td><td>THB（湿中負荷）</td><td>85°C / 85% RH / V_R × 1000 h</td><td>ΔC ≤ ±5%</td></tr>
+            <tr><td>Test 5</td><td>HAST（高加速温湿度）</td><td>130°C / 85% RH / V_R × 96 h（オプション）</td><td>ΔC ≤ ±5%</td></tr>
+            <tr><td>Test 6</td><td>Vibration（振動）</td><td>20 g / 10〜2000 Hz × 各軸 12 h</td><td>断線・外観・容量変化なし</td></tr>
+            <tr><td>Test 7</td><td>Mechanical Shock（機械衝撃）</td><td>500 g / 1 ms / 3 軸各 3 方向</td><td>同上</td></tr>
+            <tr><td>Test 8</td><td>Board Flex（基板曲げ）</td><td>SMD 品のみ / 基板変位 3 mm × 3 サイクル</td><td>ΔC ≤ ±5%</td></tr>
+            <tr><td>Test 9</td><td>Solder Heat（半田耐熱）</td><td>260°C リフロー × 3 回（SMD）/ 260°C 半田槽（リード）</td><td>外観・電気特性変化なし</td></tr>
+            <tr><td>Test 10</td><td>Lead Pull（リード引張）</td><td>リード型：10 N の引張力</td><td>断線・容量変化なし</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="sample-size">サンプルサイズと統計的根拠</h2>
+        <p>
+          AEC-Q200 の各試験では、所定のサンプルサイズと合格基準（0 不良）が規定されています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験カテゴリ</th><th>標準サンプル数</th><th>合格基準</th><th>信頼度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTOL・TC・THB（寿命系）</td><td>77 個</td><td>0 不良</td><td>90% 信頼度 / 90% 生存率（B10 寿命）</td></tr>
+            <tr><td>半田耐熱・振動・衝撃（機械系）</td><td>10〜22 個</td><td>0 不良</td><td>品種確認レベル</td></tr>
+            <tr><td>Board Flex（SMD）</td><td>10 個</td><td>0 不良</td><td>実装耐性確認</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="iatf16949">IATF 16949 — 車載品質マネジメントシステム</h2>
+        <p>
+          AEC-Q200 が部品の信頼性試験規格であるのに対し、
+          IATF 16949 は製造プロセス・品質システム全体を規定する
+          マネジメントシステム規格（ISO 9001 の車載版拡張）です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>要求事項</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PPAP（量産承認プロセス）</td><td>新規部品・設計変更時の量産前承認書類提出</td></tr>
+            <tr><td>APQP（先行品質計画）</td><td>設計・試作・量産立ち上げの各段階での品質計画</td></tr>
+            <tr><td>FMEA（故障モード影響解析）</td><td>設計・プロセスの潜在的故障モードの事前分析</td></tr>
+            <tr><td>SPC（統計的工程管理）</td><td>製造工程の統計的監視・管理（Cpk ≥ 1.33 等）</td></tr>
+            <tr><td>MSA（測定システム解析）</td><td>検査・測定装置の精度・再現性確認（GR&R 解析）</td></tr>
+            <tr><td>8D レポート</td><td>品質問題発生時の 8 ステップ原因究明・是正報告</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="ppap-levels">PPAP レベル</h2>
+        <p>
+          PPAP（Production Part Approval Process）は提出書類の量により
+          5 つのレベルに分かれます：
+        </p>
+        <table>
+          <thead>
+            <tr><th>レベル</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Level 1</td><td>部品保証書（PSW）のみ提出</td></tr>
+            <tr><td>Level 2</td><td>PSW + 限定的な支援データ</td></tr>
+            <tr><td>Level 3</td><td>PSW + 完全な支援データ（標準的な新規採用時）</td></tr>
+            <tr><td>Level 4</td><td>顧客指定のフォーマット・データ</td></tr>
+            <tr><td>Level 5</td><td>Level 3 に加え、製造拠点でのサンプル確認</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="ev-special-requirements">EV/HEV 向け特別要求事項</h2>
+        <p>
+          電動車両向けフィルムコンデンサでは、AEC-Q200 の標準要件に加えて
+          以下の追加要求が一般的です：
+        </p>
+        <ul>
+          <li><strong>高温対応</strong> — SiC インバータ周辺では T_max = 125°C（AEC-Q200 標準）を超え 150°C 要求も</li>
+          <li><strong>絶縁耐圧強化</strong> — 800 V アーキ対応では DC 1000 V + サージマージン</li>
+          <li><strong>EMC 試験</strong> — CISPR 25（車載 EMC）への対応確認</li>
+          <li><strong>火炎伝播試験</strong> — FMVSS 302 / ISO 3795（車室内材料燃焼試験）</li>
+          <li><strong>耐薬品性</strong> — 冷却液（エチレングリコール系）・フラックスへの耐性</li>
+          <li><strong>長期寿命証明</strong> — 15 年 / 200,000 km 相当の加速寿命試験データ</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">AEC-Q200 認定と「AEC-Q200 準拠」の違い</div>
+          <p>
+            データシートに「AEC-Q200 Qualified」と記載されている品種は、
+            AEC が定めた試験を実施し合格した製品です。
+            一方「AEC-Q200 Compliant」や「Designed for AEC-Q200」は
+            仕様上適合しているものの、第三者試験未実施の場合があります。
+            車載採用時は「Qualified」品を選択し、
+            PPAP 提出が可能かどうかをサプライヤーに確認することが重要です。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="safety.html" class="prev">← 安全規格</a>
+        <a href="../09_selection/guide.html" class="next">選定ガイド →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

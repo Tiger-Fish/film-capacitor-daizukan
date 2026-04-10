@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="照明機器におけるフィルムコンデンサの役割を解説。LEDドライバのEMI対策X2コンデンサ、電解コンデンサ代替による長寿命化、HID電子安定器での使用を詳述。">
+  <title>照明機器 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item active" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">照明機器</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-6</div>
+        <h1>照明機器<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Lighting Applications</small></h1>
+        <p class="hero-desc">LED ドライバの EMI 対策 X2 コンデンサ、電解コンデンサ代替による長寿命化、HID 電子安定器のコンデンサ。照明の長寿命化トレンドとフィルムコンデンサの果たす役割を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">LEDドライバ</span><span class="tag">X2コンデンサ</span><span class="tag">電解代替</span>
+          <span class="tag">50,000時間</span><span class="tag">HID安定器</span><span class="tag">調光</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="led-driver">LED ドライバ回路の構成</h2>
+        <p>
+          LED 照明の寿命（50,000 時間以上）を実現するうえで、
+          ドライバ回路内のコンデンサが寿命のボトルネックになりがちです。
+          標準的な非絶縁型 LED ドライバ回路のコンデンサ使用箇所：
+        </p>
+        <ul>
+          <li><strong>AC 入力フィルタ（X2 コンデンサ）</strong> — 差動モード EMI 抑制</li>
+          <li><strong>整流後バスコンデンサ</strong> — 電源リプル平滑（従来は電解、フィルム代替が進む）</li>
+          <li><strong>スイッチング段スナバ</strong> — サージ電圧吸収</li>
+          <li><strong>出力フィルタ</strong> — LED 電流リプル低減</li>
+        </ul>
+
+        <h2 id="electrolytic-replacement">電解コンデンサ代替の重要性</h2>
+        <p>
+          アルミ電解コンデンサは電解液の蒸発で寿命が制限されます。
+          105°C 定格品でも最高温度での寿命は 2,000〜5,000 時間程度で、
+          LED 素子の寿命（50,000 h）に追いつきません。
+        </p>
+        <p>
+          フィルムコンデンサへの置き換えにより：
+        </p>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>電解コンデンサ</th><th>フィルムコンデンサ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>105°C 寿命</td><td>2,000〜5,000 h</td><td>50,000 h+（電圧デレーティングで）</td></tr>
+            <tr><td>容量の温度依存性</td><td>大きい（低温で大幅低下）</td><td>小さい（PP で ±2% / −40〜+85°C）</td></tr>
+            <tr><td>ESR 温度依存性</td><td>低温で著しく増大</td><td>ほぼ一定</td></tr>
+            <tr><td>極性</td><td>あり（逆接厳禁）</td><td>なし</td></tr>
+            <tr><td>サイズ</td><td>小型（高エネルギー密度）</td><td>やや大きい</td></tr>
+            <tr><td>コスト</td><td>低い</td><td>やや高い</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">電解レス設計（Electrolytic-Free）</div>
+          <p>
+            最新の高効率 LED ドライバでは電解コンデンサを全廃し、
+            フィルムコンデンサのみで構成する「電解レス設計」が普及しています。
+            PFC（力率改善）回路と組み合わせることで
+            バスコンデンサ容量を小さくしつつリプルを許容し、
+            より小型のフィルムコンデンサで代替できます。
+          </p>
+        </div>
+
+        <h2 id="x2-for-led">LED ドライバの X2 コンデンサ</h2>
+        <p>
+          AC 電源ライン入力段の EMI フィルタには X2 安全コンデンサが必須です。
+          LED ドライバでの選定ポイント：
+        </p>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>典型値</th><th>根拠</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>定格電圧</td><td>AC 275 V または 305 V</td><td>IEC クラス X2、系統最大電圧対応</td></tr>
+            <tr><td>容量</td><td>0.1〜0.47 μF</td><td>差動モード EMI（150 kHz〜30 MHz）の抑制</td></tr>
+            <tr><td>誘電体</td><td>MKP（PP）</td><td>低 tanδ・低損失・長寿命</td></tr>
+            <tr><td>認証</td><td>VDE / UL / PSE</td><td>市場要求（EU・北米・日本）</td></tr>
+            <tr><td>最高使用温度</td><td>110°C</td><td>LED ドライバ内部温度（密閉器具）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="hid-ballast">HID ランプ電子安定器</h2>
+        <p>
+          水銀灯・メタルハライドランプなどの HID（高輝度放電）ランプは
+          電子安定器（Electronic Ballast）で駆動されます。
+          HID 安定器のコンデンサ用途：
+        </p>
+        <ul>
+          <li><strong>点灯補助コンデンサ（始動用）</strong> — ランプ始動時の高電圧パルス発生回路</li>
+          <li><strong>共振コンデンサ</strong> — LC 共振で高周波矩形波をサイン波形に変換</li>
+          <li><strong>力率改善コンデンサ</strong> — 電源力率を改善（AC 定格品）</li>
+        </ul>
+        <p>
+          HID 安定器では高電圧（始動時に数 kV）・高周波（数十〜数百 kHz）・
+          高温（器具内 80〜105°C）への対応が必要で、
+          PP の MKP フィルムコンデンサが広く採用されています。
+        </p>
+
+        <h2 id="dimming">調光回路とコンデンサ</h2>
+        <p>
+          TRIAC 調光や PWM 調光では、スイッチング時のサージ電流・高調波が発生します。
+          調光対応 LED ドライバには通常のフィルタコンデンサに加えて
+          サージ吸収用のフィルムコンデンサ（MKP、数十 nF〜数百 nF）が
+          AC 入力側に追加されます。
+        </p>
+
+        <h2 id="product-examples">代表的な照明向けフィルムコンデンサ</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>シリーズ</th><th>定格</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>KEMET</td><td>R46 / R82</td><td>AC 275〜310 V（X2）</td><td>小型・UL/VDE 認定</td></tr>
+            <tr><td>TDK</td><td>B32922 / B32923</td><td>AC 275〜305 V（X2）</td><td>高温対応・幅広容量</td></tr>
+            <tr><td>Vishay</td><td>MKP338 / MKT370</td><td>AC 250〜305 V</td><td>低コスト・PSE 対応</td></tr>
+            <tr><td>WIMA</td><td>MKP-X2</td><td>AC 275 V</td><td>ドイツ品質・長寿命</td></tr>
+            <tr><td>Panasonic</td><td>ECWU / ECWF</td><td>DC 50〜630 V</td><td>電解代替・105°C 対応</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="audio.html" class="prev">← オーディオ機器</a>
+        <a href="industrial.html" class="next">産業機器 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

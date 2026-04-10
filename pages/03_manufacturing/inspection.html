@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの検査工程を解説。全数検査と抜き取り検査の使い分け、容量・ESR・耐電圧・絶縁抵抗・外観検査の各手法と判定基準を詳述。">
+  <title>検査工程 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item active" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">検査工程</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-11</div>
+        <h1>検査工程<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Inspection &amp; Testing</small></h1>
+        <p class="hero-desc">製造完了品の品質を保証する検査工程。全数電気検査・外観検査から抜き取り信頼性試験まで、各検査項目の目的・測定方法・合否基準を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">品質検査</span><span class="tag">全数検査</span><span class="tag">耐電圧</span>
+          <span class="tag">絶縁抵抗</span><span class="tag">ESR</span><span class="tag">AEC-Q200</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">検査体系の概要</h2>
+        <p>
+          フィルムコンデンサの出荷検査は大きく3層で構成されます：
+        </p>
+        <ul>
+          <li><strong>全数電気検査</strong> — 全品に対して基本電気特性と耐電圧を確認</li>
+          <li><strong>全数外観検査</strong> — 外観・寸法の自動検査（カメラ・レーザー）</li>
+          <li><strong>抜き取り信頼性試験</strong> — ロット代表品で寿命・環境耐性を確認（AQL 基準）</li>
+        </ul>
+
+        <h2 id="electrical">全数電気検査</h2>
+
+        <h3>① 容量測定</h3>
+        <p>
+          LCR メータを用いて規定周波数（通常 1 kHz または 10 kHz）で静電容量を測定します。
+          測定条件（周波数・温度・測定電圧）は IEC 60384-1 に準拠します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>容量範囲</th><th>測定周波数</th><th>判定基準（例）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>≤ 100 nF</td><td>10 kHz または 1 MHz</td><td>公称値 ±5%（J 級）</td></tr>
+            <tr><td>100 nF〜10 μF</td><td>1 kHz</td><td>公称値 ±5%（J 級）</td></tr>
+            <tr><td>≥ 10 μF</td><td>100 Hz</td><td>公称値 ±10%（K 級）</td></tr>
+          </tbody>
+        </table>
+
+        <h3>② 損失角（tanδ）測定</h3>
+        <p>
+          容量測定と同時に誘電正接 tanδ を測定します。
+          tanδ が規格値を超える場合、素子内部の吸湿・含浸不足・蒸着膜劣化が疑われます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体材質</th><th>測定周波数</th><th>tanδ 上限</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP（MKP）</td><td>1 kHz</td><td>≤ 0.001（10 × 10⁻⁴）</td></tr>
+            <tr><td>PET（MKT）</td><td>1 kHz</td><td>≤ 0.010</td></tr>
+            <tr><td>PPS（MKI）</td><td>1 kHz</td><td>≤ 0.003</td></tr>
+          </tbody>
+        </table>
+
+        <h3>③ 耐電圧試験（Hi-Pot）</h3>
+        <p>
+          製品定格電圧の 1.5〜2.0 倍の DC または AC 電圧を規定時間（1〜5 秒）印加し、
+          絶縁破壊・過大漏れ電流がないことを確認します。
+          全数自動試験機（Hi-Pot Tester）でインライン検査を行います。
+        </p>
+        <div class="callout callout-warning">
+          <div class="callout-title">耐電圧試験の注意点</div>
+          <p>
+            過剰な電圧・長時間の印加はコンデンサに電気的ストレスを与え、
+            試験後の製品寿命を短縮させます。
+            試験電圧と時間は規格（IEC 60384-1 等）の範囲内に厳密に管理します。
+          </p>
+        </div>
+
+        <h3>④ 絶縁抵抗（IR）測定</h3>
+        <p>
+          DC 電圧（通常 定格電圧）を印加し、1〜2 分後の漏れ電流から絶縁抵抗を算出します。
+          吸湿・ピンホール・汚染などのスクリーニングに有効です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>容量値</th><th>判定基準</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>≤ 0.33 μF</td><td>IR ≥ 30,000 MΩ（または IR×C ≥ 10,000 MΩ·μF）</td></tr>
+            <tr><td>≥ 0.33 μF</td><td>IR×C（時定数） ≥ 10,000 MΩ·μF</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="visual">外観・寸法検査</h2>
+        <p>
+          高速ラインスキャンカメラとレーザー変位計を組み合わせた自動外観検査機で、
+          全数品の外観・外形寸法を検査します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>検査項目</th><th>方法</th><th>不良モード</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>外形寸法</td><td>レーザー変位計</td><td>寸法過大・過小、変形</td></tr>
+            <tr><td>外装傷・欠け</td><td>カメラ（可視光）</td><td>ケース割れ・テープ剥離</td></tr>
+            <tr><td>リード線曲がり</td><td>カメラ + 画像処理</td><td>ピッチ不良・端子傾き</td></tr>
+            <tr><td>マーキング</td><td>OCR</td><td>印字欠け・誤印字</td></tr>
+            <tr><td>メタリコン色調</td><td>カラーカメラ</td><td>溶射不足・酸化変色</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="sampling">抜き取り信頼性試験</h2>
+        <p>
+          出荷ロットからサンプルを抜き取り、下記の信頼性試験を実施します。
+          AQL（Acceptable Quality Limit）はクラスに応じて 0.1〜1.0% に設定されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>試験項目</th><th>条件（IEC 60384-1 準拠）</th><th>評価項目</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>高温負荷寿命</td><td>最高カテゴリー温度 + 定格電圧 × 1000 h</td><td>容量変化 ±5%、tanδ、IR</td></tr>
+            <tr><td>温度サイクル</td><td>−40°C ↔ +85°C（125°C）× 100 サイクル</td><td>容量変化・外観・IR</td></tr>
+            <tr><td>湿中負荷</td><td>40°C / 93% RH × 500 h（定格電圧印加）</td><td>容量・tanδ・IR</td></tr>
+            <tr><td>はんだ耐熱</td><td>260°C / 10 s（リフロー相当）</td><td>外観・容量変化 ±5%</td></tr>
+            <tr><td>耐振動</td><td>10〜500 Hz / 5 g × 2 h（各 3 軸）</td><td>外観・容量・リード強度</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="traceability">トレーサビリティ</h2>
+        <p>
+          車載品（AEC-Q200 対応）では製造ロットの完全なトレーサビリティが要求されます。
+          各素子の製造日時・装置 ID・検査データはデータベースに記録され、
+          フィールド不良発生時の原因追跡（ルートコーズ解析）に活用されます。
+        </p>
+        <div class="callout callout-info">
+          <div class="callout-title">エージング（初期安定化）処理</div>
+          <p>
+            出荷前に定格電圧を一定時間（例: 1〜24 h）印加するエージング処理を行うことがあります。
+            初期の自己回復動作（微小欠陥の自然修復）を促進し、
+            フィールドでの早期故障（乳児死亡率）を低減する効果があります。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="impregnation.html" class="prev">← 含浸処理</a>
+        <a href="packaging.html" class="next">梱包・出荷 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

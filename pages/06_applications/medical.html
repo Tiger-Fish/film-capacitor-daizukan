@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="医療機器におけるフィルムコンデンサの役割。除細動器のエネルギー蓄積・MRIの傾斜磁場電源・X線装置の高圧電源・超音波診断装置のパルス発生回路を解説。">
+  <title>医療機器 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item active" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">医療機器</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-8</div>
+        <h1>医療機器<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Medical Equipment</small></h1>
+        <p class="hero-desc">除細動器のエネルギー蓄積、MRI 傾斜磁場電源、X 線装置の高圧電源、超音波診断装置のパルス発生。命に関わる医療機器が求める超高信頼フィルムコンデンサの役割を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">除細動器</span><span class="tag">MRI</span><span class="tag">X線</span>
+          <span class="tag">超音波</span><span class="tag">IEC 60601</span><span class="tag">植込み型</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="medical-requirements">医療機器の特殊要件</h2>
+        <p>
+          医療機器に使用されるコンデンサは一般産業用とは異なる
+          厳格な要件を満たす必要があります：
+        </p>
+        <table>
+          <thead>
+            <tr><th>要件</th><th>内容</th><th>根拠</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>超高信頼性</td><td>故障率 &lt; 1 FIT（10億時間で1回以下）</td><td>機器故障が患者の生命に直結</td></tr>
+            <tr><td>漏れ電流規制</td><td>患者接触部 ≤ 10 μA（IEC 60601-1）</td><td>微弱電流でも心臓への影響リスク</td></tr>
+            <tr><td>トレーサビリティ</td><td>製造ロット・検査記録の完全保管</td><td>不具合発生時の原因追跡義務</td></tr>
+            <tr><td>長期供給保証</td><td>10〜20 年以上の部品継続供給</td><td>医療機器の長い市場寿命（EOSL 問題）</td></tr>
+            <tr><td>滅菌対応（植込み型）</td><td>EtO ガス滅菌・放射線滅菌耐性</td><td>体内埋植デバイスの無菌保証</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">医療グレードコンデンサの認証</div>
+          <p>
+            医療機器向けコンデンサは通常の品種規格（IEC 60384 シリーズ）に加え、
+            機器メーカーによる品質認定（QPL: Qualified Products List）が必要です。
+            植込み型医療機器（ペースメーカー・ICD）では
+            FDA/CE の承認を受けた部品のみ使用可能です。
+          </p>
+        </div>
+
+        <h2 id="defibrillator">除細動器（AED / ICD）</h2>
+        <p>
+          除細動器は心室細動を停止させるため、
+          蓄積したエネルギーを心臓に瞬間的に放電します。
+          フィルムコンデンサは除細動器の<strong>エネルギー蓄積コンデンサ</strong>として
+          中核部品です。
+        </p>
+
+        <!-- SVG: 除細動器の放電波形 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="560" height="180" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="280" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">除細動器の二相性切断指数波形（BTE 波形）</text>
+            <!-- 軸 -->
+            <line x1="50" y1="150" x2="510" y2="150" stroke="#999" stroke-width="1"/>
+            <line x1="50" y1="30" x2="50" y2="155" stroke="#999" stroke-width="1"/>
+            <text x="280" y="168" text-anchor="middle" font-size="11" fill="#555">時間（ms）</text>
+            <text x="15" y="95" text-anchor="middle" font-size="11" fill="#555" transform="rotate(-90,15,95)">電流（A）</text>
+            <!-- 0ライン -->
+            <line x1="50" y1="100" x2="510" y2="100" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="42" y="103" text-anchor="end" font-size="10" fill="#999">0</text>
+            <!-- 第一相（正） -->
+            <path d="M50,100 C80,100 90,45 120,42 C160,38 190,42 240,65 C270,77 290,95 300,100" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+            <!-- 第二相（負） -->
+            <path d="M300,100 C310,105 320,125 360,128 C400,131 430,125 460,110 C490,97 505,100 510,100" fill="none" stroke="#3498db" stroke-width="2.5"/>
+            <!-- ラベル -->
+            <text x="170" y="35" text-anchor="middle" font-size="11" fill="#e74c3c" font-weight="bold">第一相（正相）</text>
+            <text x="170" y="48" text-anchor="middle" font-size="10" fill="#e74c3c">〜8 ms</text>
+            <text x="400" y="142" text-anchor="middle" font-size="11" fill="#3498db" font-weight="bold">第二相（逆相）</text>
+            <text x="400" y="155" text-anchor="middle" font-size="10" fill="#3498db">〜4 ms</text>
+            <!-- 目盛り -->
+            <text x="300" y="163" text-anchor="middle" font-size="10" fill="#555">10</text>
+            <text x="510" y="163" text-anchor="middle" font-size="10" fill="#555">20</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">二相性切断指数波形（BTE）— 現代の AED が採用する波形。第一相でエネルギーを投入し、第二相で残留電荷を逆方向に放出して効果を高める。</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>体外式 AED</th><th>植込み型 ICD</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>蓄積電圧</td><td>1,000〜2,000 V DC</td><td>700〜900 V DC</td></tr>
+            <tr><td>蓄積エネルギー</td><td>100〜360 J</td><td>20〜40 J</td></tr>
+            <tr><td>充電時間</td><td>5〜15 秒（AC 電源）</td><td>3〜10 秒（電池）</td></tr>
+            <tr><td>放電時間</td><td>10〜20 ms</td><td>10〜20 ms</td></tr>
+            <tr><td>コンデンサ構成</td><td>MKP フィルム × 2〜4 個</td><td>アルミ電解（小型化優先）または MKP</td></tr>
+            <tr><td>寿命</td><td>5〜10 年（AED 本体）</td><td>5〜8 年（電池依存）</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          体外式 AED ではフィルムコンデンサ（PP/MKP）が長期信頼性と
+          低漏れ電流特性から採用されています。
+          植込み型 ICD では体積制約からアルミ電解が多用されますが、
+          より小型の高電圧フィルムコンデンサへの置き換え研究が進んでいます。
+        </p>
+
+        <h2 id="mri">MRI（磁気共鳴画像法）</h2>
+        <p>
+          MRI 装置は超伝導磁石（1.5〜3 T）に加え、
+          傾斜磁場コイル・RF 送受信コイルのための
+          大電力パルス電源を持ちます。
+        </p>
+        <ul>
+          <li>
+            <strong>傾斜磁場電源の DC リンク</strong> —
+            傾斜磁場アンプ（数十 kW）の DC バス平滑。
+            高速スイッチング（数十 kHz）・大電流リプル対応が必要。
+          </li>
+          <li>
+            <strong>RF アンプのデカップリング</strong> —
+            RF 送信アンプ（数 kW・64/128 MHz）の電源安定化。
+            低 ESL・低 tanδ が要求される。
+          </li>
+          <li>
+            <strong>シム電源フィルタ</strong> —
+            磁場均一性補正用シムコイルの電源ノイズ除去。
+          </li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>MRI タイプ</th><th>磁場強度</th><th>傾斜磁場電源要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>一般診断用</td><td>1.5 T</td><td>DC 600〜800 V、数十 mF、100〜300 A<sub>rms</sub></td></tr>
+            <tr><td>高解像度診断用</td><td>3 T</td><td>DC 800〜1200 V、数十〜数百 mF、300〜500 A<sub>rms</sub></td></tr>
+            <tr><td>研究用</td><td>7 T+</td><td>DC 1200 V+、大型バンク構成、特注品</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="xray">X 線装置</h2>
+        <p>
+          X 線撮影装置・CT スキャナでは X 線管に数十〜数百 kV の
+          高電圧パルスを印加します。フィルムコンデンサは以下で使用されます：
+        </p>
+        <ul>
+          <li><strong>高圧電源（HVPS）の平滑コンデンサ</strong> — 数十〜150 kV DC の高電圧平滑。直列積み上げ構成が一般的。</li>
+          <li><strong>インバータ DC リンク</strong> — 高周波インバータ式 X 線電源の直流平滑。</li>
+          <li><strong>スナバ回路</strong> — 高電圧スイッチング素子の保護。</li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>X 線装置種別</th><th>管電圧</th><th>コンデンサ要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>歯科用デジタル X 線</td><td>60〜90 kV</td><td>低容量・小型・高信頼</td></tr>
+            <tr><td>一般撮影（DR）</td><td>40〜150 kV、数百 mA</td><td>中容量・高圧耐性・繰り返しパルス</td></tr>
+            <tr><td>CT スキャナ</td><td>80〜140 kV（連続）</td><td>高容量・高リプル・高デューティ</td></tr>
+            <tr><td>血管造影（アンギオ）</td><td>60〜120 kV・高フレームレート</td><td>超高速充放電・高精度</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">高電圧直列積み上げ設計</div>
+          <p>
+            150 kV の高圧平滑には、定格 3 kV のコンデンサを 50 個直列接続する
+            などの積み上げ設計が用いられます。
+            各コンデンサに並列にブリーダ抵抗を接続して電圧分担を均等化します。
+            各コンデンサの絶縁耐圧には十分なデレーティング（50〜70% 使用）が必要です。
+          </p>
+        </div>
+
+        <h2 id="ultrasound">超音波診断装置</h2>
+        <p>
+          超音波診断装置（エコー）は 1〜20 MHz の超音波パルスを
+          送受信して体内画像を生成します。
+          フィルムコンデンサはトランスデューサ駆動パルス発生回路で使用されます：
+        </p>
+        <ul>
+          <li><strong>パルサー回路の充電コンデンサ</strong> — トランスデューサへの高電圧パルス（数十〜数百 V）供給</li>
+          <li><strong>T/R スイッチ周辺のデカップリング</strong> — 送受信切替時の電源安定化</li>
+          <li><strong>受信アンプ電源デカップリング</strong> — 微弱エコー信号検出のためのノイズ最小化</li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>超音波プローブ種別</th><th>周波数</th><th>コンデンサ要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>腹部・心臓</td><td>1〜5 MHz</td><td>DC 100〜200 V・低 ESL・広温度動作</td></tr>
+            <tr><td>表在・血管</td><td>5〜15 MHz</td><td>DC 50〜100 V・超低 ESL・SMD 対応</td></tr>
+            <tr><td>経食道・カテーテル内</td><td>5〜20 MHz</td><td>超小型・植込み近接・低漏れ電流</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="implantable">植込み型医療機器（IMD）</h2>
+        <p>
+          心臓ペースメーカー・ICD・神経刺激装置などの植込み型デバイスでは、
+          コンデンサに極めて特殊な要件が課せられます：
+        </p>
+        <table>
+          <thead>
+            <tr><th>要件</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>超小型・高エネルギー密度</td><td>体内スペース厳しく制約（デバイス全体で数 cm³）</td></tr>
+            <tr><td>体液耐性</td><td>ハーメチックシール（気密封止）で水分・生体液から保護</td></tr>
+            <tr><td>MRI 対応（MR コンディショナル）</td><td>強磁場・RF 加熱での安全性確保</td></tr>
+            <tr><td>電磁耐性（EMI）</td><td>携帯電話・空港の金属探知機など外部電磁波への耐性</td></tr>
+            <tr><td>10〜15 年無交換動作</td><td>再手術リスクを避けるため長寿命が必須</td></tr>
+          </tbody>
+        </table>
+        <p>
+          植込み型では専用設計のタンタル電解・アルミ電解が主流ですが、
+          ICD の高電圧蓄積（700〜900 V）にはポリプロピレン系の
+          特殊フィルムコンデンサが採用されています。
+        </p>
+
+        <h2 id="medical-standards">医療機器関連規格</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>対象</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 60601-1</td><td>医用電気機器の基本安全・必須性能（漏れ電流規定含む）</td></tr>
+            <tr><td>IEC 60601-1-2</td><td>医用電気機器の EMC</td></tr>
+            <tr><td>ISO 14971</td><td>医療機器のリスクマネジメント</td></tr>
+            <tr><td>ISO 13485</td><td>医療機器の品質マネジメントシステム</td></tr>
+            <tr><td>FDA 21 CFR Part 820</td><td>米国 QSR（品質システム規則）</td></tr>
+            <tr><td>MIL-PRF-19978</td><td>軍用・高信頼フィルムコンデンサ規格（医療にも準用）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="medical-products">医療機器向け代表製品</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>シリーズ・型式</th><th>用途</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>KEMET</td><td>C4D / C4AQ（医療グレード）</td><td>除細動器・AED</td><td>高電圧 MKP・高エネルギー密度・長寿命</td></tr>
+            <tr><td>Cornell Dubilier</td><td>940C / SCD（医療向け）</td><td>MRI・X 線電源</td><td>超低 ESL・高リプル耐量・トレーサビリティ</td></tr>
+            <tr><td>Vishay</td><td>MKP1848 / KP1830（医療品質）</td><td>X 線・超音波</td><td>高精度・広容量・PPAP 対応</td></tr>
+            <tr><td>AVX</td><td>FFB / FFBB（植込み型用）</td><td>ICD エネルギー蓄積</td><td>超小型・高電圧・ハーメチック対応</td></tr>
+            <tr><td>Murata</td><td>ECPU（医療グレード）</td><td>超音波・診断機器</td><td>SMD・低 ESL・AEC-Q200 相当品質</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="industrial.html" class="prev">← 産業機器</a>
+        <a href="../07_manufacturers/overview.html" class="next">メーカー概要 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

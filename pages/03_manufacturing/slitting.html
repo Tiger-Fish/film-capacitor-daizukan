@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサのスリット工程を解説。広幅マザーロールから所定幅のスリットロールを切り出す工程、刃先精度・テンション管理・端面品質の重要性を詳述。">
+  <title>スリット工程 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item active" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">スリット工程</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-4</div>
+        <h1>スリット工程<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Slitting Process</small></h1>
+        <p class="hero-desc">蒸着済み広幅マザーロールを製品仕様の幅に精密スリットする工程。刃先精度・テンション制御・静電気対策が端面品質と後工程の巻取り精度を左右します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">スリット</span><span class="tag">マザーロール</span><span class="tag">刃先</span>
+          <span class="tag">テンション</span><span class="tag">端面品質</span><span class="tag">幅精度</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="role">スリット工程の役割</h2>
+        <p>
+          真空蒸着装置では、効率と均一性のためにフィルムを<strong>広幅（通常 500〜1500 mm 幅）</strong>でロールに巻き取ります。
+          これを<em>マザーロール（Mother Roll）</em>と呼びます。
+          スリット工程ではこのマザーロールを、後工程（巻取り・積層）で必要とされる<strong>製品幅に精密分割</strong>します。
+        </p>
+        <p>
+          コンデンサの容量は電極幅（有効幅）に比例するため、スリット幅の精度が容量精度に直結します。
+          高精度品種では幅許容差 ±0.05 mm 以下が要求されます。
+        </p>
+
+        <!-- SVG: スリット装置概略 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="680" height="220" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <!-- マザーロール -->
+            <ellipse cx="70" cy="110" rx="50" ry="50" fill="#4a6fa5" opacity="0.8"/>
+            <ellipse cx="70" cy="110" rx="30" ry="30" fill="#1a2744" opacity="0.9"/>
+            <ellipse cx="70" cy="110" rx="8" ry="8" fill="#666"/>
+            <text x="70" y="180" text-anchor="middle" font-size="11" fill="#333">マザーロール</text>
+            <text x="70" y="193" text-anchor="middle" font-size="10" fill="#666">(広幅)</text>
+            <!-- フィルム経路 -->
+            <rect x="120" y="100" width="400" height="20" fill="#dce8f5" stroke="#4a6fa5" stroke-width="1"/>
+            <!-- テンションロール -->
+            <rect x="190" y="88" width="16" height="44" rx="8" fill="#888"/>
+            <text x="198" y="148" text-anchor="middle" font-size="10" fill="#555">TR</text>
+            <!-- スリット刃 -->
+            <line x1="300" y1="70" x2="300" y2="150" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="295,72 305,72 300,62" fill="#c0392b"/>
+            <polygon points="295,148 305,148 300,158" fill="#c0392b"/>
+            <text x="300" y="175" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">スリット刃</text>
+            <line x1="330" y1="70" x2="330" y2="150" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="325,72 335,72 330,62" fill="#c0392b"/>
+            <polygon points="325,148 335,148 330,158" fill="#c0392b"/>
+            <!-- テンションロール2 -->
+            <rect x="380" y="88" width="16" height="44" rx="8" fill="#888"/>
+            <text x="388" y="148" text-anchor="middle" font-size="10" fill="#555">TR</text>
+            <!-- スリットロール -->
+            <ellipse cx="600" cy="90" rx="35" ry="35" fill="#27ae60" opacity="0.8"/>
+            <ellipse cx="600" cy="90" rx="20" ry="20" fill="#1a4030" opacity="0.9"/>
+            <ellipse cx="600" cy="90" rx="6" ry="6" fill="#666"/>
+            <ellipse cx="600" cy="150" rx="35" ry="35" fill="#27ae60" opacity="0.8"/>
+            <ellipse cx="600" cy="150" rx="20" ry="20" fill="#1a4030" opacity="0.9"/>
+            <ellipse cx="600" cy="150" rx="6" ry="6" fill="#666"/>
+            <!-- フィルム分割 -->
+            <line x1="520" y1="100" x2="565" y2="85" stroke="#4a6fa5" stroke-width="2"/>
+            <line x1="520" y1="120" x2="565" y2="155" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="600" y="205" text-anchor="middle" font-size="11" fill="#333">スリットロール</text>
+            <text x="600" y="218" text-anchor="middle" font-size="10" fill="#666">(製品幅)</text>
+            <!-- 矢印 -->
+            <defs><marker id="arr3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a6fa5"/></marker></defs>
+            <line x1="135" y1="110" x2="185" y2="110" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr3)"/>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">スリット工程の概略構成（TR: テンションロール）</figcaption>
+        </figure>
+
+        <h2 id="slitter-types">スリッターの種類</h2>
+        <p>フィルムのスリット方式は用途と材質によって使い分けられます。</p>
+
+        <table>
+          <thead>
+            <tr><th>方式</th><th>原理</th><th>特長</th><th>フィルムコンデンサへの適合</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ロータリーシャー</strong></td>
+              <td>上下一対の回転刃でせん断</td>
+              <td>高速・高精度。刃の側圧調整が重要</td>
+              <td>◎ メタライズドフィルム主流方式</td>
+            </tr>
+            <tr>
+              <td><strong>スコア（スクアー）</strong></td>
+              <td>刃先が溝に入り込みながら切断</td>
+              <td>薄膜に適する。端面バリが出にくい</td>
+              <td>〇 3 μm 以下の超薄膜向け</td>
+            </tr>
+            <tr>
+              <td><strong>レーザースリット</strong></td>
+              <td>レーザー照射で熱切断</td>
+              <td>非接触で刃摩耗なし。端面が溶融再凝固</td>
+              <td>△ 特殊材料・試験用途</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="tension-control">テンション（張力）管理</h2>
+        <p>
+          スリット中のフィルムテンションが不均一だと、巻き径差・蛇行・しわの原因になります。
+          特にメタライズドフィルムは蒸着面と非蒸着面で熱膨張係数がわずかに異なるため、
+          <strong>張力の前後差（デルタテンション）</strong>を精密に制御する必要があります。
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">テンション設定の目安</div>
+          <p>
+            フィルム厚 × 幅 × 降伏応力 × 20〜40% が適正テンション範囲の目安です。
+            6 μm PP フィルム（降伏応力 ≈ 150 MPa）、幅 50 mm の場合：
+            0.006 mm × 50 mm × 150 N/mm² × 0.3 ≈ <strong>1.35 N</strong> が中心設定値となります。
+          </p>
+        </div>
+
+        <h2 id="blade-quality">刃先品質と寿命管理</h2>
+        <p>
+          スリット刃の摩耗は端面品質に直結します。摩耗が進むと以下の不良が発生します：
+        </p>
+        <ul>
+          <li><strong>バリ（Burr）</strong> — 端面に突起物が生じ、巻取り後の電極間ショートを引き起こす</li>
+          <li><strong>毛羽立ち（Fuzz）</strong> — 蒸着アルミが剥離して微小導電粒子が飛散</li>
+          <li><strong>幅のばらつき</strong> — 刃の偏摩耗で一方の端面が波打つ</li>
+        </ul>
+        <p>
+          超硬合金（WC-Co）刃を標準使用し、通常 50〜200 km スリット毎に刃の検査・研磨または交換を行います。
+          材質が硬い PPS/PEN フィルムでは寿命が短縮するため管理を厳格にします。
+        </p>
+
+        <h2 id="width-spec">幅精度と容量精度の関係</h2>
+
+        <div class="formula-box">
+          <div class="formula-title">容量と電極幅の関係</div>
+          <div class="formula-content">C = ε₀ · εᵣ · (W × L) / d</div>
+          <div class="formula-note">
+            W: 電極有効幅 [mm]、L: フィルム長 [m]、d: フィルム厚 [μm]<br>
+            幅精度 δW が容量精度 δC/C = δW/W に直接影響する。
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>製品カテゴリ</th><th>典型フィルム幅</th><th>幅許容差</th><th>容量精度への影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>汎用 MKT（±5%品）</td><td>10〜50 mm</td><td>±0.2 mm</td><td>2% 以下（許容内）</td></tr>
+            <tr><td>高精度 MKP（±1%品）</td><td>10〜50 mm</td><td>±0.05 mm</td><td>0.5% 以下</td></tr>
+            <tr><td>電力用 MKP（大型）</td><td>50〜300 mm</td><td>±0.3 mm</td><td>0.6% 以下</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="static-control">静電気対策</h2>
+        <p>
+          PP・PET・PPS フィルムはいずれも電気絶縁材料であり、スリット時の摩擦で強く帯電します。
+          帯電したフィルムは異物吸着・フィルム間密着・工程内放電による蒸着膜ダメージを引き起こします。
+        </p>
+        <p>対策として以下を組み合わせます：</p>
+        <ul>
+          <li>イオナイザー（除電バー）の刃直後配置</li>
+          <li>導電性ゴムロールの採用</li>
+          <li>クリーンルーム内相対湿度の管理（40〜60% RH）</li>
+          <li>アース接続された金属製ガイドロール</li>
+        </ul>
+
+        <h2 id="inspection">スリット後の品質確認</h2>
+        <p>スリット後の全ロールに対して以下の確認を行います：</p>
+        <table>
+          <thead>
+            <tr><th>検査項目</th><th>測定方法</th><th>合否基準（例）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>幅寸法</td><td>レーザー幅測定器（インライン）</td><td>設定値 ±0.05 mm 以内</td></tr>
+            <tr><td>端面バリ</td><td>光学顕微鏡（200倍）</td><td>バリ高さ ≤ 5 μm</td></tr>
+            <tr><td>外観（傷・しわ）</td><td>ライン上 CCD カメラ</td><td>面積 0.1 mm² 以上の欠陥なし</td></tr>
+            <tr><td>ロール巻姿</td><td>目視</td><td>段差・蛇行・端面不揃い なし</td></tr>
+            <tr><td>シート抵抗</td><td>4端子法（サンプリング）</td><td>設計値 ±10% 以内</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">端面バリが与える影響</div>
+          <p>
+            端面バリはメタリコン溶射後も内部に残存し、
+            コンデンサ完成品の耐圧試験やエージング中に内部放電を誘発することがあります。
+            スリット刃の日常点検はフィールド不良防止の最重要管理点のひとつです。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="deposition_pattern.html" class="prev">← 蒸着パターン</a>
+        <a href="winding.html" class="next">巻取り工程 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

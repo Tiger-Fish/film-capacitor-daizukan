@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="巻回型フィルムコンデンサを詳解。ラジアル・アキシャル・ケース封止の構造差、MKP/MKT品種の特性比較、リード線規格、用途別選定ポイント。">
+  <title>巻回型フィルムコンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item active" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">巻回型</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-2</div>
+        <h1>巻回型フィルムコンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Wound Type Film Capacitor</small></h1>
+        <p class="hero-desc">フィルムコンデンサの中で最も普及している構造。2枚のメタライズドフィルムを巻回した素子を各種外装に収めたラジアル・アキシャル・ケース封止品の特性と選定ポイントを解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">巻回型</span><span class="tag">MKP</span><span class="tag">MKT</span>
+          <span class="tag">ラジアル</span><span class="tag">アキシャル</span><span class="tag">ボックス型</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="structure">構造と特徴</h2>
+        <p>
+          巻回型は、メタライズドフィルムを2枚重ねてオフセットしながら巻回し、
+          両端面にメタリコン溶射で電極を形成した<em>素子（エレメント）</em>を核とする構造です。
+          素子はそのままテープ巻き・樹脂モールド、またはケースに収納して外装されます。
+        </p>
+
+        <!-- SVG: 巻回型断面図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="640" height="210" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">巻回型の外装バリエーション</text>
+            <!-- ラジアル品 -->
+            <rect x="30" y="50" width="80" height="110" rx="8" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <line x1="50" y1="160" x2="50" y2="185" stroke="#888" stroke-width="3"/>
+            <line x1="90" y1="160" x2="90" y2="185" stroke="#888" stroke-width="3"/>
+            <text x="70" y="45" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">ラジアルリード</text>
+            <text x="70" y="200" text-anchor="middle" font-size="10" fill="#666">2本横出しリード</text>
+            <!-- ボックス型 -->
+            <rect x="165" y="45" width="120" height="120" rx="4" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+            <line x1="180" y1="165" x2="180" y2="185" stroke="#888" stroke-width="3"/>
+            <line x1="270" y1="165" x2="270" y2="185" stroke="#888" stroke-width="3"/>
+            <text x="225" y="38" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">ボックス型</text>
+            <text x="225" y="200" text-anchor="middle" font-size="10" fill="#666">樹脂ケース封止</text>
+            <!-- アキシャル品 -->
+            <rect x="355" y="65" width="100" height="70" rx="30" fill="#fde8cc" stroke="#e67e22" stroke-width="2"/>
+            <line x1="320" y1="100" x2="355" y2="100" stroke="#888" stroke-width="3"/>
+            <line x1="455" y1="100" x2="490" y2="100" stroke="#888" stroke-width="3"/>
+            <text x="405" y="38" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">アキシャルリード</text>
+            <text x="405" y="200" text-anchor="middle" font-size="10" fill="#666">両端縦出しリード</text>
+            <!-- ネジ端子 -->
+            <rect x="530" y="50" width="80" height="120" rx="4" fill="#f5d5e8" stroke="#9b59b6" stroke-width="2"/>
+            <rect x="545" y="170" width="10" height="20" fill="#888" rx="2"/>
+            <rect x="570" y="170" width="10" height="20" fill="#888" rx="2"/>
+            <text x="570" y="45" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">ネジ端子型</text>
+            <text x="570" y="200" text-anchor="middle" font-size="10" fill="#666">大型電力用</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">巻回型フィルムコンデンサの主な外装バリエーション</figcaption>
+        </figure>
+
+        <h2 id="mkp-vs-mkt">MKP と MKT の比較</h2>
+        <table>
+          <thead>
+            <tr><th>特性</th><th>MKP（PP 誘電体）</th><th>MKT（PET 誘電体）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>tanδ（1 kHz）</td><td>≤ 0.001（極低損失）</td><td>≤ 0.010（中損失）</td></tr>
+            <tr><td>温度特性</td><td>−250 ppm/°C（負）</td><td>+200〜+400 ppm/°C（正）</td></tr>
+            <tr><td>最高使用温度</td><td>85〜105°C</td><td>85〜125°C</td></tr>
+            <tr><td>比誘電率 εᵣ</td><td>2.2</td><td>3.3</td></tr>
+            <tr><td>体積</td><td>大きい（低 εᵣ）</td><td>小さい（高 εᵣ）</td></tr>
+            <tr><td>自己回復性</td><td>優秀</td><td>良好</td></tr>
+            <tr><td>価格</td><td>やや高価</td><td>低コスト</td></tr>
+            <tr><td>主用途</td><td>オーディオ・インバータ・高周波</td><td>汎用・EMI フィルタ・電源</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="lead-types">リード線の種類と規格</h2>
+        <p>
+          リード線の材質・寸法は IEC 60384-1 および各メーカー規格で定められています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>材質</th><th>特徴</th><th>はんだ付け性</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>すずめっき銅線</td><td>低コスト・標準品</td><td>◎</td><td>民生一般</td></tr>
+            <tr><td>銅クラッドスチール（CCS）</td><td>強度高い・軽量</td><td>〇</td><td>振動環境・車載</td></tr>
+            <tr><td>金めっき銅線</td><td>接触信頼性最高</td><td>◎</td><td>高信頼性・医療</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="size-series">標準サイズシリーズ</h2>
+        <p>
+          巻回型のケース寸法は EIA・IEC・メーカー各社で標準化されています。
+          ラジアルリード品では「ピッチ × 本体径 × 高さ」の組み合わせが製品番号に反映されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>外形コード例</th><th>ピッチ（mm）</th><th>本体径（mm）</th><th>典型容量範囲</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R05</td><td>5</td><td>5〜7</td><td>1 nF〜100 nF</td></tr>
+            <tr><td>R075</td><td>7.5</td><td>7〜10</td><td>10 nF〜470 nF</td></tr>
+            <tr><td>R10</td><td>10</td><td>10〜13</td><td>100 nF〜2.2 μF</td></tr>
+            <tr><td>R15/R22</td><td>15/22</td><td>15〜22</td><td>1 μF〜22 μF</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="applications">主な用途と推奨品種</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>推奨品種</th><th>重視特性</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>スイッチング電源スナバ</td><td>MKP（低 ESL 品）</td><td>低 ESL・高 dV/dt</td></tr>
+            <tr><td>オーディオ信号結合</td><td>MKP（精度 ±1%）</td><td>低 tanδ・音質</td></tr>
+            <tr><td>EMI フィルタ（DC/DC）</td><td>MKT または MKP</td><td>温度安定性</td></tr>
+            <tr><td>モータードライブ出力フィルタ</td><td>MKP（大容量）</td><td>リプル電流耐量</td></tr>
+            <tr><td>照明（LED ドライバ）</td><td>MKT（安価・小型）</td><td>コスト・小型</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">巻回型の自己回復（Self-Healing）</div>
+          <p>
+            金属箔型と異なり、メタライズド巻回型はピンホール欠陥部で内部短絡が起きても
+            蒸着膜の局所的蒸発で自動的に絶縁回復します。
+            この自己回復性が巻回型の最大の信頼性メリットです。
+            詳細は<a href="../01_basics/what_is_film_capacitor.html">フィルムコンデンサとは</a>を参照。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="overview.html" class="prev">← 種類概要</a>
+        <a href="stacked_type.html" class="next">積層型 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

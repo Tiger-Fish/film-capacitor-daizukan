@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサのデレーティング設計。電圧・温度・電流デレーティングの計算方法、Dakin則による寿命推定、安全率の設定根拠を実例つきで解説。">
+  <title>デレーティング | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="../08_standards/safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item active" href="derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="guide.html">選定ガイド</a><span class="sep">/</span>
+        <span class="current">デレーティング</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔍 選定 09-2</div>
+        <h1>デレーティング設計<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Derating — Voltage, Current &amp; Temperature</small></h1>
+        <p class="hero-desc">フィルムコンデンサの信頼性を最大化するためのデレーティング設計。電圧・温度・電流の各デレーティング計算方法、Dakin則による寿命推定式、用途別安全率の設定根拠を実例つきで解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">電圧デレーティング</span><span class="tag">温度デレーティング</span><span class="tag">Dakin則</span>
+          <span class="tag">寿命推定</span><span class="tag">リプル電流</span><span class="tag">安全率</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="derating-concept">デレーティングとは</h2>
+        <p>
+          デレーティング（Derating）とは、部品を定格値より低いストレス条件で使用することで
+          故障率を下げ、動作寿命を延ばす設計手法です。
+          フィルムコンデンサには主に 3 つのデレーティングが適用されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>デレーティング種別</th><th>主なストレス因子</th><th>寿命への影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>電圧デレーティング</td><td>印加電圧／定格電圧</td><td>最も大きい。電圧の n 乗に反比例（n = 5〜12）</td></tr>
+            <tr><td>温度デレーティング</td><td>動作温度／最高温度</td><td>大きい。10°C 上昇で寿命約 1/2（Dakin 則）</td></tr>
+            <tr><td>電流デレーティング</td><td>リプル電流／定格電流</td><td>自己発熱経由で寿命短縮</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="voltage-derating">電圧デレーティング</h2>
+
+        <h3 id="voltage-derating-formula">基本式と推奨値</h3>
+        <div class="formula-box">
+          <div class="formula-title">電圧デレーティング係数</div>
+          <div class="formula-content">V<sub>rated</sub> ≥ V<sub>peak</sub> / k<sub>V</sub></div>
+          <div class="formula-note">
+            V<sub>rated</sub>：選択する部品の定格電圧<br>
+            V<sub>peak</sub>：回路の最大ピーク電圧（サージ含む）<br>
+            k<sub>V</sub>：電圧デレーティング係数
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>用途カテゴリ</th><th>k<sub>V</sub>（電圧係数）</th><th>根拠</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>コンシューマ（一般民生）</td><td>0.80</td><td>MIL-HDBK-338 / JEDEC JEP148</td></tr>
+            <tr><td>産業機器</td><td>0.70</td><td>IEC TR 62380（RDF 2000 後継）</td></tr>
+            <tr><td>車載（AEC-Q200 品）</td><td>0.65〜0.70</td><td>OEM 社内標準（Volkswagen TL 82135 等）</td></tr>
+            <tr><td>高信頼性（航空・医療）</td><td>0.50〜0.60</td><td>MIL-PRF-19978 / NASA EEE-INST-002</td></tr>
+            <tr><td>インパルス・サージ多発</td><td>0.50</td><td>サージ電圧は定格の 1.5〜2 倍まで許容設計</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="voltage-life-law">電圧－寿命則（電圧加速モデル）</h3>
+        <p>
+          フィルムコンデンサの誘電体膜厚は数μm と薄く、
+          電界強度に対して寿命が指数的に変化します。
+          一般に <strong>逆べき乗則（Inverse Power Law）</strong>が使われます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">電圧加速モデル（逆べき乗則）</div>
+          <div class="formula-content">L = L<sub>0</sub> × (V<sub>0</sub> / V)<sup>n</sup></div>
+          <div class="formula-note">
+            L：動作電圧 V での推定寿命<br>
+            L<sub>0</sub>：定格電圧 V<sub>0</sub> での定格寿命（例：1000 h）<br>
+            n：電圧加速指数（フィルム品：5〜12、一般的に 8〜10）<br><br>
+            【例】定格 630 V、1000 h 品を 450 V で使用（n = 9 と仮定）：<br>
+            L = 1000 × (630/450)⁹ = 1000 × 1.4⁹ ≈ 1000 × 20.7 ≈ <strong>20,700 h</strong>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">電圧加速指数 n の目安</div>
+          <p>
+            n の値はメーカー・誘電体種別によって異なります。
+            PP（MKP）は n = 9〜12（誘電体が薄く電界集中に敏感）、
+            PET（MKT）は n = 5〜8（比誘電率が高く自己回復性があるため若干低め）。
+            データシートに n が記載されていない場合は n = 9 を保守的に使用します。
+          </p>
+        </div>
+
+        <h2 id="temperature-derating">温度デレーティング（Dakin 則）</h2>
+
+        <h3 id="dakin-law">Dakin 則（Arrhenius モデル）</h3>
+        <p>
+          温度が絶縁材料の劣化速度に与える影響は <strong>Arrhenius の活性化エネルギー則</strong>で記述されます。
+          実用上は「10°C 上昇で寿命半減」という近似が広く使われます（Dakin 則）。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">Arrhenius 温度加速モデル</div>
+          <div class="formula-content">L = L<sub>0</sub> × exp[E<sub>a</sub>/k × (1/T − 1/T<sub>0</sub>)]</div>
+          <div class="formula-note">
+            E<sub>a</sub>：活性化エネルギー（フィルム誘電体：0.5〜1.0 eV、代表値 0.7 eV）<br>
+            k：Boltzmann 定数（8.617 × 10⁻⁵ eV/K）<br>
+            T、T<sub>0</sub>：絶対温度 [K]（= °C + 273.15）<br><br>
+            <strong>10°C 近似（Dakin 則）：</strong><br>
+            L(T − 10°C) ≈ 2 × L(T)　（動作温度を 10°C 下げると寿命約 2 倍）
+          </div>
+        </div>
+
+        <h3 id="temp-life-example">温度デレーティングの計算例</h3>
+        <table>
+          <thead>
+            <tr><th>動作温度</th><th>推定寿命倍率（T<sub>0</sub> = 85°C 基準）</th><th>実務上の目安寿命</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>85°C（定格上限）</td><td>× 1</td><td>1,000 h（定格寿命）</td></tr>
+            <tr><td>75°C</td><td>× 2</td><td>2,000 h</td></tr>
+            <tr><td>65°C</td><td>× 4</td><td>4,000 h</td></tr>
+            <tr><td>55°C</td><td>× 8</td><td>8,000 h</td></tr>
+            <tr><td>45°C</td><td>× 16</td><td>16,000 h ≈ 1.8 年</td></tr>
+            <tr><td>35°C</td><td>× 32</td><td>32,000 h ≈ 3.6 年</td></tr>
+            <tr><td>25°C</td><td>× 64</td><td>64,000 h ≈ 7.3 年</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="combined-acceleration">電圧×温度の複合加速モデル</h3>
+        <p>
+          実際の設計では電圧と温度を同時に加速させて寿命を推定します。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">電圧×温度 複合加速モデル</div>
+          <div class="formula-content">L = L<sub>0</sub> × (V<sub>0</sub>/V)<sup>n</sup> × exp[E<sub>a</sub>/k × (1/T − 1/T<sub>0</sub>)]</div>
+          <div class="formula-note">
+            【例】定格 630 V / 85°C / 1000 h 品、動作条件 450 V / 55°C（n = 9, E<sub>a</sub> = 0.7 eV）：<br>
+            電圧係数：(630/450)⁹ ≈ 20.7<br>
+            温度係数：exp[0.7/8.617×10⁻⁵ × (1/328.15 − 1/358.15)] ≈ 9.5（≈ 2³·²）<br>
+            L ≈ 1000 × 20.7 × 9.5 ≈ <strong>197,000 h（≈ 22 年）</strong>
+          </div>
+        </div>
+
+        <h2 id="current-derating">電流（リプル電流）デレーティング</h2>
+        <p>
+          AC リプル電流が流れると ESR による自己発熱が生じ、
+          コンデンサ内部温度が上昇します。
+          この温度上昇が寿命に直接影響します。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">自己発熱による内部温度上昇</div>
+          <div class="formula-content">ΔT = I<sub>rms</sub>² × ESR × R<sub>th</sub></div>
+          <div class="formula-note">
+            I<sub>rms</sub>：流入リプル電流実効値 [A]<br>
+            ESR：等価直列抵抗 [Ω]（周波数・温度依存）<br>
+            R<sub>th</sub>：熱抵抗 [°C/W]（コンデンサ→周囲、データシート記載または実測）<br><br>
+            【例】I<sub>rms</sub> = 10 A、ESR = 5 mΩ、R<sub>th</sub> = 2°C/W：<br>
+            ΔT = 10² × 0.005 × 2 = <strong>1°C</strong>（問題なし）<br><br>
+            【例】I<sub>rms</sub> = 50 A、ESR = 5 mΩ、R<sub>th</sub> = 2°C/W：<br>
+            ΔT = 50² × 0.005 × 2 = <strong>25°C</strong>（設計要注意）
+          </div>
+        </div>
+
+        <h3 id="ripple-current-limit">リプル電流の温度補正</h3>
+        <p>
+          データシートのリプル電流定格は一般に周囲温度 70°C または 85°C での値です。
+          実際の動作温度が異なる場合、以下の補正係数を適用します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>周囲温度</th><th>補正係数（定格比）</th><th>適用例（定格 20 A 品）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>25°C</td><td>× 1.30</td><td>26 A まで許容</td></tr>
+            <tr><td>40°C</td><td>× 1.20</td><td>24 A まで許容</td></tr>
+            <tr><td>55°C</td><td>× 1.10</td><td>22 A まで許容</td></tr>
+            <tr><td>70°C</td><td>× 1.00（基準）</td><td>20 A（定格通り）</td></tr>
+            <tr><td>85°C</td><td>× 0.75</td><td>15 A に低減</td></tr>
+            <tr><td>100°C</td><td>× 0.50</td><td>10 A に低減</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">高周波リプル電流の ESR 依存性</div>
+          <p>
+            ESR は周波数によって変化します（一般に周波数が高いほど ESR は低下）。
+            データシートに 100 Hz / 1 kHz / 10 kHz の ESR 値が記載されている場合は
+            動作周波数に対応した ESR を使用してください。
+            スイッチング電源のリプルは基本波と高調波の二乗和平方根（RMS 合算）で評価します。
+          </p>
+        </div>
+
+        <h2 id="derating-by-application">用途別デレーティング推奨値一覧</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>電圧係数 k<sub>V</sub></th><th>最高動作温度</th><th>リプル電流余裕</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>民生電子機器（AC/DC 電源）</td><td>0.80</td><td>T<sub>max</sub> − 10°C</td><td>80% 以下</td></tr>
+            <tr><td>産業用インバータ DC バスリンク</td><td>0.70</td><td>T<sub>max</sub> − 15°C</td><td>80% 以下</td></tr>
+            <tr><td>車載（12 V/48 V 系）</td><td>0.70</td><td>T<sub>max</sub> − 20°C</td><td>75% 以下</td></tr>
+            <tr><td>車載 EV/HEV（400 V/800 V 系）</td><td>0.65</td><td>T<sub>max</sub> − 25°C</td><td>70% 以下</td></tr>
+            <tr><td>X2 安全コンデンサ（EMC フィルタ）</td><td>定格 AC 電圧以下</td><td>T<sub>max</sub> − 10°C</td><td>N/A</td></tr>
+            <tr><td>高信頼性医療機器</td><td>0.50〜0.60</td><td>T<sub>max</sub> − 30°C</td><td>60% 以下</td></tr>
+            <tr><td>パルス放電（レーザ・溶接）</td><td>0.70〜0.75</td><td>T<sub>max</sub> − 15°C</td><td>パルス数で寿命管理</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="life-calculation-example">寿命計算シート：実務ワークフロー</h2>
+        <p>設計時に使用するステップバイステップの手順を示します。</p>
+
+        <div style="background:var(--color-code-bg,#f5f7fa);border-radius:8px;padding:20px 24px;border-left:4px solid var(--color-accent);margin:16px 0;">
+          <strong>Step 1　最大ピーク電圧の確定</strong><br>
+          回路のサージ・過渡電圧（V<sub>peak</sub>）を測定またはシミュレーションで確認。<br><br>
+          <strong>Step 2　電圧デレーティング係数の選択</strong><br>
+          用途カテゴリから k<sub>V</sub> を選択。必要定格電圧 = V<sub>peak</sub> / k<sub>V</sub>。<br><br>
+          <strong>Step 3　動作温度の確定</strong><br>
+          最大周囲温度 + リプル電流による自己発熱 ΔT = 動作温度 T<sub>op</sub>。<br><br>
+          <strong>Step 4　寿命の計算</strong><br>
+          複合加速モデル：L = L<sub>0</sub> × (V<sub>0</sub>/V)<sup>n</sup> × exp[E<sub>a</sub>/k × (1/T<sub>op</sub> − 1/T<sub>0</sub>)]<br><br>
+          <strong>Step 5　目標寿命との比較</strong><br>
+          L ≥ 目標寿命 であることを確認。マージン不足なら電圧定格を上げるか温度を下げる。<br><br>
+          <strong>Step 6　信頼性予測（オプション）</strong><br>
+          IEC TR 62380 または MIL-HDBK-217 でシステム MTBF を計算。
+        </div>
+
+        <h2 id="derating-common-mistakes">よくある設計ミス</h2>
+        <table>
+          <thead>
+            <tr><th>ミス</th><th>影響</th><th>対策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DC バイアス電圧にサージを加算していない</td><td>定格電圧超過→絶縁破壊</td><td>V<sub>peak</sub> = V<sub>DC</sub> + V<sub>AC_peak</sub> + V<sub>surge</sub> で評価</td></tr>
+            <tr><td>リプル電流の高調波を無視</td><td>実効値過小評価→自己発熱→早期劣化</td><td>FFT 解析で I<sub>rms</sub> = √(I₁² + I₂² + …) を算出</td></tr>
+            <tr><td>動作温度に自己発熱 ΔT を含めない</td><td>Arrhenius 計算が過楽観</td><td>必ず I²·ESR·R<sub>th</sub> を加算</td></tr>
+            <tr><td>AC 電圧コンデンサに DC 定格を使用</td><td>X/Y 安全機能喪失</td><td>AC 定格品（X1/X2/Y1/Y2）を指定品種から選択</td></tr>
+            <tr><td>データシート最高周波数超でリプル定格を使用</td><td>ESR 増大で過熱</td><td>実動作周波数での ESR 測定値を使用</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="derating-tools">デレーティング計算ツール・参考資料</h2>
+        <table>
+          <thead>
+            <tr><th>ツール / 規格</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC TR 62380</td><td>電子部品の信頼性データ・故障率モデル（温度・電気ストレス関数）</td></tr>
+            <tr><td>MIL-HDBK-217F</td><td>米国防 信頼性予測ハンドブック（π<sub>T</sub>・π<sub>V</sub> 係数でコンデンサ故障率計算）</td></tr>
+            <tr><td>Vishay Ripple Calculator</td><td>MKP1848 / B25630 等のリプル電流・温度上昇計算ウェブツール（各社提供）</td></tr>
+            <tr><td>Cornell Dubilier Design Support</td><td>940C 系列のリプル電流計算・SPICE モデルダウンロード</td></tr>
+            <tr><td>KEMET K-SIM</td><td>KEMET 製品の SPICE シミュレーション・リプル評価</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">デレーティングと設計競争力のバランス</div>
+          <p>
+            デレーティングを厳しくするほど信頼性は上がりますが、
+            必要な部品定格が高くなりサイズ・コストが増大します。
+            用途の信頼性要求（MTBF・FIT 目標）を出発点に、
+            許容できる最小マージンを合理的に設定することが重要です。
+            過剰デレーティングは非競争的な設計につながります。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="guide.html" class="prev">← 選定ガイド</a>
+        <a href="../10_reference/glossary.html" class="next">用語集 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

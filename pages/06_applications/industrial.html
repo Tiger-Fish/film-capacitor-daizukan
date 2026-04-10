@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="産業機器におけるフィルムコンデンサの役割。モータードライブのDCリンク・UPSのエネルギー蓄積・溶接機のパルス放電・誘導加熱の共振コンデンサを解説。">
+  <title>産業機器 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item active" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">産業機器</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-7</div>
+        <h1>産業機器<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Industrial Equipment</small></h1>
+        <p class="hero-desc">モータードライブの DC リンク、UPS のエネルギー蓄積、溶接機のパルス放電、誘導加熱装置の共振コンデンサ。産業機器における高信頼・長寿命フィルムコンデンサの役割を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">モータードライブ</span><span class="tag">UPS</span><span class="tag">溶接機</span>
+          <span class="tag">誘導加熱</span><span class="tag">パルス放電</span><span class="tag">IH</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="motor-drive">モータードライブ（インバータ）</h2>
+        <p>
+          産業用モータードライブ（可変速インバータ）は製造設備・空調・ポンプ・
+          コンベアなどに広く使われ、フィルムコンデンサは DC バスリンクの
+          中核部品として機能します。
+        </p>
+
+        <!-- SVG: モータードライブ構成 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="620" height="150" viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="310" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">産業用モータードライブ構成</text>
+            <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4a6fa5"/></marker></defs>
+            <!-- AC電源 -->
+            <rect x="10" y="50" width="80" height="60" rx="6" fill="#d5e8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="50" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6fa5">AC 電源</text>
+            <text x="50" y="93" text-anchor="middle" font-size="10" fill="#555">3φ 200/400V</text>
+            <!-- 整流回路 -->
+            <rect x="115" y="50" width="90" height="60" rx="6" fill="#e8f5d5" stroke="#27ae60" stroke-width="2"/>
+            <text x="160" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">整流回路</text>
+            <text x="160" y="93" text-anchor="middle" font-size="10" fill="#555">ダイオードブリッジ</text>
+            <!-- DCリンク -->
+            <rect x="230" y="45" width="100" height="70" rx="6" fill="#fde8cc" stroke="#e67e22" stroke-width="2"/>
+            <text x="280" y="73" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">DC リンク</text>
+            <text x="280" y="87" text-anchor="middle" font-size="10" fill="#e67e22">フィルム</text>
+            <text x="280" y="101" text-anchor="middle" font-size="10" fill="#e67e22">コンデンサ</text>
+            <!-- インバータ -->
+            <rect x="355" y="50" width="100" height="60" rx="6" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="405" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6fa5">インバータ</text>
+            <text x="405" y="93" text-anchor="middle" font-size="10" fill="#555">IGBT/SiC</text>
+            <!-- モーター -->
+            <rect x="480" y="50" width="80" height="60" rx="6" fill="#f5d5e8" stroke="#9b59b6" stroke-width="2"/>
+            <text x="520" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b59b6">モーター</text>
+            <text x="520" y="93" text-anchor="middle" font-size="10" fill="#555">3φ IM/PM</text>
+            <!-- 矢印 -->
+            <line x1="90" y1="80" x2="113" y2="80" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="205" y1="80" x2="228" y2="80" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="330" y1="80" x2="353" y2="80" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="455" y1="80" x2="478" y2="80" stroke="#9b59b6" stroke-width="2" marker-end="url(#arr)"/>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">産業用インバータにおける DC リンクコンデンサの位置</figcaption>
+        </figure>
+
+        <p>産業用モータードライブの DC バスリンク要件：</p>
+        <table>
+          <thead>
+            <tr><th>ドライブ容量</th><th>DC バス電圧</th><th>DC リンク容量</th><th>リプル電流</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>小型（〜7.5 kW）</td><td>DC 300〜600 V</td><td>100〜500 μF</td><td>10〜50 A<sub>rms</sub></td></tr>
+            <tr><td>中型（7.5〜75 kW）</td><td>DC 600〜800 V</td><td>500 μF〜3 mF</td><td>50〜200 A<sub>rms</sub></td></tr>
+            <tr><td>大型（75 kW〜）</td><td>DC 800〜1200 V</td><td>3 mF〜数十 mF</td><td>200 A<sub>rms</sub>+（バンク）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">産業機器での電解コンデンサ代替が進む理由</div>
+          <p>
+            工場の生産設備は年中無休で稼働することが多く、
+            コンデンサの計画外故障が生産ライン停止に直結します。
+            アルミ電解コンデンサの寿命は高温環境では 3〜5 年程度で、
+            フィルムコンデンサへの置き換えによりメンテナンス間隔を
+            10 年以上に延ばす「メンテナンスフリー設計」が主流化しています。
+          </p>
+        </div>
+
+        <h2 id="ups">UPS（無停電電源装置）</h2>
+        <p>
+          UPS はデータセンター・病院・通信設備などの重要負荷に
+          停電時のバックアップ電力を供給します。
+          フィルムコンデンサは以下の箇所で使用されます：
+        </p>
+        <ul>
+          <li><strong>整流器 DC バスリンク</strong> — AC/DC 変換後の電圧平滑</li>
+          <li><strong>インバータ DC バスリンク</strong> — DC/AC 変換のリプル吸収</li>
+          <li><strong>EMI フィルタ（X2/Y2）</strong> — 入力ノイズ対策</li>
+          <li><strong>出力フィルタ</strong> — 出力電圧正弦波整形</li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>UPS 方式</th><th>特徴</th><th>コンデンサ要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ラインインタラクティブ</td><td>平常時はバイパス、停電時に切替</td><td>中容量・標準耐圧</td></tr>
+            <tr><td>オンライン（二重変換）</td><td>常時インバータ経由、完全絶縁</td><td>大容量・高リプル耐量</td></tr>
+            <tr><td>モジュール型（N+1）</td><td>冗長構成、ホットスワップ可能</td><td>高信頼・長寿命（10 年+）</td></tr>
+          </tbody>
+        </table>
+        <p>
+          大容量 UPS（100 kVA 以上）ではフィルムコンデンサを並列バンク構成にして
+          必要容量を確保しつつ、個々のコンデンサを標準品で揃えて
+          保守コストを低減する設計が一般的です。
+        </p>
+
+        <h2 id="welding">溶接機</h2>
+        <p>
+          スポット溶接・プロジェクション溶接・フラッシュ溶接などでは、
+          コンデンサに蓄積したエネルギーを短時間（ミリ秒〜マイクロ秒）で
+          一気に放電する<strong>コンデンサ放電（CD）溶接</strong>が使われます。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">コンデンサ放電エネルギー</div>
+          <div class="formula-content">E = ½ × C × V²</div>
+          <div class="formula-note">
+            例：C = 10,000 μF、V = 400 V → E = ½ × 0.01 × 400² = <strong>800 J</strong><br>
+            この 800 J を数ミリ秒で放電し、溶接点に集中させる。
+          </div>
+        </div>
+
+        <p>溶接機用コンデンサの要件：</p>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>要件</th><th>理由</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>放電 ESR</td><td>極低（mΩ オーダー）</td><td>ピーク電流最大化・発熱最小化</td></tr>
+            <tr><td>ESL</td><td>低（数十 nH 以下）</td><td>電流立ち上がり速度（di/dt）確保</td></tr>
+            <tr><td>充放電サイクル耐久性</td><td>10⁶〜10⁸ サイクル</td><td>量産溶接ラインでの連続動作</td></tr>
+            <tr><td>ピーク電流</td><td>数十〜数百 kA（短時間）</td><td>溶接エネルギー集中</td></tr>
+            <tr><td>電圧精度</td><td>高い（溶接品質に直結）</td><td>溶接エネルギーの再現性確保</td></tr>
+          </tbody>
+        </table>
+        <p>
+          溶接機用には金属箔 PP（KP）またはオイル含浸 MKP が使われ、
+          電極が厚く ESR が極めて低い構造です。
+          KEMET の C41（energy storage 用）や Cornell Dubilier の CD 溶接用シリーズ
+          などが代表的製品です。
+        </p>
+
+        <h2 id="induction-heating">誘導加熱（IH）装置</h2>
+        <p>
+          誘導加熱は高周波電流をコイルに流し、電磁誘導で導電体（ワーク）を
+          加熱する技術です。産業用 IH（鉄鋼加熱・焼入れ・溶融炉など）では
+          数百 Hz〜数百 kHz の高周波で動作します。
+        </p>
+        <p>
+          IH 装置の共振回路（直列・並列 LC タンク）でフィルムコンデンサは
+          共振コンデンサとして中核部品となります：
+        </p>
+        <table>
+          <thead>
+            <tr><th>IH 種別</th><th>周波数帯</th><th>コンデンサ要件</th><th>採用品種</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>工業用溶融炉</td><td>50 Hz〜3 kHz</td><td>高容量（数十 μF〜mF）・AC 高耐圧</td><td>MKP 電力用・含浸型</td></tr>
+            <tr><td>鍛造・焼入れ</td><td>1〜30 kHz</td><td>高 Q 値・大電流・温度安定性</td><td>PP 箔型・MKP 含浸型</td></tr>
+            <tr><td>表面焼入れ・ろう付け</td><td>30〜400 kHz</td><td>低 ESL・高 SRF・高精度</td><td>MKP 積層型・コクロフト型</td></tr>
+            <tr><td>家庭用 IH クッカー</td><td>20〜90 kHz</td><td>X2 安全コンデンサ・低コスト</td><td>MKP X2・Y2</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">IH 共振コンデンサの過酷な条件</div>
+          <p>
+            工業用 IH の共振コンデンサは：AC 電圧数 kV・ピーク電流数千 A・
+            周囲温度 70〜90°C・連続動作という極めて過酷な環境に置かれます。
+            PP 誘電体の低 tanδ（＜0.001）が誘電損失を最小化し、
+            含浸処理で部分放電を抑制することが必須です。
+          </p>
+        </div>
+
+        <h2 id="industrial-robot">産業ロボット・サーボシステム</h2>
+        <p>
+          多軸ロボットアームのサーボアンプは、急加減速時に
+          回生エネルギーを DC バスに戻します。
+          複数軸が共通 DC バスを使う場合（共通 DC バス方式）、
+          フィルムコンデンサはこの回生エネルギーを吸収・他軸に分配する
+          エネルギーバッファとして機能します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>特性</th><th>要件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>高速充放電</td><td>ロボット動作周期（100ms 以下）での充放電繰り返し</td></tr>
+            <tr><td>広温度動作</td><td>工場内温度 −10〜+55°C での安定動作</td></tr>
+            <tr><td>耐振動</td><td>ロボットアーム設置環境の振動・衝撃（IEC 60068-2）</td></tr>
+            <tr><td>長寿命</td><td>10〜15 年無故障（定期メンテナンス不要）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="representative-products">産業機器向け代表製品</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>シリーズ</th><th>用途</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vishay</td><td>MKP1848 / DC-Link</td><td>モータードライブ DC バス</td><td>超低 ESL・スクリュー端子・高リプル</td></tr>
+            <tr><td>KEMET</td><td>C41 Energy Storage</td><td>溶接機・パルス放電</td><td>極低 ESR・高サイクル耐久</td></tr>
+            <tr><td>Cornell Dubilier</td><td>940C / SCD</td><td>UPS・大型インバータ</td><td>超低 ESL（＜10 nH）・高信頼</td></tr>
+            <tr><td>TDK</td><td>B25630 / B25640</td><td>AC フィルタ・補償</td><td>AC 定格・DIN 55 mm 幅ケース</td></tr>
+            <tr><td>Electronicon</td><td>E62 / E50</td><td>IH 共振・大型 DC リンク</td><td>ドイツ製・含浸型・100 kVar 以上</td></tr>
+            <tr><td>Celem</td><td>CSP / CMP</td><td>IH 共振コンデンサ</td><td>水冷型・超高電流対応（kA 級）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="industrial-standards">産業機器の適用規格</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>対象</th><th>コンデンサへの影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 61800-3</td><td>可変速ドライブの EMC</td><td>X2/Y2 フィルタコンデンサ必須</td></tr>
+            <tr><td>IEC 62040-2</td><td>UPS の EMC</td><td>コモンモード・ディファレンシャルモード対策</td></tr>
+            <tr><td>IEC 60831</td><td>進相コンデンサ</td><td>AC 定格・力率改善用の試験規格</td></tr>
+            <tr><td>IEC 60384-16</td><td>固定コンデンサ（通信機器用）</td><td>品質グレード規定</td></tr>
+            <tr><td>UL 810</td><td>コンデンサ（北米）</td><td>安全規格・絶縁耐圧</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="lighting.html" class="prev">← 照明機器</a>
+        <a href="medical.html" class="next">医療機器 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

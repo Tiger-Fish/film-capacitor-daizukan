@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの共振特性を解説。直列共振・並列共振の原理、Q値・帯域幅の計算、共振回路設計での活用と注意点。">
+  <title>共振特性 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item active" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">回路特性</a><span class="sep">/</span>
+        <span class="current">共振特性</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-4</div>
+        <h1>共振特性<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Resonance Characteristics</small></h1>
+        <p class="hero-desc">LC 共振回路におけるフィルムコンデンサの役割。直列共振・並列共振の特性式、Q 値と帯域幅の計算、共振型コンバータ・フィルタ・発振回路への応用を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">LC共振</span><span class="tag">Q値</span><span class="tag">直列共振</span>
+          <span class="tag">並列共振</span><span class="tag">共振型コンバータ</span><span class="tag">帯域幅</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="series-resonance">直列共振回路</h2>
+        <p>
+          インダクタ L・コンデンサ C・抵抗 R を直列接続した回路では、
+          共振周波数 f₀ でインピーダンスが最小（= R のみ）になります。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">直列共振の基本式</div>
+          <div class="formula-content">f₀ = 1 / (2π√(LC))</div>
+          <div class="formula-note">
+            共振時インピーダンス: Z_min = R（= ESR）<br>
+            Q 値: Q = (1/R)√(L/C) = ω₀L/R = 1/(ω₀CR)<br>
+            帯域幅: BW = f₀/Q [Hz]
+          </div>
+        </div>
+
+        <p>直列共振回路は共振周波数で電流が最大になるため、以下の用途に使われます：</p>
+        <ul>
+          <li>LC フィルタ（特定周波数の選択・除去）</li>
+          <li>共振型 DC-DC コンバータ（LLC・SRC）のタンク回路</li>
+          <li>誘導加熱（IH）の作業コイル駆動</li>
+          <li>超音波トランスデューサの駆動</li>
+        </ul>
+
+        <h2 id="parallel-resonance">並列共振回路</h2>
+        <p>
+          L と C を並列接続した回路では、共振周波数でインピーダンスが最大になります。
+          理想的な並列共振（R → ∞）では電流がタンク回路内を循環し、
+          外部から見たインピーダンスは理論上無限大です。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">並列共振のインピーダンス</div>
+          <div class="formula-content">Z_max ≈ L / (C · R) = Q · √(L/C)</div>
+          <div class="formula-note">
+            R: コイルの直列抵抗（損失）<br>
+            Q 値が高いほど（低損失）、共振インピーダンスが高く鋭いピークになる
+          </div>
+        </div>
+
+        <h2 id="q-factor">Q 値とフィルムコンデンサの寄与</h2>
+        <p>
+          共振回路の Q 値は L と C 両方の損失に依存します。
+          フィルムコンデンサの Q 値（= 1/tanδ）は非常に高く、
+          PP フィルムでは Q &gt; 1000 が達成可能です。
+          このため LC 共振回路全体の Q 値はほぼコイルの損失で決まることが多く、
+          フィルムコンデンサは Q 値を低下させる主因にはなりません。
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>tanδ（1 kHz）</th><th>コンデンサ単体 Q 値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP（MKP）</td><td>≤ 0.001</td><td>≥ 1,000</td></tr>
+            <tr><td>PET（MKT）</td><td>≤ 0.010</td><td>≥ 100</td></tr>
+            <tr><td>PPS</td><td>≤ 0.003</td><td>≥ 333</td></tr>
+            <tr><td>MLCC（X7R）</td><td>≈ 0.025</td><td>≈ 40</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="llc-converter">LLC 共振型コンバータへの応用</h2>
+        <p>
+          LLC（Inductor-Inductor-Capacitor）共振型コンバータは、
+          ZVS（ゼロ電圧スイッチング）を実現して高効率・低 EMI を達成する
+          現代のサーバー電源・EV 充電器の主流トポロジーです。
+        </p>
+        <p>
+          共振コンデンサ C_r には以下の要件が求められます：
+        </p>
+        <ul>
+          <li><strong>低 ESR</strong> — 共振電流による損失最小化（Q 値維持）</li>
+          <li><strong>低 ESL</strong> — 共振周波数（通常 100 kHz〜1 MHz）での特性確保</li>
+          <li><strong>高 dV/dt 耐量</strong> — 共振電圧の急峻な変化に対応</li>
+          <li><strong>温度安定性</strong> — 容量変化が共振周波数を変動させるため重要</li>
+        </ul>
+        <div class="callout callout-info">
+          <div class="callout-title">LLC 共振コンデンサの推奨品</div>
+          <p>
+            LLC コンバータの共振コンデンサには MKP 積層フィルムコンデンサが最適です。
+            PP の低 tanδ（≤0.001）と温度安定性（−250 ppm/°C）が
+            共振周波数の安定化と低損失動作を同時に実現します。
+          </p>
+        </div>
+
+        <h2 id="resonance-danger">共振の危険性：過電圧・過電流</h2>
+        <p>
+          意図しない寄生共振はコンデンサに定格を超える電圧・電流をかける危険があります。
+          特にスイッチング回路では配線インダクタンスとコンデンサの寄生共振に注意が必要です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>現象</th><th>原因</th><th>対策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>バスバー共振</td><td>DCバス L と平滑 C の共振</td><td>ダンピング抵抗・スナバ追加</td></tr>
+            <tr><td>出力フィルタ共振</td><td>LC フィルタの Q 値過大</td><td>R を直列追加してダンプ</td></tr>
+            <tr><td>配線共振</td><td>長配線の L と C の寄生共振</td><td>配線短縮・フェライトビーズ</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="filter.html" class="prev">← EMIフィルタ</a>
+        <a href="snubber.html" class="next">スナバ回路 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

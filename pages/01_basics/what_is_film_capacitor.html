@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサとは何か。構造・動作原理・自己回復性・種類・特長を図解と表で分かりやすく解説。誘電体にプラスチックフィルムを用いたコンデンサの基礎知識。">
+  <title>フィルムコンデンサとは | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <!-- 読了プログレスバー -->
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off" aria-label="サイト内検索">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <!-- サイドバー -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item active" href="what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <a class="sidebar-item" href="history.html"><span class="item-num">01-2</span>歴史</a>
+      <a class="sidebar-item" href="comparison_with_others.html"><span class="item-num">01-3</span>他コンデンサとの比較</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="../02_film_types/pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="../02_film_types/pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="../02_film_types/pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item" href="../02_film_types/pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item" href="../02_film_types/film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="../03_manufacturing/deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="../03_manufacturing/winding.html"><span class="item-num">03-3</span>巻取り工程</a>
+      <a class="sidebar-item" href="../03_manufacturing/metallikon.html"><span class="item-num">03-4</span>メタリコン</a>
+      <a class="sidebar-item" href="../03_manufacturing/inspection.html"><span class="item-num">03-5</span>検査工程</a>
+      <div class="sidebar-category"><span class="cat-icon">🗂️</span>04 種類・用途別</div>
+      <a class="sidebar-item" href="../04_types/electronic_general.html"><span class="item-num">04-1</span>電子機器用（一般）</a>
+      <a class="sidebar-item" href="../04_types/hv_power_factor.html"><span class="item-num">04-2</span>高圧力率改善用</a>
+      <div class="sidebar-section-title">回路・応用</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路・接続</div>
+      <a class="sidebar-item" href="../05_circuits/snubber.html"><span class="item-num">05-1</span>スナバコンデンサ</a>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-2</span>DCリンクコンデンサ</a>
+      <a class="sidebar-item" href="../05_circuits/filter.html"><span class="item-num">05-3</span>フィルタ用</a>
+      <div class="sidebar-category"><span class="cat-icon">🚗</span>06 用途・アプリケーション</div>
+      <a class="sidebar-item" href="../06_applications/ev_inverter.html"><span class="item-num">06-1</span>自動車（EV・HV）</a>
+      <a class="sidebar-item" href="../06_applications/industrial.html"><span class="item-num">06-2</span>産業機器</a>
+      <div class="sidebar-section-title">メーカー・規格</div>
+      <div class="sidebar-category"><span class="cat-icon">🏢</span>07 メーカー</div>
+      <a class="sidebar-item" href="../07_manufacturers/overview.html"><span class="item-num">07-0</span>メーカー一覧・比較</a>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格・標準</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>JIS規格</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-3</span>AEC-Q200（車載）</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>パラメータ早見表</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>計算式集</a>
+    </nav>
+  </aside>
+
+  <!-- メインレイアウト -->
+  <div class="layout">
+    <main class="main-content">
+
+      <!-- パンくず -->
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../index.html">ホーム</a>
+        <span class="sep">/</span>
+        <a href="../../index.html#01_basics">基礎知識</a>
+        <span class="sep">/</span>
+        <span class="current">フィルムコンデンサとは</span>
+      </nav>
+
+      <!-- ページヒーロー -->
+      <div class="page-hero">
+        <div class="category-badge">📖 基礎知識 01-1</div>
+        <h1>フィルムコンデンサとは<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">What is a Film Capacitor?</small></h1>
+        <p class="hero-desc">誘電体にプラスチックフィルムを使ったコンデンサ（キャパシタ）の基本構造・動作原理・自己回復性・種類・特長を、図解と表を使って分かりやすく解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">概要</span>
+          <span class="tag">構造</span>
+          <span class="tag">動作原理</span>
+          <span class="tag">自己回復性</span>
+          <span class="tag">誘電体</span>
+          <span class="tag">巻回型</span>
+          <span class="tag">積層型</span>
+        </div>
+      </div>
+
+      <!-- 目次（自動生成） -->
+      <div id="toc-auto"></div>
+
+      <!-- 本文 -->
+      <article class="content-body">
+
+        <h2 id="definition">コンデンサの基本とフィルムコンデンサの定義</h2>
+        <p>
+          コンデンサ（capacitor / condenser）は、2枚の電極板の間に<em>誘電体（絶縁体）</em>を挟んだ構造を持ち、電荷（電気エネルギー）を蓄える電子部品です。
+          電源の平滑・フィルタリング・カップリング・タイミング回路・エネルギー蓄積など、電気・電子回路のあらゆる場所で欠かせない存在です。
+        </p>
+        <p>
+          <strong>フィルムコンデンサ（film capacitor）</strong>は、誘電体として<em>プラスチックフィルム</em>を用いるコンデンサの総称です。
+          プラスチック（高分子樹脂）フィルムの薄さ・均質性・絶縁性を活かして、高耐電圧・低損失・高絶縁抵抗・優れた周波数特性を実現しています。
+        </p>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body">
+            <strong>「フィルムコンデンサ」と「フィルムキャパシタ」</strong>
+            日本語では「フィルムコンデンサ」が一般的ですが、英語圏では "film capacitor" と呼びます。
+            国際規格（IEC）では "film capacitor" が正式な呼称です。業界では MKP・MKT・MKS などの略号で種別を区別することも多くあります。
+          </div>
+        </div>
+
+        <h2 id="structure">基本構造</h2>
+        <p>フィルムコンデンサの基本構造は以下の2層（または4層）で構成されます。</p>
+
+        <!-- 構造図（SVG） -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:24px;margin:20px 0;text-align:center;overflow-x:auto;">
+          <svg viewBox="0 0 600 200" style="max-width:560px;width:100%;height:auto;" aria-label="フィルムコンデンサの基本構造断面図">
+            <!-- 背景 -->
+            <rect x="40" y="20" width="520" height="160" rx="8" fill="#f0f6ff" stroke="#d1dce8" stroke-width="1"/>
+            <!-- 電極1（金属蒸着膜・上） -->
+            <rect x="60" y="50" width="480" height="18" fill="#c0c0c0" rx="2"/>
+            <text x="300" y="63" text-anchor="middle" font-size="11" fill="#333" font-family="sans-serif">電極1（金属蒸着膜 / Metallized electrode）</text>
+            <!-- フィルム1 -->
+            <rect x="60" y="68" width="480" height="28" fill="#ffe0b2" rx="1"/>
+            <text x="300" y="86" text-anchor="middle" font-size="11" fill="#7c4000" font-family="sans-serif">誘電体フィルム1（Dielectric film）　PP / PET / PPS / PEN</text>
+            <!-- 電極2（金属蒸着膜・中） -->
+            <rect x="60" y="96" width="480" height="8" fill="#9e9e9e" rx="1"/>
+            <!-- フィルム2 -->
+            <rect x="60" y="104" width="480" height="28" fill="#ffe0b2" rx="1"/>
+            <text x="300" y="122" text-anchor="middle" font-size="11" fill="#7c4000" font-family="sans-serif">誘電体フィルム2（Dielectric film）</text>
+            <!-- 電極3（下） -->
+            <rect x="60" y="132" width="480" height="18" fill="#c0c0c0" rx="2"/>
+            <text x="300" y="145" text-anchor="middle" font-size="11" fill="#333" font-family="sans-serif">電極2（金属蒸着膜）</text>
+            <!-- マージン矢印 -->
+            <line x1="60" y1="170" x2="100" y2="170" stroke="#0077cc" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="105" y="174" font-size="10" fill="#0077cc" font-family="sans-serif">マージン（安全隙間）</text>
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#0077cc"/>
+              </marker>
+            </defs>
+          </svg>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">図1 — フィルムコンデンサの基本構造（メタライズドフィルム型・断面模式図）</p>
+        </div>
+
+        <h3 id="structure-electrode">電極の形成方法による分類</h3>
+        <p>電極の形成方法によって大きく2種類に分類されます。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>種類</th>
+                <th>英語名</th>
+                <th>電極の形成</th>
+                <th>特徴</th>
+                <th>主な用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>メタライズドフィルムコンデンサ</strong></td>
+                <td>Metallized film capacitor（MFC）</td>
+                <td>フィルム表面に金属（Al・Zn）を<strong>直接蒸着</strong></td>
+                <td>小型・軽量・<strong>自己回復性あり</strong>・低ESL</td>
+                <td>民生機器・パワエレ・EV・スナバ</td>
+              </tr>
+              <tr>
+                <td><strong>箔電極フィルムコンデンサ</strong></td>
+                <td>Foil type film capacitor</td>
+                <td>金属箔（Al・Cu）をフィルムと重ねる</td>
+                <td>大電流パルス耐量大・自己回復性なし・大型</td>
+                <td>パルス電源・高周波大電力</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <strong>現代の主流はメタライズドフィルムコンデンサ</strong>
+            蒸着膜の薄さ（1〜50 nm）により小型・軽量化が可能なため、現代では民生から産業・車載まで大多数がメタライズドフィルム型です。
+            特記なく「フィルムコンデンサ」と言う場合、メタライズドフィルム型を指すことがほとんどです。
+          </div>
+        </div>
+
+        <h2 id="winding-vs-stacking">巻回型と積層型（スタック型）</h2>
+        <p>フィルムコンデンサは素子の形成方法によっても分類されます。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>構造</th>
+                <th>特徴</th>
+                <th>ESL</th>
+                <th>定格電流</th>
+                <th>主な形状</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>巻回型（Wound type）</strong></td>
+                <td>2枚のフィルムをロール状に巻いて素子を形成。最も一般的。</td>
+                <td>やや高め</td>
+                <td>中〜大</td>
+                <td>円柱形・偏平形</td>
+              </tr>
+              <tr>
+                <td><strong>積層型（Stacked / Laminated type）</strong></td>
+                <td>短冊状に切断したフィルムを交互に積み重ねる。</td>
+                <td><strong>低い</strong>（ESL 優位）</td>
+                <td>小〜中</td>
+                <td>直方体・チップ形</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="capacitance-formula">静電容量の計算式</h2>
+        <p>コンデンサの静電容量は以下の式で表されます。</p>
+
+        <div class="formula-box">
+          <strong>C = ε<sub>0</sub> · ε<sub>r</sub> · A / d</strong>
+          <div style="margin-top:12px;font-size:0.9rem;text-align:left;display:inline-block;">
+            <div>C：静電容量 [F]</div>
+            <div>ε<sub>0</sub>：真空の誘電率 = 8.854 × 10⁻¹² F/m</div>
+            <div>ε<sub>r</sub>：比誘電率（フィルム材料による。PP≈2.2、PET≈3.3）</div>
+            <div>A：電極の重なり面積 [m²]</div>
+            <div>d：フィルムの厚み [m]</div>
+          </div>
+          <div class="formula-label">式1 — 平行板コンデンサの静電容量</div>
+        </div>
+
+        <p>
+          つまり、<em>フィルムを薄くする</em>（d↓）か<em>面積を広くする</em>（A↑）か<em>比誘電率の高い材料を使う</em>（ε<sub>r</sub>↑）ことで、同じ体積でより大きな容量が得られます。
+          フィルムの薄膜化技術はコンデンサの小型・大容量化の核心です。
+        </p>
+
+        <h2 id="self-healing">自己回復性（Self-Healing）</h2>
+        <p>
+          メタライズドフィルムコンデンサ最大の特長の一つが<em>自己回復性（self-healing）</em>です。
+          フィルムに局所的な絶縁欠陥（ピンホール・異物）があっても、電圧印加時に欠陥部位で短絡電流が流れた瞬間、
+          その熱エネルギーで<strong>欠陥周辺の金属蒸着膜が蒸発・消失</strong>し、欠陥部が自動的に絶縁化されます。
+        </p>
+
+        <!-- 自己回復の模式図（SVG） -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:24px;margin:20px 0;overflow-x:auto;">
+          <svg viewBox="0 0 560 130" style="max-width:520px;width:100%;height:auto;" aria-label="自己回復性の模式図">
+            <!-- Before -->
+            <text x="90" y="18" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">① 欠陥発生</text>
+            <rect x="20" y="28" width="140" height="12" fill="#c0c0c0" rx="2"/>
+            <rect x="20" y="40" width="140" height="30" fill="#ffe0b2"/>
+            <!-- ピンホール -->
+            <circle cx="90" cy="55" r="5" fill="#ff5252"/>
+            <text x="90" y="85" text-anchor="middle" font-size="10" fill="#c62828" font-family="sans-serif">ピンホール（絶縁欠陥）</text>
+            <rect x="20" y="70" width="140" height="12" fill="#c0c0c0" rx="2"/>
+
+            <!-- 矢印 -->
+            <text x="200" y="55" text-anchor="middle" font-size="18" fill="#0077cc">→</text>
+            <text x="200" y="70" text-anchor="middle" font-size="9" fill="#0077cc" font-family="sans-serif">電圧印加</text>
+
+            <!-- During -->
+            <text x="310" y="18" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">② 短絡・蒸発</text>
+            <rect x="240" y="28" width="140" height="12" fill="#c0c0c0" rx="2"/>
+            <rect x="240" y="40" width="140" height="30" fill="#ffe0b2"/>
+            <!-- アーク -->
+            <circle cx="310" cy="55" r="10" fill="#ff9800" opacity="0.7"/>
+            <text x="310" y="85" text-anchor="middle" font-size="10" fill="#e65100" font-family="sans-serif">局所蒸着膜が蒸発</text>
+            <rect x="240" y="70" width="140" height="12" fill="#c0c0c0" rx="2"/>
+
+            <!-- 矢印 -->
+            <text x="420" y="55" text-anchor="middle" font-size="18" fill="#0077cc">→</text>
+
+            <!-- After -->
+            <text x="510" y="18" text-anchor="middle" font-size="11" fill="#28a745" font-family="sans-serif">③ 自己回復完了</text>
+            <rect x="460" y="28" width="80" height="12" fill="#c0c0c0" rx="2"/>
+            <rect x="460" y="40" width="80" height="30" fill="#ffe0b2"/>
+            <!-- 消失部 -->
+            <ellipse cx="500" cy="55" rx="10" ry="6" fill="white" stroke="#ccc" stroke-width="0.5"/>
+            <text x="500" y="80" text-anchor="middle" font-size="10" fill="#28a745" font-family="sans-serif">絶縁回復</text>
+            <rect x="460" y="70" width="80" height="12" fill="#c0c0c0" rx="2"/>
+          </svg>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">図2 — 自己回復性のメカニズム（メタライズドフィルムコンデンサ）</p>
+        </div>
+
+        <div class="callout callout-success">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <strong>自己回復性の実用的な意義</strong>
+            製造時の微細な欠陥が存在しても、使用開始後の初期電圧印加で自動的に回復するため、歩留まりが向上し、長期信頼性にも寄与します。
+            ただし、自己回復を繰り返すと電極面積が徐々に減少するため、容量が微小低下することがあります。
+          </div>
+        </div>
+
+        <h2 id="film-materials">誘電体フィルムの種類</h2>
+        <p>
+          フィルムコンデンサの特性は、使用する誘電体フィルムの種類によって大きく異なります。
+          主に以下の4種類が使用されています（詳細は<a href="../02_film_types/pp_film.html">フィルム材料カテゴリ</a>を参照）。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>材料</th>
+                <th>略号</th>
+                <th>比誘電率 ε<sub>r</sub></th>
+                <th>誘電損失 tanδ</th>
+                <th>最高使用温度</th>
+                <th>特長・主な用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ポリプロピレン</strong></td>
+                <td>PP (MKP)</td>
+                <td>約 2.2</td>
+                <td>&lt; 0.0002（非常に低い）</td>
+                <td>85〜105 ℃</td>
+                <td>低損失・高周波。スナバ・DCリンク・インバータ</td>
+              </tr>
+              <tr>
+                <td><strong>ポリエチレンテレフタレート</strong></td>
+                <td>PET (MKT)</td>
+                <td>約 3.3</td>
+                <td>約 0.002</td>
+                <td>85〜125 ℃</td>
+                <td>汎用・コスト優位。民生・一般電子機器</td>
+              </tr>
+              <tr>
+                <td><strong>ポリフェニレンサルファイド</strong></td>
+                <td>PPS (MKI)</td>
+                <td>約 3.0</td>
+                <td>約 0.0003</td>
+                <td>150 ℃</td>
+                <td>高耐熱・車載。AEC-Q200 対応品</td>
+              </tr>
+              <tr>
+                <td><strong>ポリエチレンナフタレート</strong></td>
+                <td>PEN</td>
+                <td>約 3.2</td>
+                <td>約 0.003</td>
+                <td>125〜150 ℃</td>
+                <td>PET超える耐熱・次世代フィルム</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="advantages">フィルムコンデンサの主な特長</h2>
+        <ul>
+          <li><strong>自己回復性（Self-healing）</strong>：局所欠陥を自動修復。長期信頼性に優れる。</li>
+          <li><strong>低損失（Low ESR / Low tanδ）</strong>：特にPPフィルムはtanδ &lt; 0.0002と極めて低損失。高効率回路に最適。</li>
+          <li><strong>無極性</strong>：直流・交流どちらでも使用可能。電解コンデンサのような極性制限がない。</li>
+          <li><strong>高絶縁抵抗</strong>：漏れ電流が非常に小さく、信号回路・精密計測に向く。</li>
+          <li><strong>広い温度範囲</strong>：−55 ℃〜+150 ℃の広い温度範囲で使用可能（材料による）。</li>
+          <li><strong>長寿命・高信頼性</strong>：電解液を使わないため、液漏れ・ドライアップがなく寿命が長い。</li>
+          <li><strong>優れた周波数特性</strong>：kHz〜MHzオーダーまで安定した容量を維持。</li>
+          <li><strong>RoHS対応</strong>：鉛などの有害物質を含まず、環境規制に容易に対応。</li>
+        </ul>
+
+        <h2 id="disadvantages">フィルムコンデンサの限界・注意点</h2>
+        <ul>
+          <li><strong>大容量化が困難</strong>：電解コンデンサに比べ単位体積あたりの容量密度が低い（通常 1 nF〜数百 μF 程度）。</li>
+          <li><strong>サイズが大きくなる傾向</strong>：大容量・高電圧品は大型化する。</li>
+          <li><strong>高電圧突入電流に注意</strong>：特に大容量品では充電時の突入電流が大きくなるため、回路設計に考慮が必要。</li>
+          <li><strong>振動・衝撃</strong>：巻回型は機械的振動に対して内部層間の剥離リスクがある（車載品はAEC-Q200の振動試験をクリアした製品を選定）。</li>
+        </ul>
+
+        <h2 id="applications">主な用途</h2>
+
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>パワーエレクトロニクス</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              インバータ・コンバータのDCリンク・スナバ回路。EV/HV・産業用インバータに必須。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>EMIフィルタ</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              電源ラインのノイズ除去（XコンデンサとYコンデンサ）。安全規格（IEC60384-14）対応品が必要。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>力率改善</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              低圧・高圧系統での進相コンデンサ。工場・ビルの電力品質改善に広く使われる。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>モーター用途</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              単相誘導電動機のランニングコンデンサ。エアコン・ポンプ・換気扇などに搭載。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>一般電子回路</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              結合・バイパス・タイミング・共振回路。オーディオ機器・計測器・通信機器など。
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding:14px 18px;">
+              <strong>再生可能エネルギー</strong>
+            </div>
+            <div class="card-body" style="padding:14px 18px;font-size:0.85rem;">
+              太陽光パワーコンディショナー・風力・蓄電システムのインバータに採用。長寿命が求められる。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="naming-convention">型名・略号の読み方</h2>
+        <p>
+          フィルムコンデンサの型名には国際的に慣用されてきた略号があります。
+          "M" は Metallized（金属化）、"K" は Kunststoff（ドイツ語でプラスチック）の頭文字です。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>略号</th><th>電極</th><th>誘電体</th><th>代表メーカー表記例</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MKP</strong></td><td>金属蒸着（Metallized）</td><td>PP（Polypropylen）</td><td>MKP10, ECWF, R82</td></tr>
+              <tr><td><strong>MKT</strong></td><td>金属蒸着（Metallized）</td><td>PET（Polyester）</td><td>MKT, MMK, ECQ-E</td></tr>
+              <tr><td><strong>MKS</strong></td><td>金属蒸着（Metallized）</td><td>PET（Polyester）</td><td>MKS2, MKS4</td></tr>
+              <tr><td><strong>MKI</strong></td><td>金属蒸着（Metallized）</td><td>PPS（Polyphenylene sulfide）</td><td>ECHU, PHE450</td></tr>
+              <tr><td><strong>KP</strong></td><td>金属箔（Foil）</td><td>PP</td><td>KP箔型</td></tr>
+              <tr><td><strong>KT</strong></td><td>金属箔（Foil）</td><td>PET</td><td>KT箔型</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>メーカーによる独自表記</strong>
+            上記の略号はあくまで慣用的なものです。各メーカーは独自の品番体系を採用しているため、
+            実際の選定では必ずメーカーのデータシートで誘電体材料・仕様を確認してください。
+          </div>
+        </div>
+
+        <h2 id="summary">まとめ</h2>
+        <p>
+          フィルムコンデンサは、プラスチックフィルムを誘電体に使う無極性コンデンサです。
+          <em>自己回復性・低損失・高絶縁・長寿命・無極性</em>という特長により、
+          パワーエレクトロニクスから民生電子機器まで幅広い用途で採用されています。
+        </p>
+        <p>
+          フィルム材料（PP・PET・PPS・PEN）の選択、電極形成方法（メタライズド vs 箔）、
+          素子構造（巻回型 vs 積層型）の組み合わせにより、さまざまな特性・形状のコンデンサが製造されています。
+        </p>
+        <p>
+          次のページでは、フィルムコンデンサが電解コンデンサ・MLCCなど他種のコンデンサとどう違うかを詳しく比較します。
+        </p>
+
+      </article><!-- /.content-body -->
+
+      <!-- ページナビゲーション -->
+      <nav class="page-nav" aria-label="前後のページ">
+        <a class="page-nav-item prev" href="../../index.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">ホーム（カテゴリ一覧）</span>
+        </a>
+        <a class="page-nav-item next" href="history.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">フィルムコンデンサの歴史</span>
+        </a>
+      </nav>
+
+    </main>
+  </div><!-- /.layout -->
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>基礎知識</h4>
+          <a href="what_is_film_capacitor.html">フィルムコンデンサとは</a>
+          <a href="history.html">歴史</a>
+          <a href="comparison_with_others.html">他コンデンサとの比較</a>
+        </div>
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="../02_film_types/pp_film.html">PPフィルム</a>
+          <a href="../02_film_types/pet_film.html">PETフィルム</a>
+          <a href="../02_film_types/pps_film.html">PPSフィルム</a>
+        </div>
+        <div class="footer-col">
+          <h4>回路・応用</h4>
+          <a href="../05_circuits/snubber.html">スナバコンデンサ</a>
+          <a href="../05_circuits/overview.html">DCリンク</a>
+          <a href="../06_applications/ev_inverter.html">EV・HV向け</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+          <a href="../10_reference/formulas.html">計算式集</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 フィルムコンデンサ大図鑑</span>
+        <span>技術情報は各種公開資料・規格文書を参考に作成。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

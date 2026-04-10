@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの応用製品を体系的に整理。EV・太陽光・風力・オーディオ・照明・産業機器・医療機器での役割と要求特性を俯瞰するガイドページ。">
+  <title>応用製品 概要 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item active" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#06_applications">応用製品</a><span class="sep">/</span>
+        <span class="current">応用概要</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-1</div>
+        <h1>フィルムコンデンサの応用製品<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Applications Overview</small></h1>
+        <p class="hero-desc">EV インバータから医療機器まで、フィルムコンデンサが支える現代技術の全体像。各分野での役割・要求特性・採用トレンドを俯瞰します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">EV</span><span class="tag">再生可能エネルギー</span><span class="tag">オーディオ</span>
+          <span class="tag">産業機器</span><span class="tag">医療</span><span class="tag">グリーン技術</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="market-overview">市場概観</h2>
+        <p>
+          フィルムコンデンサの世界市場（2024 年推計）は約 30〜35 億 USD で、
+          電力エレクトロニクス（EV・再エネ）向けが最大の成長ドライバーとなっています。
+          電解コンデンサとは異なりフィルムコンデンサは寿命・信頼性・高電圧対応で優れるため、
+          脱炭素化の加速とともに需要が拡大しています。
+        </p>
+
+        <h2 id="application-cards">分野別ガイド</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:24px 0;">
+
+          <a href="ev_inverter.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#1a3a1a,#27ae60);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">🚗</div>
+                <div style="font-size:1.1em;font-weight:700;">EV/HEV インバータ</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">DC バスリンクコンデンサ。400〜900 V、高リプル電流耐量、長寿命が要求される最重要用途。</p>
+                <div style="margin-top:10px;"><span class="tag">DC バス</span><span class="tag">SiC</span><span class="tag">AEC-Q200</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="solar_inverter.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#3a2a00,#f39c12);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">☀️</div>
+                <div style="font-size:1.1em;font-weight:700;">太陽光発電</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">パワコンの DC/AC 変換部。屋外設置のため広温度範囲・耐湿性・20 年以上の長寿命が必須。</p>
+                <div style="margin-top:10px;"><span class="tag">パワコン</span><span class="tag">MPPT</span><span class="tag">20年寿命</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="wind_power.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#003a3a,#16a085);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">💨</div>
+                <div style="font-size:1.1em;font-weight:700;">風力発電</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">風力コンバータの DC リンク。数 MW 級の大型電力用品から、ピッチ制御の小型バックアップ用まで。</p>
+                <div style="margin-top:10px;"><span class="tag">MW級</span><span class="tag">ピッチ制御</span><span class="tag">海上風力</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="audio.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#2a003a,#8e44ad);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">🎵</div>
+                <div style="font-size:1.1em;font-weight:700;">オーディオ機器</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">段間結合・トーンコントロール・クロスオーバーネットワーク。低 tanδ・低誘電吸収が音質の鍵。</p>
+                <div style="margin-top:10px;"><span class="tag">MKP</span><span class="tag">音質</span><span class="tag">クロスオーバー</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="lighting.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#3a3000,#f1c40f);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">💡</div>
+                <div style="font-size:1.1em;font-weight:700;">照明</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">LED ドライバ・HID 電子安定器。X2 コンデンサによる EMI 対策と電解コンデンサ代替フィルム品。</p>
+                <div style="margin-top:10px;"><span class="tag">LEDドライバ</span><span class="tag">X2</span><span class="tag">長寿命</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="industrial.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#1a1a3a,#2980b9);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">🏭</div>
+                <div style="font-size:1.1em;font-weight:700;">産業機器</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">モータードライブ・UPS・溶接機・誘導加熱。高信頼性・長寿命・過酷環境対応が求められる。</p>
+                <div style="margin-top:10px;"><span class="tag">インバータ</span><span class="tag">UPS</span><span class="tag">誘導加熱</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="medical.html" style="text-decoration:none;">
+            <div class="card" style="cursor:pointer;">
+              <div style="background:linear-gradient(135deg,#3a0010,#c0392b);color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;">
+                <div style="font-size:1.6em;margin-bottom:4px;">🏥</div>
+                <div style="font-size:1.1em;font-weight:700;">医療機器</div>
+              </div>
+              <div style="padding:14px 20px;">
+                <p style="margin:0;font-size:0.88em;color:var(--color-text-secondary);">除細動器・MRI・X線・超音波。最高信頼性・漏れ電流規制・生体適合性が要求される特殊用途。</p>
+                <div style="margin-top:10px;"><span class="tag">除細動器</span><span class="tag">MRI</span><span class="tag">漏れ電流</span></div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <h2 id="requirement-matrix">用途別要求特性マトリクス</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>耐電圧</th><th>リプル電流</th><th>寿命</th><th>最高温度</th><th>認証</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EV インバータ</td><td>450〜900 V DC</td><td>◎（100 A+）</td><td>15 年</td><td>105°C</td><td>AEC-Q200</td></tr>
+            <tr><td>太陽光パワコン</td><td>600〜1500 V DC</td><td>〇</td><td>20 年+</td><td>85°C</td><td>IEC 61215</td></tr>
+            <tr><td>風力コンバータ</td><td>1000〜3300 V</td><td>◎</td><td>20 年+</td><td>70°C（外気）</td><td>IEC 61400</td></tr>
+            <tr><td>オーディオ</td><td>100〜630 V</td><td>△</td><td>20 年+</td><td>85°C</td><td>—</td></tr>
+            <tr><td>照明</td><td>250〜630 V</td><td>△</td><td>50,000 h</td><td>105°C</td><td>UL/CE/PSE</td></tr>
+            <tr><td>産業インバータ</td><td>450〜1200 V</td><td>◎</td><td>10〜20 年</td><td>85〜105°C</td><td>IEC 61800</td></tr>
+            <tr><td>医療機器</td><td>50 V〜数 kV</td><td>△</td><td>機器寿命</td><td>70〜105°C</td><td>IEC 60601</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="trends">最新トレンド</h2>
+        <ul>
+          <li><strong>SiC/GaN パワーデバイスの普及</strong> — 高速スイッチングに追従できる低 ESL 品への需要急増</li>
+          <li><strong>EV バッテリー電圧の高電圧化</strong> — 400 V → 800 V アーキテクチャへの移行でコンデンサの高耐圧化が必須</li>
+          <li><strong>電解コンデンサ代替</strong> — フィルムコンデンサの長寿命・耐熱性で電解コンを置き換えるトレンド</li>
+          <li><strong>海上風力の拡大</strong> — 塩害・高湿度環境での信頼性要求がさらに厳しくなる</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="../05_circuits/power_factor.html" class="prev">← 力率改善</a>
+        <a href="ev_inverter.html" class="next">EV/HEVインバータ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

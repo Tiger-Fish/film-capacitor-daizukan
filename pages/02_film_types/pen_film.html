@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PEN（ポリエチレンナフタレート）フィルムコンデンサの特性解説。PETを上回る耐熱性・バリア性・機械強度を持つ次世代フィルム材料の詳細。">
+  <title>PEN（ポリエチレンナフタレート）フィルム | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="../01_basics/what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <a class="sidebar-item" href="../01_basics/comparison_with_others.html"><span class="item-num">01-3</span>他コンデンサとの比較</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item active" href="pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item" href="film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <div class="sidebar-section-title">回路・応用</div>
+      <div class="sidebar-category"><span class="cat-icon">🚗</span>06 用途・アプリケーション</div>
+      <a class="sidebar-item" href="../06_applications/ev_inverter.html"><span class="item-num">06-1</span>自動車（EV・HV）</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#02_film_types">フィルム材料</a><span class="sep">/</span>
+        <span class="current">PEN（ポリエチレンナフタレート）フィルム</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🧪 フィルム材料 02-4</div>
+        <h1>PEN（ポリエチレンナフタレート）フィルム<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Polyethylene Naphthalate Film</small></h1>
+        <p class="hero-desc">PETの上位互換として位置づけられるPEN（ポリエチレンナフタレート）フィルム。優れた耐熱性・ガスバリア性・機械的強度を持ち、次世代高温対応コンデンサへの採用が進む材料です。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">PEN</span><span class="tag">ポリエチレンナフタレート</span>
+          <span class="tag">高耐熱</span><span class="tag">バリア性</span><span class="tag">次世代</span>
+          <span class="tag">薄膜化</span><span class="tag">125℃</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">PENフィルムとは</h2>
+        <p>
+          ポリエチレンナフタレート（Polyethylene Naphthalate、略称 PEN）は、
+          2,6-ナフタレンジカルボン酸とエチレングリコールを縮重合した芳香族ポリエステルです。
+          PETとよく似た化学構造を持ちますが、ベンゼン環の代わりにナフタレン環を骨格に持つため、
+          分子の剛直性が高く、PETを大きく上回る耐熱性・機械的特性・ガスバリア性を示します。
+        </p>
+        <p>
+          コンデンサ用途では、PETでは対応できない<strong>125〜150℃動作</strong>が求められる場面で
+          PETの後継材料として採用が広がりつつあります。
+          ただしPPSほどの高温対応（150℃以上）はなく、コスト面でもPET・PPより高価なため、
+          現状は特定の高付加価値用途での採用が中心です。
+        </p>
+
+        <h2 id="vs-pet">PETとの構造的な違い</h2>
+
+        <!-- 構造比較の模式 -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:20px 24px;margin:20px 0;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;color:var(--color-primary);margin-bottom:8px;">PET の繰り返し単位</div>
+              <div style="background:var(--bg-code);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:0.82rem;line-height:1.8;">
+                –[O–CH₂–CH₂–O–CO–<span style="color:#c0392b;">⬡</span>–CO]–<br>
+                <span style="font-size:0.72rem;color:var(--text-muted);">（ベンゼン環 1個）</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;color:var(--color-primary);margin-bottom:8px;">PEN の繰り返し単位</div>
+              <div style="background:var(--bg-code);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:0.82rem;line-height:1.8;">
+                –[O–CH₂–CH₂–O–CO–<span style="color:#1565c0;">⬡⬡</span>–CO]–<br>
+                <span style="font-size:0.72rem;color:var(--text-muted);">（ナフタレン環 2個：剛直性↑）</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:12px;margin-bottom:0;">
+            PENはPETのベンゼン環をナフタレン環に置換した構造。ナフタレン環が大きく剛直なため、分子鎖の動きが制限され耐熱性・バリア性が向上する。
+          </p>
+        </div>
+
+        <h2 id="properties">主要な電気・物理特性</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>特性項目</th><th>PEN 代表値</th><th>PET 比較値</th><th>備考</th></tr></thead>
+            <tbody>
+              <tr><td><strong>比誘電率 ε<sub>r</sub></strong></td><td>3.0〜3.2</td><td>3.2〜3.4</td><td>PETにほぼ同等</td></tr>
+              <tr><td><strong>誘電損失 tanδ</strong></td><td>0.002〜0.004</td><td>0.002〜0.005</td><td>同等〜やや低い</td></tr>
+              <tr><td><strong>絶縁破壊電圧</strong></td><td>500〜650 V/μm</td><td>450〜600 V/μm</td><td><strong>PETより高い</strong></td></tr>
+              <tr><td><strong>最高使用温度</strong></td><td>125〜150 ℃</td><td>85〜125 ℃</td><td><strong>PETより20〜40℃高い</strong></td></tr>
+              <tr><td><strong>ガラス転移温度 Tg</strong></td><td>約120〜124 ℃</td><td>約78〜80 ℃</td><td><strong>Tgが高く熱変形しにくい</strong></td></tr>
+              <tr><td><strong>引張弾性率</strong></td><td>5〜6 GPa</td><td>3〜5 GPa</td><td>より硬く剛性が高い</td></tr>
+              <tr><td><strong>酸素バリア性</strong></td><td>PETの約3〜5倍</td><td>基準</td><td>酸素透過率が低く耐湿性に有利</td></tr>
+              <tr><td><strong>吸水率</strong></td><td>0.3%（PETと同等）</td><td>0.3〜0.5%</td><td>ほぼ同等</td></tr>
+              <tr><td><strong>融点</strong></td><td>約265〜270 ℃</td><td>約255〜260 ℃</td><td>わずかに高い</td></tr>
+              <tr><td><strong>コスト</strong></td><td>PETの約3〜5倍</td><td>基準</td><td>原料・加工コストが高い</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="advantages">PENフィルムの優位点</h2>
+
+        <h3 id="adv-heat">① 耐熱性（Tg 約120℃）</h3>
+        <p>
+          PETのガラス転移温度（Tg）は約78〜80℃ですが、PENのTgは約120〜124℃です。
+          Tg以上でポリマー分子鎖が動きやすくなり、フィルムの変形・特性変化が生じます。
+          PENはPETより約40℃高いTgを持つため、高温環境（100〜125℃）での寸法安定性・
+          電気特性の安定性がPETより優れています。
+        </p>
+
+        <h3 id="adv-barrier">② ガスバリア性（酸素・水蒸気）</h3>
+        <p>
+          PENの酸素透過率はPETの約1/3〜1/5です。
+          コンデンサとしての封止・樹脂充填が適切であれば大きな差はありませんが、
+          長期耐候性・耐湿信頼性の面でPENが有利です。
+          特に封止樹脂の厚みが薄いコンパクト品では、フィルム自体のバリア性が寿命に影響します。
+        </p>
+
+        <h3 id="adv-bv">③ 絶縁破壊電圧</h3>
+        <p>
+          PENはPETより高い絶縁破壊電圧（約500〜650 V/μm）を持ちます。
+          同じ膜厚でより高い定格電圧を設定できるか、同じ耐電圧をより薄いフィルムで達成できます。
+          薄膜化による小型・大容量化において有利です。
+        </p>
+
+        <h2 id="limitations">PENフィルムの課題・限界</h2>
+
+        <div class="callout callout-warning">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>PPSとの用途棲み分け</strong>
+            150℃以上の高温動作・鉛フリーリフロー対応が必要な車載SMD用途では、PPSフィルムが優先されます。
+            PENはPETを上回る耐熱性を持ちながらも、PPSほどの耐熱は持たないため、
+            「PETでは厳しいがPPSほどの耐熱は不要」という中間温度帯（105〜130℃）の用途が主な対象です。
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>高コスト</strong>：ナフタレンジカルボン酸（NDC）原料がPTAより高価なため、フィルムコストがPETの数倍。</li>
+          <li><strong>薄膜化の難度</strong>：結晶性が高く延伸加工が難しいため、超薄膜（2μm以下）化はPETより困難。</li>
+          <li><strong>入手性</strong>：コンデンサグレードのPENフィルムを供給するメーカーは限られる（帝人・東レなど一部）。</li>
+          <li><strong>リフロー対応</strong>：260℃ピークの鉛フリーリフローには標準的なPENコンデンサでは対応困難（PPS が有利）。</li>
+        </ul>
+
+        <h2 id="applications">主な用途と市場動向</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>用途分野</th><th>PENを採用する理由</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>産業用機器（100〜130℃環境）</strong></td>
+                <td>PETでは耐熱不足、PPSほど高コストにしたくない中間帯</td>
+              </tr>
+              <tr>
+                <td><strong>モーター駆動用（リード付き）</strong></td>
+                <td>コイル近傍の高温環境に対応。PETより寿命延長。</td>
+              </tr>
+              <tr>
+                <td><strong>高信頼性電源回路</strong></td>
+                <td>長期安定性・耐湿・耐熱の要求を低コストでPPS近くまで実現</td>
+              </tr>
+              <tr>
+                <td><strong>次世代EV補助回路</strong></td>
+                <td>研究段階。800V系・高温動作への対応材料として検討中</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="comparison-all">4種フィルム材料の総合比較</h2>
+        <p>ここまで解説した4材料を一覧表で比較します。詳細は<a href="film_thickness.html">フィルム厚みと特性</a>も参照してください。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>材料</th>
+                <th>tanδ</th>
+                <th>ε<sub>r</sub></th>
+                <th>最高温度</th>
+                <th>SMDリフロー</th>
+                <th>コスト</th>
+                <th>主な用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PP（MKP）</strong></td>
+                <td><strong>&lt;0.0002（最良）</strong></td>
+                <td>2.2</td>
+                <td>85〜105℃</td>
+                <td>✕</td>
+                <td>中</td>
+                <td>スナバ・DCリンク・電力</td>
+              </tr>
+              <tr>
+                <td><strong>PET（MKT）</strong></td>
+                <td>0.002〜0.005</td>
+                <td><strong>3.3（最高）</strong></td>
+                <td>85〜125℃</td>
+                <td>△</td>
+                <td><strong>低（最安）</strong></td>
+                <td>民生・EMI・モーター</td>
+              </tr>
+              <tr>
+                <td><strong>PPS（MKI）</strong></td>
+                <td>0.0002〜0.0005</td>
+                <td>3.0</td>
+                <td><strong>150℃（最高）</strong></td>
+                <td><strong>◎</strong></td>
+                <td>高</td>
+                <td>車載SMD・高温産業</td>
+              </tr>
+              <tr>
+                <td><strong>PEN</strong></td>
+                <td>0.002〜0.004</td>
+                <td>3.1</td>
+                <td>125〜150℃</td>
+                <td>△</td>
+                <td>中〜高</td>
+                <td>PETより高温が必要な用途</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <strong>材料選定の基本指針</strong>
+            <ul style="margin:4px 0 0 0;padding-left:1.4em;">
+              <li>低損失・高周波・大電流 → <strong>PP</strong></li>
+              <li>コスト優先・汎用民生 → <strong>PET</strong></li>
+              <li>車載SMD・150℃対応 → <strong>PPS</strong></li>
+              <li>PETより少し高温・リード付き → <strong>PEN</strong></li>
+            </ul>
+          </div>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="pps_film.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">PPS（ポリフェニレンサルファイド）フィルム</span>
+        </a>
+        <a class="page-nav-item next" href="film_thickness.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">フィルム厚みと特性の関係</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="pp_film.html">PPフィルム</a>
+          <a href="pet_film.html">PETフィルム</a>
+          <a href="pps_film.html">PPSフィルム</a>
+          <a href="pen_film.html">PENフィルム</a>
+          <a href="film_thickness.html">フィルム厚みと特性</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../09_selection/derating.html">パラメータ早見表</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

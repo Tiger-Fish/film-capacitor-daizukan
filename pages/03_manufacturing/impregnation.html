@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの含浸処理工程を解説。含浸油の種類・含浸メカニズム・耐電圧向上と誘電特性への効果・含浸条件管理を詳述。">
+  <title>含浸処理 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item active" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">含浸処理</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-10</div>
+        <h1>含浸処理<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Impregnation Process</small></h1>
+        <p class="hero-desc">真空乾燥後の素子に絶縁油を含浸させ、耐電圧・誘電特性・放熱性を向上させる工程。含浸油の選定と含浸プロセスが高電圧・高電力フィルムコンデンサの性能を決定します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">含浸</span><span class="tag">絶縁油</span><span class="tag">耐電圧</span>
+          <span class="tag">部分放電</span><span class="tag">誘電率</span><span class="tag">電力用</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="purpose">含浸の目的と効果</h2>
+        <p>
+          含浸処理（Impregnation）は、フィルム層間の微小空隙に絶縁油を充填することで
+          以下の効果を得る工程です：
+        </p>
+        <ul>
+          <li><strong>耐電圧の向上</strong> — 空気（絶縁破壊電界 ≈ 3 kV/mm）を絶縁油（≈ 15〜25 kV/mm）に置換</li>
+          <li><strong>部分放電（PD）の抑制</strong> — 空隙内のコロナ放電を防止し長寿命化</li>
+          <li><strong>誘電率の向上</strong> — 油の εᵣ（2〜4）が空気（1.0）より高いため容量密度向上</li>
+          <li><strong>放熱性の向上</strong> — 熱伝導率：油（0.13〜0.17 W/m·K）＞ 空気（0.026 W/m·K）</li>
+          <li><strong>耐湿性の向上</strong> — 油が水分の浸入経路を封鎖</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">含浸型と非含浸型の使い分け</div>
+          <p>
+            小型の民生用フィルムコンデンサ（~1 μF, ~250 V 以下）は非含浸型（Dry type）が主流で、
+            製造コスト低減と環境適合（廃油処理不要）が優先されます。
+            一方、電力用・高電圧用（DC 1 kV 以上）や AC 電力補償用コンデンサでは
+            含浸型が信頼性・容量密度の面で不可欠です。
+          </p>
+        </div>
+
+        <h2 id="oil-types">含浸油の種類</h2>
+        <table>
+          <thead>
+            <tr><th>含浸油種</th><th>εᵣ</th><th>絶縁破壊電界</th><th>最高使用温度</th><th>特徴・用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>鉱油（ナフテン系）</strong></td>
+              <td>2.1〜2.3</td>
+              <td>15〜20 kV/mm</td>
+              <td>70〜85°C</td>
+              <td>低コスト・広汎用途。PCB 代替品として普及</td>
+            </tr>
+            <tr>
+              <td><strong>アルキルベンゼン</strong></td>
+              <td>2.2〜2.5</td>
+              <td>18〜22 kV/mm</td>
+              <td>85〜105°C</td>
+              <td>熱安定性良好・AC ライン補償用コンデンサ</td>
+            </tr>
+            <tr>
+              <td><strong>フェニルキシリルエタン（PXE）</strong></td>
+              <td>2.5〜3.0</td>
+              <td>20〜25 kV/mm</td>
+              <td>105〜125°C</td>
+              <td>高 εᵣ・容量密度向上。電力コンデンサ主流</td>
+            </tr>
+            <tr>
+              <td><strong>合成エステル</strong></td>
+              <td>3.0〜3.5</td>
+              <td>20〜25 kV/mm</td>
+              <td>105°C</td>
+              <td>生分解性・環境配慮型。再生可能資源由来</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="process">含浸プロセス</h2>
+        <p>
+          含浸はチャンバー内で<strong>真空→加圧</strong>のサイクルを繰り返す
+          <em>真空加圧含浸（VPI: Vacuum Pressure Impregnation）</em>法が標準です。
+        </p>
+
+        <!-- SVG: VPI サイクル概略 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">VPI（真空加圧含浸）プロセスフロー</text>
+            <!-- ステップ boxes -->
+            <rect x="20" y="50" width="100" height="50" rx="6" fill="#4a6fa5" opacity="0.2" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="70" y="72" text-anchor="middle" font-size="11" fill="#1a2744" font-weight="bold">① 素子投入</text>
+            <text x="70" y="87" text-anchor="middle" font-size="10" fill="#555">チャンバーへ</text>
+
+            <rect x="150" y="50" width="100" height="50" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
+            <text x="200" y="72" text-anchor="middle" font-size="11" fill="#1a2744" font-weight="bold">② 真空排気</text>
+            <text x="200" y="87" text-anchor="middle" font-size="10" fill="#555">≤ 100 Pa</text>
+
+            <rect x="280" y="50" width="100" height="50" rx="6" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
+            <text x="330" y="72" text-anchor="middle" font-size="11" fill="#1a2744" font-weight="bold">③ 油注入</text>
+            <text x="330" y="87" text-anchor="middle" font-size="10" fill="#555">真空下で供給</text>
+
+            <rect x="410" y="50" width="100" height="50" rx="6" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
+            <text x="460" y="72" text-anchor="middle" font-size="11" fill="#1a2744" font-weight="bold">④ 加圧含浸</text>
+            <text x="460" y="87" text-anchor="middle" font-size="10" fill="#555">0.3〜0.5 MPa</text>
+
+            <!-- 矢印 -->
+            <defs><marker id="arvi" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker></defs>
+            <line x1="120" y1="75" x2="148" y2="75" stroke="#888" stroke-width="1.5" marker-end="url(#arvi)"/>
+            <line x1="250" y1="75" x2="278" y2="75" stroke="#888" stroke-width="1.5" marker-end="url(#arvi)"/>
+            <line x1="380" y1="75" x2="408" y2="75" stroke="#888" stroke-width="1.5" marker-end="url(#arvi)"/>
+
+            <!-- 繰り返し矢印 -->
+            <path d="M510 100 Q530 140 460 150 Q330 165 200 150 Q150 140 150 105" fill="none" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arvi)"/>
+            <text x="330" y="168" text-anchor="middle" font-size="10" fill="#4a6fa5">②〜④ を 2〜5 サイクル繰り返す</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">真空加圧含浸（VPI）の基本サイクル</figcaption>
+        </figure>
+
+        <h2 id="conditions">含浸条件の管理</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>典型値</th><th>管理の意義</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>含浸油温度</td><td>50〜80°C</td><td>粘度低下で浸透性向上（高温すぎるとフィルム軟化）</td></tr>
+            <tr><td>真空度（排気後）</td><td>≤ 100 Pa</td><td>空隙の残留空気を完全除去</td></tr>
+            <tr><td>加圧圧力</td><td>0.3〜0.5 MPa</td><td>油を空隙に圧入して密着率向上</td></tr>
+            <tr><td>含浸時間</td><td>素子サイズ × 2〜24 h</td><td>大型素子は長時間必要</td></tr>
+            <tr><td>サイクル数</td><td>2〜5 回</td><td>均一含浸の確認</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="quality">含浸完了の確認</h2>
+        <ul>
+          <li><strong>重量増加確認</strong> — 規定の含浸量（設計値 ±5%）に達しているか</li>
+          <li><strong>部分放電試験（PD）</strong> — 含浸後に規定電圧で PD が検出されないこと（≤ 10 pC）</li>
+          <li><strong>耐電圧試験</strong> — DC 定格電圧の 2〜3 倍で 1 分間保持、絶縁破壊なし</li>
+          <li><strong>容量・tanδ 測定</strong> — 含浸による誘電率変化が設計値内であること</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="vacuum_drying.html" class="prev">← 真空乾燥</a>
+        <a href="inspection.html" class="next">検査工程 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

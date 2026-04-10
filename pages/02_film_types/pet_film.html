@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ポリエチレンテレフタレート（PET）フィルムコンデンサの特性解説。高誘電率・耐湿性・コスト優位の汎用フィルム。MKT型の比誘電率・tanδ・耐電圧・用途を詳述。">
+  <title>PET（ポリエステル）フィルム | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="../01_basics/what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <a class="sidebar-item" href="../01_basics/comparison_with_others.html"><span class="item-num">01-3</span>他コンデンサとの比較</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item active" href="pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item" href="pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item" href="film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <div class="sidebar-section-title">回路・応用</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路・接続</div>
+      <a class="sidebar-item" href="../05_circuits/filter.html"><span class="item-num">05-3</span>フィルタ用</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-4</span>モーターランニング用</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>パラメータ早見表</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#02_film_types">フィルム材料</a><span class="sep">/</span>
+        <span class="current">PET（ポリエステル）フィルム</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🧪 フィルム材料 02-2</div>
+        <h1>PET（ポリエステル）フィルム<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Polyethylene Terephthalate — MKT / MKS Type</small></h1>
+        <p class="hero-desc">フィルムコンデンサ用材料として世界で最も広く使われるPET（ポリエステル）フィルム。高比誘電率・耐湿性・コスト優位の特長と、汎用電子機器・モーター・EMIフィルタへの適用を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">PET</span><span class="tag">ポリエステル</span><span class="tag">MKT</span><span class="tag">MKS</span>
+          <span class="tag">汎用</span><span class="tag">Mylar</span><span class="tag">耐湿性</span><span class="tag">Xコンデンサ</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">PETフィルムとは</h2>
+        <p>
+          ポリエチレンテレフタレート（Polyethylene Terephthalate、略称 PET）は、
+          テレフタル酸とエチレングリコールを縮重合した熱可塑性ポリエステルです。
+          デュポン社が "Mylar®" の商標で1952年に商業化して以来、
+          フィルムコンデンサ用誘電体として世界で最も広く使用されてきた材料です。
+        </p>
+        <p>
+          PETフィルムを用いたコンデンサは <em>MKT</em>（Metallisierter Kunststoff-Polyester の略）
+          または <em>MKS</em> と呼ばれます。PPフィルム（MKP）に比べて比誘電率が高く、
+          同じ体積でより大きな容量が得られるため、<strong>汎用・民生・EMCフィルタ用途のコスト重視品</strong>として圧倒的なシェアを持ちます。
+        </p>
+
+        <h2 id="properties">主要な電気・物理特性</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>特性項目</th><th>代表値</th><th>条件・備考</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>比誘電率 ε<sub>r</sub></strong></td><td>3.2〜3.4</td><td>1 kHz、23℃ ／PPの約1.5倍</td></tr>
+              <tr><td><strong>誘電損失 tanδ</strong></td><td>0.002〜0.005</td><td>1 kHz、23℃</td></tr>
+              <tr><td><strong>絶縁破壊電圧（BDV）</strong></td><td>450〜600 V/μm</td><td>AC、23℃</td></tr>
+              <tr><td><strong>体積抵抗率</strong></td><td>10¹³〜10¹⁵ Ω·cm</td><td>23℃、DC</td></tr>
+              <tr><td><strong>温度係数（容量）</strong></td><td>+200〜+400 ppm/℃</td><td>正の温度係数（温度上昇で容量増加）</td></tr>
+              <tr><td><strong>最高使用温度</strong></td><td>85〜125 ℃</td><td>グレードによる。融点：約260℃</td></tr>
+              <tr><td><strong>吸水率</strong></td><td>0.3〜0.5%</td><td>PPよりやや高い。耐湿設計が必要</td></tr>
+              <tr><td><strong>密度</strong></td><td>1.38 g/cm³</td><td>PPより重い</td></tr>
+              <tr><td><strong>フィルム厚み（コンデンサ用）</strong></td><td>1.5〜10 μm</td><td>薄膜化が容易でPPより下限が低い</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="advantages">PETフィルムの主な特長</h2>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body">
+            <strong>高い比誘電率（ε<sub>r</sub>≈3.3）の実用的メリット</strong>
+            C = ε₀·ε<sub>r</sub>·A/d の式から、同じサイズ・膜厚のコンデンサでPPより約50%大きな容量を得られます。
+            逆に同じ容量ならPPより約33%小型にできます。これがPETの最大のコストアドバンテージです。
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>高容量密度</strong>：ε<sub>r</sub>≈3.3で同サイズの PP 比 約50%大容量。</li>
+          <li><strong>低コスト</strong>：PET原料・加工コストが低く、コンデンサ価格に直結。</li>
+          <li><strong>正の温度係数</strong>：+200〜+400 ppm/℃で温度上昇とともに容量が増加。回路によっては温度補償に活用可能。</li>
+          <li><strong>耐湿性</strong>：PPより吸水率が高いが、金属蒸着・樹脂封止で実用上問題ない耐湿性を確保。</li>
+          <li><strong>薄膜化に有利</strong>：1.5 μm まで薄膜化が可能で、PPより小型化しやすい。</li>
+          <li><strong>機械的強度</strong>：引張強度・耐折強度が高く、スリット・巻取り加工性が良好。</li>
+        </ul>
+
+        <h2 id="limitations">PETフィルムの限界・注意点</h2>
+        <ul>
+          <li><strong>tanδが PP より高い</strong>：0.002〜0.005（PPの約10倍）。大電流・高周波での損失・発熱が問題になる用途にはPPを選ぶべき。</li>
+          <li><strong>高周波特性の劣化</strong>：100 kHz以上でtanδが急増するため、スナバ・高周波電源には不向き。</li>
+          <li><strong>自己回復性がPPより劣る</strong>：誘電率が高いため欠陥部の電界集中が弱く、自己回復の確実性がやや低下する。</li>
+          <li><strong>リフローはんだ非対応（標準グレード）</strong>：融点260℃だが、コンデンサとして260℃ピークのリフローに耐えるグレードは限定的（低温品のみ）。標準品はリード付きが主流。</li>
+        </ul>
+
+        <h2 id="temperature-coeff">温度係数の活用と注意</h2>
+        <p>
+          PETの正の温度係数（+200〜+400 ppm/℃）は、負の温度係数を持つPP（−200〜−250 ppm/℃）と
+          並列に組み合わせることで温度補償を行う設計も可能です。
+          ただし、温度が変化すると容量変化が生じるため、精密な容量値が必要な回路（タイミング・発振回路など）では
+          温度特性を確認した選定が必要です。
+        </p>
+
+        <h2 id="applications">主な用途と選定理由</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>用途</th><th>PETを選ぶ理由</th><th>代表的なスペック</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一般電子機器（バイパス・結合）</strong></td>
+                <td>低コスト・小型・汎用性</td>
+                <td>10 nF〜10 μF、50〜400 V</td>
+              </tr>
+              <tr>
+                <td><strong>EMIフィルタ（Xコンデンサ）</strong></td>
+                <td>安全規格対応・コスト・自己回復性</td>
+                <td>0.01〜2.2 μF、X1/X2クラス</td>
+              </tr>
+              <tr>
+                <td><strong>モーターランニング</strong></td>
+                <td>AC連続動作・無極性・コスト</td>
+                <td>1〜30 μF、250〜450 V AC</td>
+              </tr>
+              <tr>
+                <td><strong>照明（蛍光灯・HID）</strong></td>
+                <td>AC動作・低コスト・コンパクト</td>
+                <td>1〜10 μF、250〜400 V AC</td>
+              </tr>
+              <tr>
+                <td><strong>タイマー・タイミング回路</strong></td>
+                <td>容量精度・安定性（精密グレード）</td>
+                <td>1 nF〜10 μF、50〜250 V</td>
+              </tr>
+              <tr>
+                <td><strong>オーディオ（信号結合）</strong></td>
+                <td>ローコスト・無極性・信号劣化少</td>
+                <td>0.1〜10 μF、50〜100 V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="types">PETフィルムコンデンサの種類</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>型式</th><th>電極</th><th>構造</th><th>特徴・用途</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MKT（メタライズドPET）</strong></td>
+                <td>Al蒸着</td>
+                <td>巻回型</td>
+                <td>最も一般的。リード付き。汎用・EMI・モーター。</td>
+              </tr>
+              <tr>
+                <td><strong>MKS（メタライズドPET）</strong></td>
+                <td>Al蒸着</td>
+                <td>積層型</td>
+                <td>低ESL。SMD/リード両対応。高密度実装向け。</td>
+              </tr>
+              <tr>
+                <td><strong>KT（箔型PET）</strong></td>
+                <td>Al/Sn箔</td>
+                <td>巻回型</td>
+                <td>大電流パルス。自己回復なし。測定器・特殊用途。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="safety-ratings">安全規格対応（Xコンデンサ）</h2>
+        <p>
+          電源ラインのコモンモード・ノーマルモードノイズ対策に使うXコンデンサには、
+          安全規格（IEC 60384-14）への適合が求められます。
+          PETフィルムコンデンサは自己回復性と放電抵抗要件の観点からX2クラスに広く採用されています。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>クラス</th><th>用途</th><th>定格電圧</th><th>ピーク電圧耐量</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>X1</strong></td><td>工業用・過酷環境</td><td>≤760 V AC</td><td>4 kV</td></tr>
+              <tr><td><strong>X2</strong></td><td>民生・一般産業用（最多）</td><td>≤305 V AC</td><td>2.5 kV</td></tr>
+              <tr><td><strong>X3</strong></td><td>低電圧用（安全要求低い）</td><td>≤250 V AC</td><td>（規定なし）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>Xコンデンサの放電抵抗</strong>
+            IEC 60335-1などの安全規格では、電源プラグ抜去後1秒以内にXコンデンサの両端電圧を
+            34 V以下に放電する放電抵抗（ブリーダ抵抗）の搭載が求められる場合があります。
+            コンデンサの自己回復性だけでは放電しないため、回路設計時に注意が必要です。
+          </div>
+        </div>
+
+        <h2 id="summary">まとめ：PPとPETの使い分け</h2>
+        <p>
+          PETフィルムコンデンサは「<em>高容量密度・低コスト・汎用性</em>」のバランスが優れており、
+          損失・発熱・周波数特性が厳しくない民生・汎用用途に最適です。
+          一方、スナバ・DCリンク・高周波電源など低損失が求められる用途にはPPが不可欠です。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>選択基準</th><th>推奨材料</th></tr></thead>
+            <tbody>
+              <tr><td>コストを最優先</td><td>PET（MKT/MKS）</td></tr>
+              <tr><td>低損失・高周波が必要</td><td>PP（MKP）</td></tr>
+              <tr><td>小型化が最重要（同容量比）</td><td>PET（ε<sub>r</sub>が高い）</td></tr>
+              <tr><td>高温環境（&gt;105℃）</td><td>PPS または PEN</td></tr>
+              <tr><td>AC連続動作・モーター用</td><td>PET（MKT） または PP</td></tr>
+              <tr><td>SMDリフロー鉛フリー対応</td><td>PPS（ECHUなど）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="pp_film.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">ポリプロピレン（PP）フィルム</span>
+        </a>
+        <a class="page-nav-item next" href="pps_film.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">PPS（ポリフェニレンサルファイド）フィルム</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="pp_film.html">PPフィルム</a>
+          <a href="pet_film.html">PETフィルム</a>
+          <a href="pps_film.html">PPSフィルム</a>
+          <a href="pen_film.html">PENフィルム</a>
+          <a href="film_thickness.html">フィルム厚みと特性</a>
+        </div>
+        <div class="footer-col">
+          <h4>回路・応用</h4>
+          <a href="../05_circuits/filter.html">EMIフィルタ用</a>
+          <a href="../05_circuits/equivalent_circuit.html">モーターランニング用</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 フィルムコンデンサ大図鑑</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

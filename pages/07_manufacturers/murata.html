@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Murataフィルムコンデンサの製品解説。ECPU超小型SMDシリーズ・PPS誘電体・AEC-Q200車載対応。MLCCとの比較・用途別選定ポイントを詳述。">
+  <title>Murata | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>07 メーカー</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">07-1</span>メーカー概要</a>
+      <a class="sidebar-item" href="vishay.html"><span class="item-num">07-2</span>Vishay</a>
+      <a class="sidebar-item" href="tdk.html"><span class="item-num">07-3</span>TDK</a>
+      <a class="sidebar-item" href="kemet.html"><span class="item-num">07-4</span>KEMET</a>
+      <a class="sidebar-item" href="panasonic.html"><span class="item-num">07-5</span>Panasonic</a>
+      <a class="sidebar-item active" href="murata.html"><span class="item-num">07-6</span>Murata</a>
+      <a class="sidebar-item" href="cornell_dubilier.html"><span class="item-num">07-7</span>Cornell Dubilier</a>
+      <a class="sidebar-item" href="wima.html"><span class="item-num">07-8</span>WIMA</a>
+      <a class="sidebar-item" href="electronicon.html"><span class="item-num">07-9</span>Electronicon</a>
+      <a class="sidebar-item" href="nichicon.html"><span class="item-num">07-10</span>Nichicon</a>
+      <a class="sidebar-item" href="avx.html"><span class="item-num">07-11</span>AVX（京セラ）</a>
+      <a class="sidebar-item" href="wurth.html"><span class="item-num">07-12</span>Würth Elektronik</a>
+      <a class="sidebar-item" href="epcos.html"><span class="item-num">07-13</span>EPCOS</a>
+      <a class="sidebar-item" href="mundorf.html"><span class="item-num">07-14</span>Mundorf</a>
+      <a class="sidebar-item" href="jb_capacitor.html"><span class="item-num">07-15</span>JB Capacitor</a>
+      <a class="sidebar-item" href="comparison.html"><span class="item-num">07-16</span>メーカー比較</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">メーカー概要</a><span class="sep">/</span>
+        <span class="current">Murata</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 メーカー 07-6</div>
+        <h1>Murata<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">村田製作所</small></h1>
+        <p class="hero-desc">MLCC 世界最大手として知られる Murata は、フィルムコンデンサでも ECPU 超小型 SMD シリーズで独自の地位を確立。PPS 誘電体・AEC-Q200 対応・DC バイアス特性の安定性で MLCC の弱点を補います。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">ECPU</span><span class="tag">PPS誘電体</span><span class="tag">超小型SMD</span>
+          <span class="tag">AEC-Q200</span><span class="tag">DCバイアス安定</span><span class="tag">圧電ノイズなし</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="company-profile">会社概要</h2>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>設立</td><td>1944 年（京都府長岡京市）</td></tr>
+            <tr><td>本社</td><td>京都府長岡京市</td></tr>
+            <tr><td>主力事業</td><td>積層セラミックコンデンサ（MLCC）— 世界シェア 40% 超</td></tr>
+            <tr><td>フィルムコンデンサ製品</td><td>ECPU シリーズ（PPS 誘電体 SMD）</td></tr>
+            <tr><td>フィルムコンデンサの位置付け</td><td>MLCC の補完・代替として DC バイアス安定性が必要な用途向け</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="ecpu-series">ECPU シリーズ — 主力 SMD フィルムコンデンサ</h2>
+        <p>
+          Murata のフィルムコンデンサは ECPU シリーズに集約されており、
+          PPS（ポリフェニレンサルファイド）誘電体を採用した超小型 SMD タイプです。
+        </p>
+        <table>
+          <thead>
+            <tr><th>シリーズ</th><th>サイズ</th><th>電圧</th><th>容量範囲</th><th>精度</th><th>最高温度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ECPU（S）</td><td>0402〜1206</td><td>DC 16〜630 V</td><td>100 pF〜1 μF</td><td>±1〜5%</td><td>150°C</td></tr>
+            <tr><td>ECPU（A）— 車載</td><td>0402〜1210</td><td>DC 16〜630 V</td><td>100 pF〜2.2 μF</td><td>±1〜5%</td><td>150°C</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="vs-mlcc">MLCC との比較 — Murata フィルムコンデンサの存在意義</h2>
+        <p>
+          Murata 自身が MLCC の世界最大手であるにもかかわらず
+          フィルムコンデンサを展開するのは、MLCC では対応できない
+          特性が要求される用途があるからです：
+        </p>
+        <table>
+          <thead>
+            <tr><th>特性</th><th>MLCC（X7R/X5R）</th><th>ECPU（PPS フィルム）</th><th>フィルムの優位点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DC バイアス依存性</td><td>大きい（定格電圧で容量 −50%+）</td><td>ほぼなし（±1%）</td><td>高電圧下でも容量維持</td></tr>
+            <tr><td>温度特性（容量）</td><td>X7R: −55〜+125°C で ±15%</td><td>±5%（−55〜+150°C）</td><td>高温・低温での安定性</td></tr>
+            <tr><td>圧電ノイズ</td><td>発生する（可聴域で鳴く）</td><td>なし</td><td>オーディオ・低ノイズ回路</td></tr>
+            <tr><td>エージング劣化</td><td>あり（BaTiO₃ 系で年 1〜2%）</td><td>なし</td><td>長期安定性</td></tr>
+            <tr><td>最高容量</td><td>大（同サイズで高容量）</td><td>小（PPS は低εᵣ）</td><td>MLCC が有利</td></tr>
+            <tr><td>コスト</td><td>低い（大量生産）</td><td>やや高い</td><td>MLCC が有利</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="automotive">車載（AEC-Q200）対応</h2>
+        <p>
+          ECPU（A）シリーズは AEC-Q200 Rev D に準拠した車載認定品です。
+          車載回路での使用に際し PPAP（量産承認プロセス）にも対応しており、
+          Tier 1 サプライヤーへの納入実績があります。
+        </p>
+        <ul>
+          <li>HTOL：150°C × 1000 時間（PPS の高温特性を活かした試験）</li>
+          <li>熱衝撃：−55°C ↔ +150°C × 1000 サイクル</li>
+          <li>湿中負荷：85°C / 85% RH × 1000 時間</li>
+          <li>リフロー後検査：ΔC/C ≤ ±2%</li>
+        </ul>
+
+        <h2 id="use-cases">適した用途</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>理由</th><th>代表回路例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DC/DC コンバータの出力フィルタ</td><td>DC バイアス下でも容量が安定</td><td>Buck/Boost コンバータ出力</td></tr>
+            <tr><td>精密タイミング・発振回路</td><td>温度・電圧変化が小さい</td><td>RC 発振、水晶負荷容量</td></tr>
+            <tr><td>オーディオ信号パス</td><td>圧電ノイズなし・低 DA</td><td>アンプカップリング</td></tr>
+            <tr><td>高温環境の SMD 回路</td><td>150°C 対応（MLCC X7R は 125°C）</td><td>エンジンルーム ECU</td></tr>
+            <tr><td>高精度 ADC/DAC 周辺</td><td>低 DA・低誘電損失</td><td>サンプルホールド、フィルタ</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="packaging">パッケージと実装</h2>
+        <p>
+          ECPU シリーズは EIA 標準 SMD ケースサイズに準拠しており、
+          MLCC と同じリール包装で供給されます。
+          リフロー半田付け（ピーク 260°C 対応・Pb フリー）が可能で、
+          既存の SMT ラインにそのまま導入できます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>EIA サイズ</th><th>寸法（L×W, mm）</th><th>容量範囲の目安</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0402</td><td>1.0 × 0.5</td><td>100 pF〜3.3 nF</td></tr>
+            <tr><td>0603</td><td>1.6 × 0.8</td><td>100 pF〜10 nF</td></tr>
+            <tr><td>0805</td><td>2.0 × 1.25</td><td>1 nF〜100 nF</td></tr>
+            <tr><td>1206</td><td>3.2 × 1.6</td><td>1 nF〜470 nF</td></tr>
+            <tr><td>1210</td><td>3.2 × 2.5</td><td>10 nF〜2.2 μF</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Murata のフィルムコンデンサ戦略</div>
+          <p>
+            Murata はフィルムコンデンサを「MLCC の代替ではなく補完」として位置付けており、
+            DC バイアス特性・圧電ノイズ・高温特性でMLCC を超える性能が必要な
+            ニッチ用途に集中しています。
+            巻回型・ラジアルリード品などの品揃えは持たず、
+            SMD チップ型のみに特化しているのも Murata の特徴です。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="panasonic.html" class="prev">← Panasonic</a>
+        <a href="cornell_dubilier.html" class="next">Cornell Dubilier →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

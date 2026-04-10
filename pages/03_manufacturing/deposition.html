@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの蒸着（メタライゼーション）工程を詳解。真空蒸着・アルミ・亜鉛蒸着膜の形成原理・膜厚管理・マージン形成・シート抵抗の意味。">
+  <title>蒸着（メタライゼーション）工程 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item active" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">蒸着（メタライゼーション）工程</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-2</div>
+        <h1>蒸着（メタライゼーション）工程<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Metallization / Vacuum Deposition</small></h1>
+        <p class="hero-desc">真空蒸着によってプラスチックフィルム表面に厚さ数十 nmの金属電極を形成するメタライゼーション工程。原理・蒸着材料・膜厚管理・シート抵抗・マージン形成を詳解します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">蒸着</span><span class="tag">メタライゼーション</span><span class="tag">アルミニウム</span>
+          <span class="tag">亜鉛</span><span class="tag">シート抵抗</span><span class="tag">マージン</span><span class="tag">真空</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">蒸着（メタライゼーション）とは</h2>
+        <p>
+          蒸着（英: metallization / vacuum deposition）とは、
+          真空チャンバー内で金属（アルミニウム・亜鉛など）を加熱蒸発させ、
+          走行するプラスチックフィルムの表面に金属薄膜を形成するプロセスです。
+          この金属薄膜がメタライズドフィルムコンデンサの<em>電極</em>となります。
+        </p>
+        <p>
+          箔型コンデンサで使われる金属箔（Al箔など）が10〜20 μm厚なのに対し、
+          蒸着電極の厚みは<strong>10〜50 nm</strong>（箔の数百分の1）という極薄膜です。
+          この薄さが小型・軽量化と自己回復性の根拠になっています。
+        </p>
+
+        <h2 id="mechanism">真空蒸着の原理</h2>
+
+        <!-- 蒸着装置模式図 SVG -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:20px;margin:20px 0;text-align:center;overflow-x:auto;">
+          <svg viewBox="0 0 560 200" style="max-width:520px;width:100%;height:auto;" aria-label="真空蒸着装置の模式図">
+            <!-- チャンバー外枠 -->
+            <rect x="20" y="10" width="520" height="180" rx="10" fill="none" stroke="#1a2744" stroke-width="2" stroke-dasharray="6,3"/>
+            <text x="300" y="28" text-anchor="middle" font-size="11" fill="#1a2744" font-family="sans-serif" font-weight="bold">真空チャンバー（10⁻⁴ Pa以下）</text>
+            <!-- 繰り出しロール -->
+            <circle cx="70" cy="100" r="30" fill="#c0c0c0" stroke="#888" stroke-width="1.5"/>
+            <text x="70" y="103" text-anchor="middle" font-size="10" fill="#333" font-family="sans-serif">繰り出し</text>
+            <text x="70" y="115" text-anchor="middle" font-size="10" fill="#333" font-family="sans-serif">ロール</text>
+            <!-- 巻取りロール -->
+            <circle cx="490" cy="100" r="30" fill="#c0c0c0" stroke="#888" stroke-width="1.5"/>
+            <text x="490" y="103" text-anchor="middle" font-size="10" fill="#333" font-family="sans-serif">巻取り</text>
+            <text x="490" y="115" text-anchor="middle" font-size="10" fill="#333" font-family="sans-serif">ロール</text>
+            <!-- 冷却ドラム -->
+            <circle cx="280" cy="85" r="40" fill="#b3d9ff" stroke="#0077cc" stroke-width="2"/>
+            <text x="280" y="83" text-anchor="middle" font-size="10" fill="#004a8c" font-family="sans-serif">冷却ドラム</text>
+            <text x="280" y="95" text-anchor="middle" font-size="10" fill="#004a8c" font-family="sans-serif">（水冷）</text>
+            <!-- フィルム走行ライン -->
+            <path d="M100,100 Q180,50 240,80 Q270,92 280,45" fill="none" stroke="#ff9800" stroke-width="2"/>
+            <path d="M280,45 Q290,42 320,80 Q360,100 460,100" fill="none" stroke="#ff9800" stroke-width="2"/>
+            <text x="185" y="48" text-anchor="middle" font-size="10" fill="#e65100" font-family="sans-serif">フィルム走行方向 →</text>
+            <!-- 蒸着源 -->
+            <rect x="240" y="140" width="80" height="30" rx="4" fill="#f57c00" stroke="#e65100" stroke-width="1.5"/>
+            <text x="280" y="158" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif" font-weight="bold">蒸着源（坩堝）</text>
+            <!-- 蒸気矢印 -->
+            <line x1="260" y1="140" x2="260" y2="115" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#vapArr)"/>
+            <line x1="280" y1="140" x2="278" y2="110" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#vapArr)"/>
+            <line x1="300" y1="140" x2="296" y2="115" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#vapArr)"/>
+            <text x="320" y="155" font-size="10" fill="#f57c00" font-family="sans-serif">Al or Zn 蒸気↑</text>
+            <!-- マージン形成オイルノズル -->
+            <rect x="200" y="130" width="15" height="20" rx="3" fill="#7c4dff"/>
+            <text x="190" y="125" text-anchor="middle" font-size="9" fill="#512da8" font-family="sans-serif">オイルマスク</text>
+            <defs>
+              <marker id="vapArr" markerWidth="5" markerHeight="5" refX="2.5" refY="5" orient="auto"><path d="M0,5 L2.5,0 L5,5 z" fill="#ffd54f"/></marker>
+            </defs>
+          </svg>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">図1 — 真空蒸着装置（ロール・ツー・ロール方式）の概念図</p>
+        </div>
+
+        <p>
+          装置はロール・ツー・ロール（Roll-to-Roll）方式で、
+          繰り出しロールから走行するフィルムを冷却ドラム（水冷）に密着させながら巻取りロールへ搬送します。
+          ドラム下部に設置した坩堝（るつぼ）でアルミニウムや亜鉛を抵抗加熱・電子ビーム加熱・誘導加熱で溶融蒸発させ、
+          フィルム表面に金属蒸気を堆積させます。
+        </p>
+        <p>
+          冷却ドラムはフィルムを−20℃以下に冷却し、蒸着熱によるフィルム変形・熱収縮を防ぎます。
+          真空度は 10⁻³〜10⁻⁴ Pa（大気圧の約10億分の1）に維持し、
+          金属蒸気が酸化・散乱されずにフィルムへ到達できる環境を作ります。
+        </p>
+
+        <h2 id="materials">蒸着材料の種類と特性</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>蒸着材料</th><th>特徴</th><th>主な用途</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>アルミニウム（Al）</strong></td>
+                <td>最も一般的。安価・低抵抗・自己回復性良好。酸化しやすいため真空必須。</td>
+                <td>民生・産業・車載の大多数のMKP/MKT</td>
+              </tr>
+              <tr>
+                <td><strong>亜鉛（Zn）</strong></td>
+                <td>自己回復性が特に優れる（Alより蒸発温度が低い）。腐食しやすい欠点あり。</td>
+                <td>高電圧・高信頼性品（一部メーカー採用）</td>
+              </tr>
+              <tr>
+                <td><strong>亜鉛-アルミ合金（Zn-Al）</strong></td>
+                <td>Znの自己回復性とAlの耐食性を両立した合金蒸着。</td>
+                <td>高信頼性・電力用途</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sheet-resistance">シート抵抗と膜厚管理</h2>
+        <p>
+          蒸着膜の厚みは<em>シート抵抗（Rs, 単位: Ω/□）</em>で管理されます。
+          シート抵抗は膜の体積抵抗率（ρ）を厚み（t）で割った値で、薄膜の電気抵抗を表します。
+        </p>
+
+        <div class="formula-box">
+          <strong>Rs = ρ / t</strong>
+          <div style="margin-top:10px;font-size:0.875rem;text-align:left;display:inline-block;">
+            <div>Rs：シート抵抗 [Ω/□]</div>
+            <div>ρ：体積抵抗率 [Ω·m]（Al: 2.82×10⁻⁸ Ω·m）</div>
+            <div>t：蒸着膜厚 [m]</div>
+          </div>
+          <div class="formula-label">式1 — シート抵抗の定義</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>シート抵抗 Rs</th><th>概算膜厚（Al）</th><th>特徴・用途</th></tr></thead>
+            <tbody>
+              <tr><td>1〜3 Ω/□（低抵抗・厚膜）</td><td>約 10〜30 nm</td><td>低ESR・大電流対応。パワエレ・電力用</td></tr>
+              <tr><td>4〜8 Ω/□（標準）</td><td>約 4〜7 nm</td><td>民生・産業汎用品の標準的な蒸着</td></tr>
+              <tr><td>10〜20 Ω/□（高抵抗・薄膜）</td><td>約 1.5〜3 nm</td><td>自己回復性を重視した高電圧品</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body">
+            <strong>ESRへの影響</strong>
+            シート抵抗が高い（薄膜）ほど自己回復性は向上しますが、ESR（等価直列抵抗）が増大します。
+            ESRが大きいと大電流時のコンデンサ発熱が増えます。
+            シート抵抗は「自己回復性 vs ESR/損失」のトレードオフを調整する重要なパラメータです。
+          </div>
+        </div>
+
+        <h2 id="margin">マージン形成</h2>
+        <p>
+          フィルム端部に蒸着を行わない領域（<em>マージン</em>）を設けることで、
+          素子端面から電極（蒸着膜）を絶縁されて露出させ、
+          反対面の電極とショートしない構造を作ります。
+        </p>
+        <p>
+          マージンはオイルマスキング法（フッ素系オイルをノズルで端部に塗布し、
+          その部分に蒸着されないようにする）で形成します。
+          マージン幅は通常 0.5〜2 mm で、耐電圧・容量精度に影響します。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>マージン幅</th><th>特性への影響</th></tr></thead>
+            <tbody>
+              <tr><td>広い（1.5〜2 mm）</td><td>絶縁余裕大・容量が若干少なくなる（電極有効面積が減少）</td></tr>
+              <tr><td>標準（0.8〜1.2 mm）</td><td>バランスの取れた設計。汎用品の標準</td></tr>
+              <tr><td>狭い（0.5〜0.7 mm）</td><td>容量最大化・高容量密度。高精度マスク技術が必要</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="quality">品質管理と不良モード</h2>
+        <ul>
+          <li><strong>膜厚不均一</strong>：蒸着源と走行フィルムの距離・温度ムラで膜厚が不均一になり、シート抵抗のばらつきが生じる。容量精度・ESRに影響。</li>
+          <li><strong>ピンホール</strong>：異物・フィルム欠陥・蒸着条件の乱れで極薄部（ピンホール）が生じる。自己回復で補完されるが、数が多いと容量低下要因となる。</li>
+          <li><strong>マージン幅ばらつき</strong>：オイルノズル位置・粘度・温度管理のズレでマージン幅が変動。容量精度・耐電圧に直結。</li>
+          <li><strong>酸化</strong>：真空度不足でAl蒸着膜が酸化すると抵抗増大・接触不良が生じる。到達真空度と残留酸素量の管理が重要。</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="overview.html">
+          <span class="nav-label">← 前へ</span><span class="nav-title">製造工程全体像</span>
+        </a>
+        <a class="page-nav-item next" href="deposition_pattern.html">
+          <span class="nav-label">次へ →</span><span class="nav-title">蒸着パターン（ヘビーエッジ・セグメント）</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>製造工程</h4><a href="overview.html">全体像</a><a href="deposition.html">蒸着工程</a><a href="metallikon.html">メタリコン</a><a href="inspection.html">検査工程</a></div>
+        <div class="footer-col"><h4>ツール</h4><a href="../09_selection/guide.html">選定ガイド</a><a href="../10_reference/glossary.html">用語集</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="太陽光発電パワーコンディショナーにおけるフィルムコンデンサの役割。DCリンク・MPPTブーストコンバータ・グリッド連系フィルタでの要求特性と20年寿命設計を解説。">
+  <title>太陽光発電 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item active" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">太陽光発電</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-3</div>
+        <h1>太陽光発電<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Solar PV Inverter (PCS)</small></h1>
+        <p class="hero-desc">太陽光発電システムのパワーコンディショナー（PCS）におけるフィルムコンデンサ。DC リンク・MPPT ブースト・グリッド連系フィルタ、20 年以上の屋外長寿命設計の要点を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">パワコン</span><span class="tag">MPPT</span><span class="tag">DCリンク</span>
+          <span class="tag">グリッド連系</span><span class="tag">20年寿命</span><span class="tag">屋外設置</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="pcs-structure">パワーコンディショナーの構成</h2>
+        <p>
+          太陽光発電用 PCS は「PV パネル → DC-DC ブースト（MPPT） → DC バス → DC-AC インバータ → 系統」の構成で、
+          フィルムコンデンサは以下の 3 箇所で使用されます：
+        </p>
+        <ul>
+          <li><strong>MPPT ブーストコンバータの入力/出力コンデンサ</strong> — パネル電圧のリプル吸収</li>
+          <li><strong>DC バスリンクコンデンサ</strong> — 高電圧（600〜1500 V DC）平滑</li>
+          <li><strong>グリッド連系フィルタ（LCL フィルタ）コンデンサ</strong> — 高調波電流の除去</li>
+        </ul>
+
+        <h2 id="voltage-levels">電圧レベルの変遷</h2>
+        <table>
+          <thead>
+            <tr><th>システム区分</th><th>PV 入力電圧</th><th>DC バス電圧</th><th>系統電圧</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>住宅用（〜10 kW）</td><td>200〜600 V</td><td>350〜650 V</td><td>単相 200 V</td></tr>
+            <tr><td>産業用（10〜500 kW）</td><td>600〜1000 V</td><td>700〜1100 V</td><td>三相 400 V</td></tr>
+            <tr><td>メガソーラー（MW 級）</td><td>1000〜1500 V</td><td>1100〜1600 V</td><td>三相 6.6 kV 昇圧</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">1500 V システムへの移行</div>
+          <p>
+            大規模太陽光発電所では 2010 年代後半から 1500 V DC システムが標準化されました。
+            1000 V → 1500 V への移行で同じ電力を流す配線の電流が 33% 減り、
+            配線コストが大幅に削減されます。
+            コンデンサには定格 DC 電圧 ≥ 1700 V が必要になります。
+          </p>
+        </div>
+
+        <h2 id="lifetime">20 年以上の寿命設計</h2>
+        <p>
+          PV システムの標準設計寿命は 20〜25 年で、
+          PCS メーカーはコンデンサに同等以上の寿命を要求します。
+          電解コンデンサは電解液の蒸発で寿命が 5〜10 年（最高使用温度）に限られますが、
+          フィルムコンデンサは適切な電圧デレーティングで 20 年以上が実現可能です。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">フィルムコンデンサの寿命推算（Dakin の法則）</div>
+          <div class="formula-content">L = L₀ × (V₀/V)ⁿ × exp[Ea/k × (1/T − 1/T₀)]</div>
+          <div class="formula-note">
+            L₀: 基準寿命、V₀: 基準電圧、V: 使用電圧、n: 電圧加速係数（PP で n ≈ 9〜12）<br>
+            Ea: 活性化エネルギー（PP で ≈ 1.0 eV）、T: 動作温度 [K]<br>
+            電圧を定格の 80% に下げると寿命は約 5〜10 倍延長される。
+          </div>
+        </div>
+
+        <h2 id="outdoor-reliability">屋外環境への対応</h2>
+        <p>屋外設置の PCS に使われるコンデンサには以下の環境耐性が求められます：</p>
+        <table>
+          <thead>
+            <tr><th>環境ストレス</th><th>対策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>広温度範囲（−40〜+70°C 外気）</td><td>PP 誘電体（低温でも特性変化小）+ 金属ケース</td></tr>
+            <tr><td>高湿度・結露</td><td>ポッティング封止・防湿コーティング・IP54 以上のケース</td></tr>
+            <tr><td>UV 照射</td><td>樹脂外装への UV 安定剤添加・金属ケース採用</td></tr>
+            <tr><td>振動（風・地震）</td><td>ネジ固定・ポッティング充填による機械的固定</td></tr>
+            <tr><td>塩害（海岸近傍）</td><td>防錆処理端子・シールドケース</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="lcl-filter">LCL フィルタコンデンサの設計</h2>
+        <p>
+          グリッド連系インバータの出力には LCL フィルタが使われ、
+          高調波電流を規格（IEC 61727・IEEE 1547）の限度値以下に抑えます。
+          LCL フィルタのコンデンサには以下の要件があります：
+        </p>
+        <ul>
+          <li>AC 系統電圧（200/400 V）に直接接続されるため AC 定格品必須</li>
+          <li>基本波電流（50/60 Hz）の無効電力が全負荷の 5% 以下になるよう容量制限</li>
+          <li>tanδ が低いこと（フィルタ損失最小化）</li>
+          <li>系統連系の安全規格（IEC 62116・UL 1741）への適合</li>
+        </ul>
+
+        <h2 id="capacitor-spec">代表的な仕様例</h2>
+        <table>
+          <thead>
+            <tr><th>用途箇所</th><th>定格電圧</th><th>容量</th><th>推奨品種</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>住宅用 DC リンク（10 kW）</td><td>DC 900 V</td><td>680〜1000 μF</td><td>MKP 含浸型（巻回）</td></tr>
+            <tr><td>産業用 DC リンク（100 kW）</td><td>DC 1200 V</td><td>1〜3 mF</td><td>MKP 電力用（ネジ端子）</td></tr>
+            <tr><td>メガソーラー DC リンク</td><td>DC 1800 V</td><td>数 mF（複数並列）</td><td>MKP 高耐圧含浸型</td></tr>
+            <tr><td>LCL フィルタ C</td><td>AC 250〜500 V</td><td>10〜100 μF</td><td>MKP AC 定格品</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="ev_inverter.html" class="prev">← EV/HEVインバータ</a>
+        <a href="wind_power.html" class="next">風力発電 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサのよくある質問（FAQ）。電解コンデンサとの違い・極性・寿命・EMI対策・車載対応・SMD選定など実務で頻出する疑問に詳しく回答。">
+  <title>FAQ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="../08_standards/safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item active" href="faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <span class="current">FAQ</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📚 参考 10-3</div>
+        <h1>FAQ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Frequently Asked Questions</small></h1>
+        <p class="hero-desc">フィルムコンデンサの選定・設計・調達でよく聞かれる質問をカテゴリ別にまとめました。電解コンデンサとの比較・極性・寿命・規格・車載対応など実務で頻出する疑問に回答します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">基礎知識</span><span class="tag">選定・設計</span><span class="tag">信頼性</span>
+          <span class="tag">規格・認証</span><span class="tag">調達</span><span class="tag">トラブル</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="faq-basics">基礎知識</h2>
+
+        <details open>
+          <summary><strong>Q. フィルムコンデンサと電解コンデンサの違いは何ですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>主な違いは以下の通りです：</p>
+            <table>
+              <thead><tr><th>項目</th><th>フィルムコンデンサ</th><th>電解コンデンサ</th></tr></thead>
+              <tbody>
+                <tr><td>極性</td><td>なし（双方向使用可）</td><td>あり（逆接禁止）</td></tr>
+                <tr><td>誘電体</td><td>プラスチックフィルム</td><td>酸化アルミ膜（液体/固体電解質）</td></tr>
+                <tr><td>容量範囲</td><td>pF〜数百 μF</td><td>μF〜数万 μF（大容量が得意）</td></tr>
+                <tr><td>最高温度</td><td>85〜150°C（誘電体による）</td><td>85〜150°C（電解液の蒸発に注意）</td></tr>
+                <tr><td>ESR</td><td>極めて低い（mΩ 以下も可）</td><td>比較的高い（数百 mΩ〜数 Ω）</td></tr>
+                <tr><td>寿命</td><td>数万〜数十万時間（劣化機構が穏やか）</td><td>電解液蒸発により 2000〜10000 h 程度</td></tr>
+                <tr><td>自己放電</td><td>非常に少ない</td><td>多い</td></tr>
+                <tr><td>特長</td><td>高周波・高精度・長寿命</td><td>大容量・低コスト・小型</td></tr>
+              </tbody>
+            </table>
+            <p>大容量が必要な場合は電解コンデンサ、高周波性能・長寿命・無極性が必要な場合はフィルムコンデンサが適しています。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. フィルムコンデンサに極性はありますか？逆接しても大丈夫ですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              フィルムコンデンサは<strong>無極性</strong>です。AC 回路にも DC 回路にも使用でき、逆接しても問題ありません。
+              これは誘電体が絶縁性プラスチックフィルムであるためで、どちらの方向でも均等に絶縁耐力を発揮します。
+            </p>
+            <p>
+              ただし X2/Y2 安全コンデンサなど一部の品種はリード長・マーキングで極性様の表示がある場合がありますが、
+              これは回路接続上の推奨であって電気的極性ではありません。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. PP（MKP）と PET（MKT）はどちらを選べばよいですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>用途による使い分けが基本です：</p>
+            <ul>
+              <li><strong>PP（MKP）を選ぶ場合：</strong>高周波回路・フィルタ・オーディオ・共振回路・スナバ。tanδ が最小クラス（≤0.0003）で、信号の純度が要求される用途に最適。</li>
+              <li><strong>PET（MKT）を選ぶ場合：</strong>コスト重視の汎用回路・デカップリング・タイマ・一般バイパス。εr が高く同サイズで大容量を実現できる。125°C まで対応。</li>
+            </ul>
+            <p>温度安定性が重要な場合は PP（TC：−200 ppm/°C）、高温対応（150°C）が必要な場合は PPS を検討してください。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. 自己回復（セルフヒーリング）とは何ですか？箔コンデンサとどう違いますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              <strong>自己回復</strong>とはメタライズドフィルムコンデンサ特有の機能です。
+              誘電体の局所的な弱点にピンホール絶縁破壊が起きた際、
+              その点周囲の薄い蒸着金属膜（数十 nm）が瞬時に蒸発・飛散して絶縁を回復します。
+              容量が微小に減少しますが機能は維持され、短絡故障を防ぎます。
+            </p>
+            <p>
+              <strong>金属箔コンデンサ（フォイル型）</strong>は電極が別体の金属箔（数μm 厚）のため
+              自己回復機能がなく、一度絶縁破壊が起きると永久故障または短絡になります。
+              代わりに電流容量・ESR・パルス耐量に優れ、パルス放電・大電流用途に適します。
+            </p>
+          </div>
+        </details>
+
+        <h2 id="faq-design">選定・設計</h2>
+
+        <details>
+          <summary><strong>Q. DC 定格 630 V の品を AC 230 V ライン用に使えますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              <strong>使えません。</strong>　DC 定格と AC 定格は別物です。
+              AC 230 V（実効値）のピーク電圧は 230 × √2 ≈ 325 V ですが、
+              これだけでなく AC 動作では誘電体の損失が増大し、
+              長期通電では DC 試験に比べて格段に過酷な条件になります。
+            </p>
+            <p>
+              AC ライン（EMI フィルタ等）には必ず<strong>AC 定格の安全コンデンサ（X1/X2/Y1/Y2）</strong>を使用してください。
+              X2 品は AC 275 V または 305 V の AC 定格が設定されており、
+              VDE/UL/ENEC 等の安全認証を取得しています。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. セラミックコンデンサの代わりにフィルムコンデンサを使えますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              用途によります。フィルムコンデンサはセラミック（MLCC）に比べて：
+            </p>
+            <ul>
+              <li><strong>優れる点：</strong>DC バイアス特性（電圧依存ゼロ）、温度特性（±0.5〜2% 以内）、誘電吸収（DA）が極めて低い、圧電性ノイズなし、大電流・高電圧対応。</li>
+              <li><strong>劣る点：</strong>同容量での体積が大きい。1 μF 以上の大容量 SMD では MLCC のほうが小型。最小パッケージが 0402 止まり（MLCC は 01005 まで）。</li>
+            </ul>
+            <p>
+              精密アナログ（サンプル・ホールド・ADC 入力）、オーディオ信号路、高周波フィルタ、AC 重畳回路では
+              フィルムコンデンサへの置き換えが有効です。デカップリングなど大容量・小型優先の用途は MLCC が適しています。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. DC バスリンクコンデンサの容量はどう決めますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>主に以下の 2 つの観点から決定します：</p>
+            <ol>
+              <li>
+                <strong>電圧リプル抑制：</strong>
+                ΔV<sub>pp</sub> = I<sub>load</sub> / (2f · C)
+                で許容リプル電圧（例：DC バスの ±2%）から逆算。
+              </li>
+              <li>
+                <strong>エネルギーバッファ：</strong>
+                E = ½C(V<sub>max</sub>² − V<sub>min</sub>²)
+                で必要なエネルギー（例：1 制御周期分）から逆算。
+              </li>
+            </ol>
+            <p>
+              実際には上記両者を計算し、大きい容量値を採用します。
+              その後、リプル電流が定格以内に収まるかを確認してください（自己発熱評価）。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. 同一回路で複数個のコンデンサを並列接続して使えますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              はい。フィルムコンデンサは並列接続で容量・リプル電流定格を加算できます。
+              特に低 ESL が要求される高周波・パワー用途では、
+              大容量 1 個より中容量を複数個並列にするほうが ESL を下げられます
+              （ESL は並列数で除算されるため）。
+            </p>
+            <p>
+              注意点：コンデンサ間の配線インダクタンスを最小化するレイアウトが重要です。
+              バスバー接続や対称配置を用い、電流が均等に分流するよう設計します。
+            </p>
+          </div>
+        </details>
+
+        <h2 id="faq-reliability">信頼性・寿命</h2>
+
+        <details>
+          <summary><strong>Q. フィルムコンデンサの寿命はどのくらいですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              動作条件に大きく依存します。データシートの定格試験条件（典型：85°C / 定格電圧 / 1000 h）は
+              <em>最低保証</em>であり、実際はデレーティングにより大幅に延びます。
+            </p>
+            <p>
+              電圧を 70% デレーティング（電圧加速指数 n = 9）し、動作温度を 65°C に抑えると：
+            </p>
+            <ul>
+              <li>電圧係数：(1/0.7)⁹ ≈ 37 倍</li>
+              <li>温度係数（85→65°C、Dakin 則）：2² = 4 倍</li>
+              <li>推定寿命：1000 × 37 × 4 ≈ <strong>148,000 時間（約 17 年）</strong></li>
+            </ul>
+            <p>
+              適切なデレーティングを行えば、産業機器の設計寿命 10〜20 年を十分にカバーできます。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. フィルムコンデンサに「エージング」はありますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              セラミックコンデンサ（Class II / X5R・X7R 等）は保存中に容量が対数的に減少する
+              エージング現象がありますが、<strong>フィルムコンデンサにはエージングはほぼありません</strong>。
+            </p>
+            <p>
+              フィルムコンデンサの容量変化は、温度・電圧・湿度による緩やかな誘電体劣化によるもので、
+              正常な保管・使用条件下では長期にわたって安定した容量を維持します。
+              これが精密回路・長期保管品にフィルムコンデンサが選ばれる理由の一つです。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. 高温環境（105°C 以上）で使えるフィルムコンデンサはありますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>誘電体の種類による最高温度は以下の通りです：</p>
+            <ul>
+              <li><strong>PP（MKP）：</strong>最高 105°C（一部 110°C）</li>
+              <li><strong>PET（MKT）：</strong>最高 125°C</li>
+              <li><strong>PPS：</strong>最高 150°C（車載 SMD に採用。KEMET PHE450、Murata ECPU 等）</li>
+              <li><strong>PTFE：</strong>最高 200°C（宇宙・航空・RF 特殊用途。AVX、Syfer 等）</li>
+            </ul>
+            <p>
+              SiC インバータ周辺（ジャンクション温度 150〜175°C）では PPS SMD または
+              適切な放熱設計（ΔT 管理）による PET/PP の温度低減が現実的な選択肢です。
+            </p>
+          </div>
+        </details>
+
+        <h2 id="faq-standards">規格・認証</h2>
+
+        <details>
+          <summary><strong>Q. X2 コンデンサと Y2 コンデンサはどう使い分けますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              接続位置と故障時の安全要件が異なります：
+            </p>
+            <ul>
+              <li>
+                <strong>X2（ライン−ライン間、L-N 間）：</strong>
+                故障時はオープン（無害）になる設計。耐インパルス電圧 2.5 kV。
+                EMI フィルタのコモンモードノイズ除去用。
+              </li>
+              <li>
+                <strong>Y2（ライン−アース間、L-PE または N-PE 間）：</strong>
+                故障時の漏電から人体を守るため、短絡故障しない設計（容量制限 ≤4700 pF 一般機器）。
+                耐インパルス電圧 5 kV。漏れ電流は 3.5 mA 以下。
+              </li>
+            </ul>
+            <p>
+              <strong>重要：</strong>X2 と Y2 を入れ替えることは絶対に避けてください。
+              Y2 位置に X2 品を使うと感電リスクが生じます。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. AEC-Q200「Qualified」と「Compliant」は何が違いますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              <strong>AEC-Q200 Qualified（認定品）：</strong>
+              AEC が定める全試験（HTOL・熱衝撃・THB・振動・衝撃など）を実際に実施し、
+              規定サンプル数で合格（0 不良）を確認した製品です。
+              データシートに試験成績書があり、PPAP 提出が可能です。
+            </p>
+            <p>
+              <strong>AEC-Q200 Compliant（準拠品）：</strong>
+              仕様上は AEC-Q200 の要求を満たす設計ですが、
+              第三者試験機関での正式試験が未実施または一部のみの場合があります。
+              車載採用では原則として <strong>Qualified 品を選択</strong>し、
+              サプライヤーに PPAP 対応可否を確認してください。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. PSE マークが必要な製品に使うコンデンサはどれですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              日本の電気用品安全法（PSE）では、AC 電源に直接接続するコンデンサ
+              （X/Y 安全コンデンサ）に PSE 認証が要求される場合があります。
+            </p>
+            <p>
+              主要メーカーの X2/Y2 品（Vishay MKP338、TDK B32921、KEMET R46、
+              Panasonic ECWU、Nichicon ECQ-E 等）は PSE を取得しています。
+              データシートの認証欄に「PSE」または「J」マークの記載を確認してください。
+              PSE 未取得品を使用した製品を日本で販売することは法的に問題があります。
+            </p>
+          </div>
+        </details>
+
+        <h2 id="faq-procurement">調達・実装</h2>
+
+        <details>
+          <summary><strong>Q. フィルムコンデンサはどこで購入できますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>主な調達先は以下の通りです：</p>
+            <ul>
+              <li><strong>国際ディストリビュータ：</strong>DigiKey・Mouser・RS Components・Farnell（オンライン即納、1 個から対応）</li>
+              <li><strong>国内ディストリビュータ：</strong>マクニカ・丸文・サンエレクトロ・コアスタッフ・アールエスコンポーネンツ</li>
+              <li><strong>直販・代理店：</strong>Würth Elektronik（無料サンプル対応）、各メーカー国内代理店</li>
+              <li><strong>量産調達：</strong>メーカー直取引または一次代理店経由（MOQ・価格交渉・PPAP 対応）</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. リードタイム（納期）が長い場合の対策は？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>フィルムコンデンサは特注・大型品を中心に 12〜26 週のリードタイムが発生することがあります。</p>
+            <ul>
+              <li><strong>代替品（セカンドソース）の確保：</strong>同等仕様の他社品を事前にリストアップし評価。</li>
+              <li><strong>安全在庫の積み増し：</strong>3〜6 ヶ月分の在庫を保有。フィルムコンデンサは電解コンデンサより長期保管に適している（エージングなし）。</li>
+              <li><strong>LTB（ラストタイムバイ）の把握：</strong>製造中止予告を受けたら早めに大量購入。</li>
+              <li><strong>設計段階でのオプション確保：</strong>フットプリント互換品を設計段階で複数指定しておく（approved vendor list）。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. リード品を SMD（表面実装）品に変更できますか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>
+              電気的に同等な SMD 品への変更は技術的に可能ですが、以下の点を確認してください：
+            </p>
+            <ul>
+              <li><strong>SMD 対応誘電体：</strong>PPS（150°C リフロー対応）または PET/PP の耐リフロー品（260°C × 3 回）。</li>
+              <li><strong>容量・電圧範囲：</strong>SMD フィルムコンデンサは一般に〜47 μF 程度が上限。大容量品は SMD 化が難しい。</li>
+              <li><strong>Board Flex 耐性：</strong>AEC-Q200 Test 8（基板曲げ試験）への対応確認。</li>
+              <li><strong>ESR・ESL の変化：</strong>SMD 品は接続インダクタンスが減少するため、スナバ特性の再評価が必要な場合がある。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h2 id="faq-trouble">トラブルシューティング</h2>
+
+        <details>
+          <summary><strong>Q. コンデンサが異常に熱くなります。原因は何ですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>フィルムコンデンサの異常発熱の主な原因と対策：</p>
+            <table>
+              <thead><tr><th>原因</th><th>確認方法</th><th>対策</th></tr></thead>
+              <tbody>
+                <tr><td>リプル電流超過</td><td>電流プローブで I<sub>rms</sub> 実測</td><td>容量追加（並列）または大電流定格品へ変更</td></tr>
+                <tr><td>高周波動作での ESR 増大</td><td>動作周波数での ESR を確認</td><td>低 ESR 品（低 tanδ の PP 品）へ変更</td></tr>
+                <tr><td>定格電圧超過</td><td>オシロスコープでピーク電圧測定</td><td>定格電圧の高い品種へ変更、デレーティング見直し</td></tr>
+                <tr><td>周囲温度が高すぎる</td><td>熱電対で実温度を測定</td><td>放熱設計改善、コンデンサ移動、デレーティング再計算</td></tr>
+                <tr><td>不適切な品種（AC 回路に DC 品）</td><td>回路接続と部品定格を確認</td><td>AC 定格の適切な品種に変更</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Q. 実装後に容量が大きく変化しました。原因は何ですか？</strong></summary>
+          <div style="padding:12px 16px;">
+            <p>想定される原因：</p>
+            <ul>
+              <li><strong>リフロー熱による誘電体変形：</strong>耐リフロー温度（260°C）を超えた場合。SMD PPS 品の選択と適切なリフロープロファイル設定が重要。</li>
+              <li><strong>基板曲げによるクラック：</strong>SMD 品は Board Flex に注意。AEC-Q200 Test 8 対応品を選択。</li>
+              <li><strong>吸湿：</strong>MKT（PET）は吸湿で容量が増加することがある（+400〜+600 ppm/°C の特性とも関連）。密閉環境では問題になりにくい。</li>
+              <li><strong>不適切な測定条件：</strong>LCR メータの測定周波数・電圧が異なると容量が変わって見える。1 kHz・1 V<sub>rms</sub> での測定を推奨。</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout callout-info">
+          <div class="callout-title">さらに詳しい情報を探す場合</div>
+          <p>
+            各メーカーのアプリケーションノートや技術サポートも有用なリソースです。
+            本サイトの各ページ（誘電体比較・メーカー解説・規格・選定ガイド）も
+            あわせてご参照ください。公式集（10-2）では本 FAQ で登場した計算式を
+            まとめて確認できます。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="formulas.html" class="prev">← 公式集</a>
+        <a href="../../index.html" class="next">ホームへ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

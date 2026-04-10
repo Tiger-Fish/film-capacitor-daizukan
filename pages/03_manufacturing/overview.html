@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの製造工程全体像。蒸着→スリット→巻取り/積層→メタリコン→樹脂封止→真空乾燥→検査→梱包の全12工程を図解で解説。">
+  <title>製造工程全体像 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .process-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 24px 0;
+      align-items: stretch;
+    }
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .process-box {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent-dark));
+      color: #fff;
+      border-radius: var(--border-radius);
+      padding: 12px 10px;
+      text-align: center;
+      width: 100%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      text-decoration: none;
+    }
+    .process-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: #fff;
+      text-decoration: none;
+    }
+    .process-box .step-num {
+      font-size: 0.65rem;
+      opacity: 0.7;
+      font-family: var(--font-mono);
+    }
+    .process-box .step-icon { font-size: 18px; }
+    .process-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      color: var(--color-accent);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .process-flow { flex-direction: column; }
+      .process-arrow { transform: rotate(90deg); align-self: center; }
+      .process-step { flex-direction: row; gap: 8px; }
+      .process-box { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="../01_basics/what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="../02_film_types/pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="../02_film_types/pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="../02_film_types/film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item active" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">製造工程全体像</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-1</div>
+        <h1>製造工程全体像<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Film Capacitor Manufacturing Overview</small></h1>
+        <p class="hero-desc">フィルムコンデンサはプラスチックフィルムへの金属蒸着から始まり、巻取り・メタリコン・封止・検査まで精密な多工程製造で生産されます。全12工程の流れと各工程の品質管理ポイントを概説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">製造工程</span><span class="tag">蒸着</span><span class="tag">巻取り</span>
+          <span class="tag">メタリコン</span><span class="tag">封止</span><span class="tag">検査</span><span class="tag">品質管理</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="flow">製造工程フロー（全12工程）</h2>
+        <p>クリックすると各工程の詳細ページへ移動できます。</p>
+
+        <!-- 工程フロー図 -->
+        <div class="process-flow">
+          <div class="process-step">
+            <a class="process-box" href="deposition.html">
+              <span class="step-icon">⚗️</span>
+              <span class="step-num">STEP 1</span>
+              <span>蒸着<br>（メタライゼーション）</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="slitting.html">
+              <span class="step-icon">✂️</span>
+              <span class="step-num">STEP 2</span>
+              <span>スリット</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="winding.html">
+              <span class="step-icon">🔄</span>
+              <span class="step-num">STEP 3</span>
+              <span>巻取り<br>（or 積層）</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="vacuum_drying.html">
+              <span class="step-icon">💨</span>
+              <span class="step-num">STEP 4</span>
+              <span>真空乾燥</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="metallikon.html">
+              <span class="step-icon">🔥</span>
+              <span class="step-num">STEP 5</span>
+              <span>メタリコン<br>（端面電極）</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="resin_filling.html">
+              <span class="step-icon">🧪</span>
+              <span class="step-num">STEP 6</span>
+              <span>樹脂充填・<br>封止</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="inspection.html">
+              <span class="step-icon">🔬</span>
+              <span class="step-num">STEP 7</span>
+              <span>検査</span>
+            </a>
+          </div>
+          <div class="process-arrow">▶</div>
+          <div class="process-step">
+            <a class="process-box" href="packaging.html">
+              <span class="step-icon">📦</span>
+              <span class="step-num">STEP 8</span>
+              <span>梱包・出荷</span>
+            </a>
+          </div>
+        </div>
+
+        <h2 id="step1">STEP 1：蒸着（メタライゼーション）</h2>
+        <p>
+          原反フィルム（マザーロール）を真空チャンバー内で走行させながら、
+          アルミニウム（Al）や亜鉛（Zn）を蒸発させてフィルム表面に厚さ数十 nm の金属薄膜を形成します。
+          この金属薄膜がコンデンサの電極となります。
+        </p>
+        <p>
+          端部にマージン（蒸着なし領域）を形成することで、素子端面から電極が露出する構造を作ります。
+          <a href="deposition_pattern.html">ヘビーエッジパターン・セグメント構造</a>などの高度な蒸着パターンもこの工程で実現します。
+        </p>
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body"><strong>品質管理ポイント</strong>：蒸着膜厚の均一性（シート抵抗値管理）、マージン幅の精度、フィルム走行時の張力管理。</div>
+        </div>
+
+        <h2 id="step2">STEP 2：スリット工程</h2>
+        <p>
+          幅広のマザーロールを製品幅（数 mm〜数十 mm）に裁断（スリット）します。
+          スリット幅の精度は容量精度に直結し、端面の切り口品質は後工程のメタリコン密着性に影響します。
+          詳細は<a href="slitting.html">スリット工程</a>を参照。
+        </p>
+
+        <h2 id="step3">STEP 3：巻取り・積層工程</h2>
+        <p>
+          <strong>巻回型</strong>：2枚のメタライズドフィルムを互いにオフセットを付けて重ね、芯棒に巻き付けてロール状の素子を形成します。
+          巻き終わり後にフラット化（プレス）して偏平形にします。
+        </p>
+        <p>
+          <strong>積層型（スタック型）</strong>：フィルムを短冊状に切断し、電極位置が交互になるように積み重ねます。
+          低ESL・SMD対応に有利な構造です。詳細は<a href="winding.html">巻取り工程</a>・<a href="stacking.html">積層工程</a>を参照。
+        </p>
+
+        <h2 id="step4">STEP 4：真空乾燥</h2>
+        <p>
+          素子内部に残留した水分を除去するため、真空加熱乾燥を行います。
+          水分はESR増大・絶縁抵抗低下・腐食の原因になるため、この工程は信頼性に直結します。
+          詳細は<a href="vacuum_drying.html">真空乾燥工程</a>を参照。
+        </p>
+
+        <h2 id="step5">STEP 5：メタリコン（端面電極形成）</h2>
+        <p>
+          素子の両端面に亜鉛（Zn）または亜鉛-スズ合金を溶射（メタリコン）して端面電極を形成します。
+          この電極がリード線やバスバーとの接続点になります。
+          接触抵抗・密着性・均一性が ESR・信頼性を大きく左右します。
+          詳細は<a href="metallikon.html">メタリコン工程</a>を参照。
+        </p>
+
+        <h2 id="step6">STEP 6：樹脂充填・封止</h2>
+        <p>
+          ケースや金属缶に素子を収め、エポキシ樹脂等を充填・硬化させて封止します。
+          封止材は耐湿性・耐熱性・機械的保護の役割を担います。
+          大型品ではケース封止、小型チップ品ではモールド封止が一般的です。
+          詳細は<a href="resin_filling.html">樹脂充填・封止工程</a>を参照。
+        </p>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <strong>含浸処理について</strong>
+            一部の高電圧・高信頼性コンデンサでは、封止前に絶縁油を含浸させる<a href="impregnation.html">含浸処理</a>を行います。
+            現代では乾式（含浸なし）が主流ですが、電力設備向けでは湿式品も残っています。
+          </div>
+        </div>
+
+        <h2 id="step7">STEP 7：検査工程</h2>
+        <p>
+          完成品の全数検査（容量・tanδ・絶縁抵抗・耐電圧）と出荷抜取検査を実施します。
+          自動LCRメータ・耐電圧試験機による全数選別が標準的です。
+          詳細は<a href="inspection.html">検査工程</a>を参照。
+        </p>
+
+        <h2 id="step8">STEP 8：梱包・出荷</h2>
+        <p>
+          バルク梱包・テープ＆リール・トレイなどの形態で梱包し出荷します。
+          EIA/JIS規格に準拠したテーピング寸法の管理、静電気対策、トレーサビリティ管理が重要です。
+          詳細は<a href="packaging.html">梱包・出荷工程</a>を参照。
+        </p>
+
+        <h2 id="quality">製造工程での品質管理体制</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>工程</th><th>主要管理項目</th><th>主な測定・検査方法</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>蒸着</td><td>シート抵抗、膜厚均一性、マージン幅</td><td>渦電流式膜厚計、光学顕微鏡</td></tr>
+              <tr><td>スリット</td><td>スリット幅精度、端面粗さ</td><td>画像測定、マイクロメータ</td></tr>
+              <tr><td>巻取り</td><td>巻形状、テンション、巻数</td><td>寸法測定、容量中間検査</td></tr>
+              <tr><td>真空乾燥</td><td>温度・真空度・時間プロファイル</td><td>温度・圧力ロガー</td></tr>
+              <tr><td>メタリコン</td><td>電極厚み・均一性・密着強度</td><td>断面観察、プルテスト</td></tr>
+              <tr><td>封止</td><td>充填量、硬化プロファイル、外観</td><td>外観検査、断面確認</td></tr>
+              <tr><td>検査</td><td>C・tanδ・IR・耐電圧・外観</td><td>LCRメータ、耐電圧試験機、外観検査機</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="automation">製造の自動化とトレンド</h2>
+        <p>
+          現代のフィルムコンデンサ製造ラインは高度に自動化されています。
+          蒸着装置・スリッター・巻取機・メタリコン装置・検査機を結ぶ
+          自動搬送システムにより、人手介入を最小化しながら高品質・高スループットを実現しています。
+        </p>
+        <ul>
+          <li><strong>インライン膜厚モニタリング</strong>：蒸着工程での膜厚をリアルタイム制御</li>
+          <li><strong>自動外観検査（AI）</strong>：カメラ＋AIによる外観欠陥の自動判定</li>
+          <li><strong>全数電気特性検査</strong>：LCRメータ・耐電圧試験機による100%選別</li>
+          <li><strong>トレーサビリティ</strong>：各素子の製造条件・検査結果のデータ紐付け</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="../02_film_types/film_thickness.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">フィルム厚みと特性の関係</span>
+        </a>
+        <a class="page-nav-item next" href="deposition.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">蒸着（メタライゼーション）工程</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>製造工程</h4>
+          <a href="overview.html">製造工程全体像</a>
+          <a href="deposition.html">蒸着工程</a>
+          <a href="winding.html">巻取り工程</a>
+          <a href="metallikon.html">メタリコン</a>
+          <a href="inspection.html">検査工程</a>
+        </div>
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="../02_film_types/pp_film.html">PPフィルム</a>
+          <a href="../02_film_types/pet_film.html">PETフィルム</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

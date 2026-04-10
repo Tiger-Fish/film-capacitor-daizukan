@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの蒸着パターン（ヘビーエッジ・セグメント構造）を図解。自己回復性向上・電流集中抑制・フューズ素子の役割を詳解。">
+  <title>蒸着パターン（ヘビーエッジ・セグメント） | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item active" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">蒸着パターン（ヘビーエッジ・セグメント）</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-3</div>
+        <h1>蒸着パターン<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Heavy Edge Pattern &amp; Segmented Electrode</small></h1>
+        <p class="hero-desc">単純な均一蒸着に留まらず、ヘビーエッジ構造とセグメント（分割）電極構造によってコンデンサの自己回復性・信頼性・電流耐量を大幅に向上させる最先端蒸着パターン技術を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">ヘビーエッジ</span><span class="tag">セグメント</span><span class="tag">蒸着パターン</span>
+          <span class="tag">自己回復</span><span class="tag">フューズ</span><span class="tag">電流集中</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">なぜ蒸着パターンが重要か</h2>
+        <p>
+          単純な均一蒸着電極では、コンデンサに過電圧・過電流が加わったとき、
+          電極の端部（メタリコン溶射電極との接続部）に電流が集中し、
+          局所的な過熱・電極剥離・自己回復失敗が起きやすくなります。
+        </p>
+        <p>
+          これを解決するために開発されたのが<em>ヘビーエッジパターン</em>（端部厚膜化）と
+          <em>セグメント（分割）電極構造</em>です。
+          現代のハイエンドフィルムコンデンサのほぼすべてがこれらを採用しています。
+        </p>
+
+        <h2 id="heavy-edge">ヘビーエッジパターン</h2>
+        <p>
+          通常の均一蒸着膜（例えばシート抵抗 6 Ω/□）に対して、
+          メタリコン電極との接続部（フィルム端部）だけシート抵抗を低く（例: 1〜2 Ω/□）した
+          厚膜領域を設けた構造が<strong>ヘビーエッジ（Heavy Edge）構造</strong>です。
+        </p>
+
+        <!-- ヘビーエッジ模式図 SVG -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:20px;margin:20px 0;overflow-x:auto;text-align:center;">
+          <svg viewBox="0 0 520 130" style="max-width:480px;width:100%;height:auto;" aria-label="ヘビーエッジパターンの模式図">
+            <!-- フィルム基材 -->
+            <rect x="30" y="50" width="460" height="40" fill="#ffe0b2" rx="2"/>
+            <text x="260" y="72" text-anchor="middle" font-size="11" fill="#7c4000" font-family="sans-serif">プラスチックフィルム</text>
+            <!-- 均一蒸着膜（中央） -->
+            <rect x="80" y="40" width="320" height="10" fill="#b0b0b0" rx="1"/>
+            <text x="240" y="35" text-anchor="middle" font-size="10" fill="#555" font-family="sans-serif">均一膜（6 Ω/□）</text>
+            <!-- ヘビーエッジ左 -->
+            <rect x="30" y="34" width="50" height="16" fill="#c0c0c0" rx="1" stroke="#888" stroke-width="0.5"/>
+            <text x="55" y="30" text-anchor="middle" font-size="9" fill="#0077cc" font-family="sans-serif" font-weight="bold">ヘビーエッジ</text>
+            <text x="55" y="22" text-anchor="middle" font-size="9" fill="#0077cc" font-family="sans-serif">(1〜2 Ω/□)</text>
+            <!-- ヘビーエッジ右 -->
+            <rect x="440" y="34" width="50" height="16" fill="#c0c0c0" rx="1" stroke="#888" stroke-width="0.5"/>
+            <text x="465" y="30" text-anchor="middle" font-size="9" fill="#0077cc" font-family="sans-serif" font-weight="bold">ヘビーエッジ</text>
+            <!-- メタリコン電極 左 -->
+            <rect x="20" y="40" width="16" height="60" fill="#888" rx="2"/>
+            <text x="28" y="118" text-anchor="middle" font-size="9" fill="#444" font-family="sans-serif">電極</text>
+            <!-- メタリコン電極 右 -->
+            <rect x="484" y="40" width="16" height="60" fill="#888" rx="2"/>
+            <text x="492" y="118" text-anchor="middle" font-size="9" fill="#444" font-family="sans-serif">電極</text>
+            <!-- 電流経路矢印 -->
+            <line x1="50" y1="95" x2="150" y2="95" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="100" y="110" text-anchor="middle" font-size="9" fill="#e53935" font-family="sans-serif">電流経路（均一分散）</text>
+          </svg>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">図1 — ヘビーエッジパターン（端部を厚膜化して電流集中を防止）</p>
+        </div>
+
+        <p>
+          ヘビーエッジにより端部の電気抵抗が低下し、電流がフィルム全幅に均一分散されます。
+          結果として局所発熱・電極劣化が防止され、自己回復の信頼性と大電流耐量が向上します。
+        </p>
+
+        <h2 id="segmented">セグメント（分割）電極構造</h2>
+        <p>
+          セグメント構造とは、電極面を細かなセル（小区画）に分割し、
+          各セルをフューズ（細い金属橋：フューズブリッジ）でつなぐ構造です。
+          絶縁欠陥が生じたセルに電流が集中してフューズブリッジが溶断すると、
+          その欠陥セルのみが電気的に切り離され、他のセルは正常動作を続けます。
+        </p>
+
+        <!-- セグメント構造 SVG -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:20px;margin:20px 0;overflow-x:auto;text-align:center;">
+          <svg viewBox="0 0 460 160" style="max-width:420px;width:100%;height:auto;" aria-label="セグメント電極構造の模式図">
+            <!-- グリッドのセル -->
+            <defs>
+              <pattern id="seg" x="0" y="0" width="70" height="50" patternUnits="userSpaceOnUse">
+                <rect x="2" y="2" width="66" height="46" rx="4" fill="#c8d8f0" stroke="#6090c0" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="30" y="20" width="400" height="120" fill="url(#seg)" rx="4" stroke="#3060a0" stroke-width="1.5"/>
+            <!-- フューズブリッジ（縦・横の細い線）は pattern 内のセル間ギャップで表現済み -->
+            <!-- 欠陥セル（赤） -->
+            <rect x="102" y="22" width="66" height="46" rx="4" fill="#ffcdd2" stroke="#e53935" stroke-width="2"/>
+            <text x="135" y="48" text-anchor="middle" font-size="10" fill="#c62828" font-family="sans-serif">欠陥</text>
+            <text x="135" y="60" text-anchor="middle" font-size="9" fill="#c62828" font-family="sans-serif">→切離</text>
+            <!-- ラベル -->
+            <text x="230" y="155" text-anchor="middle" font-size="11" fill="#333" font-family="sans-serif">セグメント電極（各セルがフューズで連結）</text>
+            <!-- フューズブリッジ説明 -->
+            <line x1="168" y1="45" x2="172" y2="45" stroke="#888" stroke-width="1" stroke-dasharray="1,1"/>
+            <text x="200" y="88" text-anchor="middle" font-size="9" fill="#666" font-family="sans-serif">フューズブリッジ</text>
+          </svg>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">図2 — セグメント電極構造（欠陥セルだけをフューズで切り離し、全体は動作継続）</p>
+        </div>
+
+        <div class="callout callout-success">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <strong>セグメント構造の効果</strong>
+            <ul style="margin:4px 0 0;padding-left:1.4em;">
+              <li>自己回復の確実性が大幅向上（欠陥が孤立するため周囲へのダメージが最小化）</li>
+              <li>過電圧耐量・部分放電耐量の向上</li>
+              <li>繰り返し自己回復による容量低下速度が緩慢になり長寿命化</li>
+              <li>電極が大電流・短絡状態でも段階的な劣化（急激な壊滅的故障を防ぐ）</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 id="comparison">パターン種類の比較</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>蒸着パターン</th><th>自己回復性</th><th>過電流耐量</th><th>製造コスト</th><th>主な採用品種</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>均一蒸着（フラット）</strong></td>
+                <td>標準</td>
+                <td>標準</td>
+                <td>低</td>
+                <td>汎用民生品・低コスト品</td>
+              </tr>
+              <tr>
+                <td><strong>ヘビーエッジ</strong></td>
+                <td>◎ 向上</td>
+                <td>◎ 向上（端部強化）</td>
+                <td>中</td>
+                <td>産業・モーター・電力用</td>
+              </tr>
+              <tr>
+                <td><strong>セグメント構造</strong></td>
+                <td>◎◎ 大幅向上</td>
+                <td>◎◎ 大幅向上</td>
+                <td>高</td>
+                <td>EV/DCリンク・高信頼性パワエレ</td>
+              </tr>
+              <tr>
+                <td><strong>ヘビーエッジ＋セグメント</strong></td>
+                <td>最高</td>
+                <td>最高</td>
+                <td>最高</td>
+                <td>最高信頼性製品（鉄道・EV・HVDC）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="fuse-bridge">フューズブリッジの寸法と設計</h2>
+        <p>
+          フューズブリッジの幅・長さは、コンデンサの定格電流・自己回復の確実性の設計値から決まります。
+          幅が広すぎると欠陥セルが切り離されずに自己回復が失敗します。
+          幅が狭すぎると正常動作中の通電で意図せず溶断する（容量低下）リスクがあります。
+        </p>
+        <ul>
+          <li>フューズブリッジ幅：通常 50〜200 μm（製品・定格により異なる）</li>
+          <li>セルサイズ：数 mm×数 mm が一般的</li>
+          <li>欠陥セル切り離しエネルギー：フィルムの絶縁破壊エネルギーより十分に低い設計</li>
+        </ul>
+
+        <h2 id="safetymargin">セーフティマージン</h2>
+        <p>
+          セグメント構造のフィルム端部（メタリコン接続側）に加えて、
+          フィルム端部の絶縁マージン（無電極領域）を<em>セーフティマージン</em>と呼びます。
+          このマージンが不十分だと、端部で対向電極間のフラッシュオーバー（沿面放電）が生じます。
+          高電圧品ほどマージン幅を広く取る設計が必要です。
+        </p>
+
+      </article>
+
+      <nav class="page-nav">
+        <a class="page-nav-item prev" href="deposition.html">
+          <span class="nav-label">← 前へ</span><span class="nav-title">蒸着（メタライゼーション）工程</span>
+        </a>
+        <a class="page-nav-item next" href="slitting.html">
+          <span class="nav-label">次へ →</span><span class="nav-title">スリット工程</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>製造工程</h4><a href="overview.html">全体像</a><a href="deposition.html">蒸着工程</a><a href="winding.html">巻取り工程</a><a href="metallikon.html">メタリコン</a></div>
+        <div class="footer-col"><h4>ツール</h4><a href="../09_selection/guide.html">選定ガイド</a><a href="../10_reference/glossary.html">用語集</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 フィルムコンデンサ大図鑑</span></div>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="電力用フィルムコンデンサを詳解。インバータDCバスリンク・電力補償・高圧パルス用途の設計要件、含浸型の高電圧・大電流特性、ネジ端子品の選定ポイント。">
+  <title>電力用フィルムコンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item active" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">電力用</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-5</div>
+        <h1>電力用フィルムコンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Power Film Capacitor</small></h1>
+        <p class="hero-desc">高電圧・大電流に対応する電力エレクトロニクス専用品。EV インバータ DC バスリンク・太陽光発電インバータ・無効電力補償装置（SVC）などの重要部品としての設計と選定を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">DC バスリンク</span><span class="tag">インバータ</span><span class="tag">EV</span>
+          <span class="tag">含浸型</span><span class="tag">高耐圧</span><span class="tag">リプル電流</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="definition">電力用の定義と要件</h2>
+        <p>
+          「電力用フィルムコンデンサ」に明確な業界定義はありませんが、
+          一般的に以下の条件の一つ以上を満たす製品を指します：
+        </p>
+        <ul>
+          <li>定格 DC 電圧 ≥ 400 V、または AC 電圧 ≥ 250 V<sub>rms</sub></li>
+          <li>容量 ≥ 10 μF（大容量による蓄エネルギー機能重視）</li>
+          <li>リプル電流耐量 ≥ 10 A<sub>rms</sub></li>
+          <li>ネジ端子・バスバー接続を前提とした大型ケース品</li>
+        </ul>
+
+        <h2 id="dc-bus">DC バスリンクコンデンサ</h2>
+        <p>
+          モータードライブ・EV インバータの直流バスに接続される<em>DC バスリンクコンデンサ</em>は、
+          電力用フィルムコンデンサの最大市場です。
+          スイッチング素子（IGBT/SiC-MOSFET）のオン・オフによる急峻な電流変動（dI/dt）を
+          吸収し、バス電圧リプルを抑制します。
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">SiC/GaN 時代の要求高度化</div>
+          <p>
+            SiC-MOSFET や GaN-HEMT はスイッチング速度が IGBT の 10 倍以上（dV/dt > 50 V/ns）で、
+            コンデンサに流れる電流も急峻になります。
+            これに対応するため低 ESL（数〜数十 nH）・低 ESR・高 dV/dt 耐量の
+            フィルムコンデンサが強く求められています。
+          </p>
+        </div>
+
+        <h2 id="key-specs">主要スペックと設計パラメータ</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>意味</th><th>典型値（EV インバータ用）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>定格 DC 電圧 V<sub>DC</sub></td><td>連続印加可能な最大 DC 電圧</td><td>450〜900 V</td></tr>
+            <tr><td>容量 C</td><td>平滑・エネルギーバッファ</td><td>100 μF〜2 mF</td></tr>
+            <tr><td>リプル電流 I<sub>rms</sub></td><td>連続通電可能な実効値電流</td><td>50〜500 A<sub>rms</sub></td></tr>
+            <tr><td>ESR（等価直列抵抗）</td><td>損失・発熱に直結</td><td>1〜10 mΩ</td></tr>
+            <tr><td>ESL（等価直列インダクタンス）</td><td>サージ電圧・ノイズに直結</td><td>10〜100 nH</td></tr>
+            <tr><td>dV/dt 耐量</td><td>瞬時電圧変化率耐性</td><td>10〜100 V/ns</td></tr>
+            <tr><td>エネルギー密度</td><td>体積あたりの蓄積エネルギー</td><td>0.5〜3 J/cm³</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="ripple-design">リプル電流設計</h2>
+        <p>
+          リプル電流によるコンデンサの発熱量は ESR で決まります：
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">リプル電流による発熱</div>
+          <div class="formula-content">P = I<sub>rms</sub>² × ESR</div>
+          <div class="formula-note">
+            コンデンサの許容温度上昇 ΔT と熱抵抗 R<sub>th</sub> から許容リプル電流を逆算：<br>
+            I<sub>rms,max</sub> = √(ΔT / (ESR × R<sub>th</sub>))
+          </div>
+        </div>
+        <p>
+          電力用品では熱抵抗を低減するためにアルミケース＋放熱グリス接触や
+          水冷ベースプレート直付けが採用されます。
+        </p>
+
+        <h2 id="impregnated">含浸型の必要性</h2>
+        <p>
+          高電圧（DC 800 V 以上）・高 dV/dt 環境では、
+          フィルム層間の微小空隙での部分放電（コロナ放電）が素子劣化の主因になります。
+          含浸処理（絶縁油充填）によって空隙の絶縁破壊電界を 3 kV/mm（空気）から
+          20 kV/mm 以上（絶縁油）に引き上げ、部分放電を完全に抑制します。
+        </p>
+
+        <h2 id="case-types">ケース形状と端子形式</h2>
+        <table>
+          <thead>
+            <tr><th>形状</th><th>端子</th><th>適用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>角型プラスチックケース</td><td>ネジ端子（M5〜M12）</td><td>インバータ・UPS</td></tr>
+            <tr><td>円筒アルミケース</td><td>ネジ端子 or バスバー</td><td>鉄道・大型産業機器</td></tr>
+            <tr><td>フラット（ロープロ）ケース</td><td>バスバー直付け</td><td>EV パワーモジュール一体型</td></tr>
+            <tr><td>ポリプロ円筒</td><td>リード線</td><td>小型電源・補助回路</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="manufacturers">主要メーカーと製品シリーズ</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>代表シリーズ</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vishay / Roederstein</td><td>MKP1848 / MKP386</td><td>高 dV/dt・EV 用途</td></tr>
+            <tr><td>TDK</td><td>B25670 / B32778</td><td>DC バスリンク・幅広容量</td></tr>
+            <tr><td>KEMET</td><td>C4AE / C4AJ</td><td>高リプル電流・車載</td></tr>
+            <tr><td>Panasonic</td><td>ECWF / ECWH</td><td>長寿命・高信頼性</td></tr>
+            <tr><td>Cornell Dubilier</td><td>940C / 947C</td><td>高圧パルス・エネルギー貯蔵</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="smd_type.html" class="prev">← SMD型</a>
+        <a href="safety_type.html" class="next">安全規格型（X/Y） →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

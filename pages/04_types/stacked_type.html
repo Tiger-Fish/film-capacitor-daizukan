@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="積層型フィルムコンデンサを詳解。巻回型との性能比較、積層構造の低ESL・高体積効率の原理、SMDチップ向け製品の特性と選定ポイント。">
+  <title>積層型フィルムコンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item active" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">積層型</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-3</div>
+        <h1>積層型フィルムコンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Stacked / Multilayer Type</small></h1>
+        <p class="hero-desc">フィルムを巻回せず積み重ねる構造により、ESL を1/10以下に低減。高周波特性・体積効率・実装互換性の観点から SMD 小型品の主流構造となっています。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">積層型</span><span class="tag">低ESL</span><span class="tag">SMDチップ</span>
+          <span class="tag">高周波</span><span class="tag">MKT積層</span><span class="tag">PPS積層</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="advantage">積層構造の優位性</h2>
+        <p>
+          積層型は電流の往路と復路が隣接層で逆向きに流れるため、
+          磁界が相殺されてインダクタンス（ESL）が大幅に低減します。
+          典型的な巻回型の ESL が 10〜100 nH であるのに対し、
+          積層型では <strong>1〜10 nH</strong> 以下が達成可能です。
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>巻回型</th><th>積層型</th><th>改善比</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ESL</td><td>10〜100 nH</td><td>1〜10 nH</td><td>1/10〜1/100</td></tr>
+            <tr><td>SRF（自己共振周波数）</td><td>0.5〜5 MHz</td><td>5〜50 MHz</td><td>×10</td></tr>
+            <tr><td>体積効率</td><td>60〜75%</td><td>85〜95%</td><td>+15〜30%</td></tr>
+            <tr><td>容量範囲</td><td>広い（〜mF）</td><td>やや狭い（〜数 μF）</td><td>—</td></tr>
+            <tr><td>製造コスト</td><td>低い</td><td>やや高い</td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="materials">積層型の主な誘電体材質</h2>
+
+        <h3>MKT 積層（PET）</h3>
+        <p>
+          最も普及している積層フィルムコンデンサ。PET の高誘電率（εᵣ ≈ 3.3）を活かして
+          小型・大容量化に優れます。コスト競争力が高く、汎用電源・家電向けに大量採用されています。
+        </p>
+
+        <h3>MKS 積層（PPS）</h3>
+        <p>
+          PPS の安定した誘電特性（εᵣ ≈ 3.0、低 tanδ）と高耐熱性（最高 150°C）を活かした
+          高信頼性積層品。車載 ECU・ADAS 向けの SMD 品として Panasonic（ECHU）、
+          KEMET（PHE450）、Murata（ECPU）などから製品化されています。
+        </p>
+
+        <h3>MKP 積層（PP）</h3>
+        <p>
+          PP 積層品は低 tanδ・優秀な自己回復性が特長ですが、
+          低誘電率（εᵣ ≈ 2.2）のため同サイズでの容量は小さくなります。
+          高周波フィルタや高精度アプリケーションで採用されます。
+        </p>
+
+        <h2 id="chip-sizes">標準チップサイズ</h2>
+        <p>
+          SMD 積層フィルムコンデンサは EIA（インチ系）サイズコードに準拠したチップ寸法が標準化されています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>EIA サイズコード</th><th>寸法（L × W mm）</th><th>典型容量範囲</th><th>定格電圧範囲</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0402</td><td>1.0 × 0.5</td><td>1 pF〜1 nF</td><td>16〜50 V</td></tr>
+            <tr><td>0603</td><td>1.6 × 0.8</td><td>10 pF〜10 nF</td><td>16〜100 V</td></tr>
+            <tr><td>0805</td><td>2.0 × 1.25</td><td>100 pF〜100 nF</td><td>16〜250 V</td></tr>
+            <tr><td>1206</td><td>3.2 × 1.6</td><td>1 nF〜1 μF</td><td>25〜630 V</td></tr>
+            <tr><td>1210</td><td>3.2 × 2.5</td><td>10 nF〜2.2 μF</td><td>50〜630 V</td></tr>
+            <tr><td>2220</td><td>5.7 × 5.0</td><td>0.1 μF〜10 μF</td><td>50〜630 V</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="vs-mlcc">MLCC との比較</h2>
+        <p>
+          積層フィルムコンデンサと MLCC（積層セラミックコンデンサ）は同じ SMD チップ形状でしばしば比較されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>特性</th><th>積層フィルム</th><th>MLCC（X7R/X5R）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>容量の電圧依存性</td><td>ほぼなし（±1% 以下）</td><td>大きい（DC バイアスで −50% 以上低下）</td></tr>
+            <tr><td>容量の温度依存性</td><td>−200〜+400 ppm/°C</td><td>±15%（X7R）</td></tr>
+            <tr><td>ESR</td><td>やや高め（数 mΩ〜数 Ω）</td><td>低い（数 mΩ〜数十 mΩ）</td></tr>
+            <tr><td>音鳴き（圧電効果）</td><td>なし</td><td>あり（MLCC 特有の問題）</td></tr>
+            <tr><td>最大容量（同サイズ）</td><td>中</td><td>大（高誘電率）</td></tr>
+            <tr><td>耐圧</td><td>高い（〜kV クラス）</td><td>中（通常 ≤ 500 V）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">積層フィルムが MLCC より優れる場面</div>
+          <p>
+            DC バイアス電圧が印加される用途（昇圧コンバータ出力・DC リンク）では、
+            MLCC の容量低下が問題になります。
+            積層フィルムコンデンサは印加電圧による容量変化がほぼゼロのため、
+            高電圧直流回路での実効容量が設計通り確保できます。
+          </p>
+        </div>
+
+        <h2 id="applications">主な用途</h2>
+        <ul>
+          <li>スマートフォン・タブレットの電源デカップリング</li>
+          <li>自動車 ECU（エンジン制御・ADAS）のバイパス・フィルタ</li>
+          <li>SiC/GaN パワーデバイスのゲートドライブ回路スナバ</li>
+          <li>DC/DC コンバータ出力フィルタ</li>
+          <li>オーディオ DSP 周辺の高周波デカップリング</li>
+        </ul>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="wound_type.html" class="prev">← 巻回型</a>
+        <a href="smd_type.html" class="next">SMD型 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

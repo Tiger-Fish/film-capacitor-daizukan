@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="オーディオ機器におけるフィルムコンデンサの役割を解説。段間結合・クロスオーバーネットワーク・電源デカップリングでの品種選定、低tanδ・低誘電吸収が音質に与える影響。">
+  <title>オーディオ機器 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">応用・メーカー</div>
+      <div class="sidebar-category"><span class="cat-icon">🔋</span>06 応用製品</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">06-1</span>応用概要</a>
+      <a class="sidebar-item" href="ev_inverter.html"><span class="item-num">06-2</span>EV/HEVインバータ</a>
+      <a class="sidebar-item" href="solar_inverter.html"><span class="item-num">06-3</span>太陽光発電</a>
+      <a class="sidebar-item" href="wind_power.html"><span class="item-num">06-4</span>風力発電</a>
+      <a class="sidebar-item active" href="audio.html"><span class="item-num">06-5</span>オーディオ機器</a>
+      <a class="sidebar-item" href="lighting.html"><span class="item-num">06-6</span>照明</a>
+      <a class="sidebar-item" href="industrial.html"><span class="item-num">06-7</span>産業機器</a>
+      <a class="sidebar-item" href="medical.html"><span class="item-num">06-8</span>医療機器</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">応用製品</a><span class="sep">/</span>
+        <span class="current">オーディオ機器</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔋 応用製品 06-5</div>
+        <h1>オーディオ機器<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Audio Equipment</small></h1>
+        <p class="hero-desc">アンプの段間結合、スピーカーのクロスオーバーネットワーク、電源デカップリング。フィルムコンデンサの低 tanδ・低誘電吸収特性が音質に与える影響と、用途別の最適品種選定を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">段間結合</span><span class="tag">クロスオーバー</span><span class="tag">MKP</span>
+          <span class="tag">誘電吸収</span><span class="tag">音質</span><span class="tag">ハイエンド</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="audio-applications">オーディオ回路でのコンデンサ用途</h2>
+        <p>フィルムコンデンサはオーディオ回路の様々な箇所で使われます：</p>
+        <ul>
+          <li><strong>段間結合（AC カップリング）</strong> — 前段の DC バイアスを後段に伝えず AC 信号のみ通過</li>
+          <li><strong>スピーカークロスオーバーネットワーク</strong> — 高域用ツイーターへの信号分離</li>
+          <li><strong>トーンコントロール・イコライザー</strong> — 周波数特性の調整回路</li>
+          <li><strong>電源デカップリング</strong> — アンプ電源の高周波ノイズ除去</li>
+          <li><strong>フィードバック回路の位相補正</strong> — 負帰還アンプの安定化</li>
+        </ul>
+
+        <h2 id="dielectric-absorption">誘電吸収（DA）と音質への影響</h2>
+        <p>
+          <strong>誘電吸収（Dielectric Absorption: DA）</strong>とは、
+          コンデンサに電荷を蓄えた後に瞬時に放電すると、
+          しばらくして再び小さな電圧が現れる現象です。
+          誘電体内の双極子が緩やかに元の配向に戻るために起こります。
+        </p>
+        <p>
+          オーディオ信号は時々刻々と変化するため、DA は信号の「記憶」として
+          わずかな波形歪みを生じさせます。フィルムコンデンサの誘電体別 DA 値：
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>DA（%）</th><th>音質への影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PTFE（テフロン）</td><td>0.01〜0.02</td><td>極めて透明・ニュートラル</td></tr>
+            <tr><td>PP（ポリプロピレン）</td><td>0.01〜0.05</td><td>透明感・自然な音場</td></tr>
+            <tr><td>PPS</td><td>0.05〜0.1</td><td>安定・解像度良好</td></tr>
+            <tr><td>PET（ポリエステル）</td><td>0.2〜0.5</td><td>温かみがあるが DA による歪あり</td></tr>
+            <tr><td>電解（アルミ電解）</td><td>10〜20</td><td>DA が大きく信号路には不向き</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="coupling-cap">段間結合コンデンサの選定</h2>
+        <p>
+          真空管アンプ・Class A トランジスタアンプの段間結合には
+          PP 誘電体の MKP（メタライズドポリプロピレン）または金属箔 PP（KP）が推奨されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>品種</th><th>容量範囲</th><th>電圧</th><th>音質傾向</th><th>価格</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MKT（PET）</td><td>0.01〜10 μF</td><td>63〜400 V</td><td>温かみ・コスパ優秀</td><td>低</td></tr>
+            <tr><td>MKP（PP）</td><td>0.001〜10 μF</td><td>63〜1000 V</td><td>透明・分解能高い</td><td>中</td></tr>
+            <tr><td>金属箔 PP（KP）</td><td>0.001〜1 μF</td><td>63〜630 V</td><td>最高解像度・ダイナミクス</td><td>高</td></tr>
+            <tr><td>PTFE</td><td>1 pF〜100 nF</td><td>50〜500 V</td><td>超低 DA・ニュートラル</td><td>非常に高</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">金属箔型 vs メタライズド型（オーディオの視点）</div>
+          <p>
+            金属箔型（Foil Type）は電極が厚く電流経路の抵抗が低いため、
+            瞬時大電流（クリック音や過渡信号）に対してより線形に応答します。
+            メタライズド型は自己回復性を持ち信頼性が高いですが、
+            電極の薄さがわずかな非線形性の原因になりえます。
+            ハイエンドオーディオのシグナルパスには金属箔型が好まれることがあります。
+          </p>
+        </div>
+
+        <h2 id="crossover">スピーカークロスオーバーネットワーク</h2>
+        <p>
+          クロスオーバーネットワークのコンデンサは音楽信号が直接通過するため、
+          品質が音質に直結します。要件：
+        </p>
+        <ul>
+          <li>容量精度 ±1〜2%（クロスオーバー周波数のばらつき最小化）</li>
+          <li>高い Q 値（低 ESR・低 tanδ）</li>
+          <li>大電流耐量（スピーカーへの大電力送電）</li>
+          <li>耐圧：アンプ最大出力電圧の 2 倍以上</li>
+        </ul>
+        <p>
+          クロスオーバー用途では <strong>MKP 巻回型（非極性・無誘導巻き）</strong>が定番で、
+          WIMA・Mundorf・Jantzen Audio などのブランドが知られています。
+        </p>
+
+        <h2 id="power-supply">電源デカップリング</h2>
+        <p>
+          アンプの電源部では大容量電解コンデンサに並列して
+          小容量フィルムコンデンサ（0.1〜1 μF の MKP または MKT）を追加することで、
+          電解コンデンサが応答しきれない高周波ノイズをバイパスします。
+          この「バイパスコンデンサ」の追加は多くのオーディオ愛好家が実践する
+          低コストで効果的な改善方法です。
+        </p>
+
+        <h2 id="representative-products">代表的なオーディオグレード品</h2>
+        <table>
+          <thead>
+            <tr><th>メーカー</th><th>シリーズ</th><th>誘電体</th><th>特長</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>WIMA（ドイツ）</td><td>MKP10 / MKP4</td><td>PP（メタライズド）</td><td>高信頼・オーディオ定番</td></tr>
+            <tr><td>Mundorf（ドイツ）</td><td>Supreme Silver/Gold</td><td>PP 箔型（銀・金電極）</td><td>ハイエンド向け最高品質</td></tr>
+            <tr><td>Jantzen Audio（デンマーク）</td><td>Z-Superior / Silver Z</td><td>PP 箔型</td><td>クロスオーバー専用設計</td></tr>
+            <tr><td>Vishay（米）</td><td>MKP1837 / KP1830</td><td>PP（箔型・メタライズド）</td><td>高精度・広容量範囲</td></tr>
+            <tr><td>Panasonic（日）</td><td>ECW-F（オーディオ用）</td><td>PP</td><td>国産・安定品質</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="wind_power.html" class="prev">← 風力発電</a>
+        <a href="lighting.html" class="next">照明 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの樹脂充填・封止工程を解説。エポキシ・ポリウレタン・シリコーン樹脂の選定、注型・ポッティング・フープコーティング各方式の特徴と品質管理。">
+  <title>樹脂充填・封止 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item active" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">樹脂充填・封止</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-8</div>
+        <h1>樹脂充填・封止<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Resin Filling &amp; Encapsulation</small></h1>
+        <p class="hero-desc">コンデンサ素子を外部環境から保護する封止工程。樹脂の種類・充填方式・硬化条件が耐湿性・耐熱性・機械強度・信頼性に大きく影響します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">封止</span><span class="tag">エポキシ</span><span class="tag">ポッティング</span>
+          <span class="tag">耐湿性</span><span class="tag">ケース充填</span><span class="tag">UL規格</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="purpose">封止の目的</h2>
+        <p>
+          メタリコン後の素子は機械的に脆く、湿気・汚染・機械的衝撃に対して無防備です。
+          樹脂充填・封止工程では以下を実現します：
+        </p>
+        <ul>
+          <li><strong>耐湿性</strong> — 水分浸入による蒸着膜酸化・誘電体劣化の防止</li>
+          <li><strong>機械的保護</strong> — 振動・衝撃によるメタリコン剥離・フィルム破損の防止</li>
+          <li><strong>沿面絶縁距離の確保</strong> — 高電圧品における安全規格（UL/IEC）適合</li>
+          <li><strong>放熱</strong> — 素子と外装間の熱伝導パス確保（特に高電力品）</li>
+        </ul>
+
+        <h2 id="resin-types">封止樹脂の種類と選択</h2>
+        <table>
+          <thead>
+            <tr><th>樹脂種</th><th>最高使用温度</th><th>特長</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>エポキシ樹脂</strong></td>
+              <td>125〜155°C</td>
+              <td>硬質・高接着性・低吸湿。硬化収縮あり</td>
+              <td>汎用品・AC/DC フィルタ用</td>
+            </tr>
+            <tr>
+              <td><strong>ポリウレタン樹脂</strong></td>
+              <td>85〜105°C</td>
+              <td>柔軟性高い・熱衝撃に強い。吸湿やや大</td>
+              <td>車載向け・振動環境</td>
+            </tr>
+            <tr>
+              <td><strong>シリコーン樹脂</strong></td>
+              <td>150〜200°C</td>
+              <td>耐熱最優秀・低弾性率。高価・接着性低め</td>
+              <td>高温車載・パワー用</td>
+            </tr>
+            <tr>
+              <td><strong>フェノール樹脂テープ</strong></td>
+              <td>130°C</td>
+              <td>巻回素子外装テープ。簡易・低コスト</td>
+              <td>小型リード品・民生用</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="methods">充填・封止方式</h2>
+
+        <h3>① ポッティング（注型）方式</h3>
+        <p>
+          素子をケースに収納し、液状樹脂を流し込んで真空脱泡後に硬化させます。
+          電力用・大型フィルムコンデンサに多く用いられ、
+          素子とケースの間に樹脂が隙間なく充填されます。
+        </p>
+        <div class="callout callout-info">
+          <div class="callout-title">真空注型の重要性</div>
+          <p>
+            常圧で注型するとガスボイド（空気泡）が樹脂内に残存し、
+            高電圧印加時に部分放電（PD）を誘発します。
+            真空チャンバー内での脱泡注型（真空度 ≤ 100 Pa）が信頼性確保の基本です。
+          </p>
+        </div>
+
+        <h3>② フープコーティング（テープ巻き）方式</h3>
+        <p>
+          小型の巻回素子に熱収縮フィルムまたはポリエステルテープを巻き付けて外装とします。
+          低コストで量産に適しますが、防湿性はポッティングより劣ります。
+        </p>
+
+        <h3>③ トランスファーモールド方式</h3>
+        <p>
+          プラスチックモールドで素子全体を成形封止します。
+          SMD チップ型フィルムコンデンサに採用され、高寸法精度・薄型化が可能です。
+        </p>
+
+        <h2 id="cure-profile">硬化プロファイル管理</h2>
+        <p>
+          樹脂の硬化は温度・時間で管理します。急加熱は熱応力でフィルムを損傷させ、
+          未硬化は耐湿性不足・ブリード（滲み出し）の原因となります。
+        </p>
+        <table>
+          <thead>
+            <tr><th>樹脂種</th><th>プレゲル</th><th>本硬化</th><th>ポストキュア</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>エポキシ（二液）</td><td>室温 1〜2 h</td><td>80°C × 4 h</td><td>120°C × 2 h</td></tr>
+            <tr><td>ポリウレタン（二液）</td><td>室温 0.5 h</td><td>60°C × 3 h</td><td>80°C × 1 h</td></tr>
+            <tr><td>シリコーン（加熱硬化）</td><td>—</td><td>150°C × 2 h</td><td>200°C × 1 h</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="uv-ul">難燃性と安全規格</h2>
+        <p>
+          X/Y 安全コンデンサ（AC ライン用）では充填樹脂・外装材に難燃性が求められます。
+          UL 94 V-0 または V-1 相当の材料を選定し、
+          外装ケースと合わせて安全規格（UL 60384-14、IEC 60384-14）の部品認定を取得します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>UL 94 規格</th><th>燃焼時間</th><th>ドリップ着火</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>V-0</td><td>≤ 10 s（各試料）</td><td>なし</td></tr>
+            <tr><td>V-1</td><td>≤ 30 s（各試料）</td><td>なし</td></tr>
+            <tr><td>V-2</td><td>≤ 30 s（各試料）</td><td>あり可</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="metallikon.html" class="prev">← メタリコン</a>
+        <a href="vacuum_drying.html" class="next">真空乾燥 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサ選定ガイド。用途別選定フロー・誘電体比較・定格電圧/容量/温度の選定手順・安全コンデンサの選び方をステップ形式で解説。">
+  <title>選定ガイド | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="../08_standards/overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="../08_standards/iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="../08_standards/safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item active" href="guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <span class="current">選定ガイド</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🔍 選定 09-1</div>
+        <h1>選定ガイド<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Selection Guide</small></h1>
+        <p class="hero-desc">フィルムコンデンサを正しく選ぶためのステップバイステップガイド。用途の特定から誘電体選択・定格電圧・容量・温度・認証まで、設計現場で実践できる選定フローを提供します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">選定フロー</span><span class="tag">誘電体比較</span><span class="tag">定格電圧</span>
+          <span class="tag">デレーティング</span><span class="tag">用途別</span><span class="tag">実践ガイド</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="selection-flow">選定の全体フロー</h2>
+        <p>フィルムコンデンサの選定は以下の 6 ステップで進めます：</p>
+
+        <!-- SVG: 選定フロー -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <defs><marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4a6fa5"/></marker></defs>
+            <!-- Step boxes -->
+            <rect x="180" y="15"  width="200" height="36" rx="6" fill="#0077cc" stroke="#0077cc"/>
+            <text x="280" y="38" text-anchor="middle" font-size="12" fill="white" font-weight="bold">① 用途・回路条件の確認</text>
+
+            <rect x="180" y="71"  width="200" height="36" rx="6" fill="#27ae60" stroke="#27ae60"/>
+            <text x="280" y="94" text-anchor="middle" font-size="12" fill="white" font-weight="bold">② 誘電体種別の選択</text>
+
+            <rect x="180" y="127" width="200" height="36" rx="6" fill="#e67e22" stroke="#e67e22"/>
+            <text x="280" y="150" text-anchor="middle" font-size="12" fill="white" font-weight="bold">③ 定格電圧の決定</text>
+
+            <rect x="180" y="183" width="200" height="36" rx="6" fill="#9b59b6" stroke="#9b59b6"/>
+            <text x="280" y="206" text-anchor="middle" font-size="12" fill="white" font-weight="bold">④ 容量・精度の決定</text>
+
+            <rect x="180" y="239" width="200" height="36" rx="6" fill="#e74c3c" stroke="#e74c3c"/>
+            <text x="280" y="262" text-anchor="middle" font-size="12" fill="white" font-weight="bold">⑤ 温度・認証の確認</text>
+
+            <rect x="180" y="295" width="200" height="36" rx="6" fill="#1a2744" stroke="#1a2744"/>
+            <text x="280" y="318" text-anchor="middle" font-size="12" fill="white" font-weight="bold">⑥ メーカー・調達確認</text>
+
+            <!-- 矢印 -->
+            <line x1="280" y1="51"  x2="280" y2="69"  stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="280" y1="107" x2="280" y2="125" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="280" y1="163" x2="280" y2="181" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="280" y1="219" x2="280" y2="237" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="280" y1="275" x2="280" y2="293" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arr2)"/>
+
+            <!-- 左注釈 -->
+            <text x="170" y="36"  text-anchor="end" font-size="10" fill="#555">回路電圧・リプル・周波数</text>
+            <text x="170" y="92"  text-anchor="end" font-size="10" fill="#555">MKP / MKT / PPS / PTFE</text>
+            <text x="170" y="148" text-anchor="end" font-size="10" fill="#555">使用電圧 × デレーティング</text>
+            <text x="170" y="204" text-anchor="end" font-size="10" fill="#555">回路要求 + 精度コード</text>
+            <text x="170" y="260" text-anchor="end" font-size="10" fill="#555">最高温度・X2/AEC</text>
+            <text x="170" y="316" text-anchor="end" font-size="10" fill="#555">在庫・セカンドソース</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">フィルムコンデンサ選定の 6 ステップフロー</figcaption>
+        </figure>
+
+        <h2 id="step1-application">Step 1：用途・回路条件の確認</h2>
+        <p>まず以下の回路パラメータを明確にします：</p>
+        <table>
+          <thead>
+            <tr><th>確認項目</th><th>内容</th><th>選定への影響</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>印加電圧（DC / AC）</td><td>最大電圧・ピーク電圧・リプル振幅</td><td>定格電圧・デレーティングの基準</td></tr>
+            <tr><td>動作周波数</td><td>基本周波数〜高調波まで</td><td>ESR・ESL・tanδ が周波数依存</td></tr>
+            <tr><td>リプル電流</td><td>実効値（A_rms）</td><td>ESR × I²_rms = 発熱 → 温度上昇計算</td></tr>
+            <tr><td>動作温度範囲</td><td>周囲温度 + 自己発熱</td><td>最高使用温度・デレーティング</td></tr>
+            <tr><td>設計寿命</td><td>目標動作時間（h）</td><td>電圧・温度デレーティングで寿命推算</td></tr>
+            <tr><td>設置スペース</td><td>基板面積・高さ制限</td><td>ケースサイズ・SMD/リード選択</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="step2-dielectric">Step 2：誘電体種別の選択</h2>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>選ぶべき状況</th><th>避けるべき状況</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PP（MKP）</strong></td><td>高精度・低損失・高周波・スナバ・DC リンク・オーディオ</td><td>コスト最優先・大容量（低εᵣ）</td></tr>
+            <tr><td><strong>PET（MKT）</strong></td><td>汎用結合・デカップリング・低コスト量産</td><td>高精度・高周波・高温</td></tr>
+            <tr><td><strong>PPS</strong></td><td>SMD・高温（150°C）・DC バイアス安定・車載</td><td>大容量・低コスト</td></tr>
+            <tr><td><strong>PTFE</strong></td><td>超低 DA・200°C・航空宇宙・医療・RF</td><td>コスト敏感・大容量</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="step3-voltage">Step 3：定格電圧の決定</h2>
+        <p>
+          定格電圧は回路に印加される最大電圧にデレーティング係数を適用して決定します。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">定格電圧の選定式</div>
+          <div class="formula-content">V_rated ≥ V_max_circuit / Derating_factor</div>
+          <div class="formula-note">
+            一般的なデレーティング係数：<br>
+            • 民生機器：0.80（最大電圧の 80% 以下で使用）<br>
+            • 産業機器：0.70（最大電圧の 70% 以下）<br>
+            • 車載（AEC-Q200）：0.70〜0.80<br>
+            • 高信頼・長寿命：0.50〜0.60（寿命を大幅延長）<br><br>
+            例：DC 400 V バスに使用 → V_rated ≥ 400 / 0.80 = 500 V → <strong>DC 500 V 品を選択</strong>
+          </div>
+        </div>
+
+        <h2 id="step4-capacitance">Step 4：容量・精度の決定</h2>
+        <p>
+          必要容量は回路機能（フィルタ周波数・エネルギー量・リプル吸収）から計算します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>容量計算式</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RC フィルタのカットオフ</td><td>C = 1 / (2π × f_c × R)</td></tr>
+            <tr><td>エネルギー蓄積</td><td>C = 2E / V²（E = 蓄積エネルギー J）</td></tr>
+            <tr><td>リプル吸収</td><td>C ≥ I_ripple / (2π × f × ΔV_allow)</td></tr>
+            <tr><td>LC 共振</td><td>C = 1 / (4π² × f₀² × L)</td></tr>
+          </tbody>
+        </table>
+        <p>容量精度（トレランス）の目安：</p>
+        <ul>
+          <li><strong>±20%（M）</strong>：バイパス・デカップリング（精度不要）</li>
+          <li><strong>±10%（K）</strong>：一般フィルタ・EMI フィルタ</li>
+          <li><strong>±5%（J）</strong>：クロスオーバーネットワーク・RC フィルタ</li>
+          <li><strong>±1〜2%（F/G）</strong>：精密フィルタ・計測・オーディオ高品位</li>
+        </ul>
+
+        <h2 id="step5-temperature">Step 5：温度・認証の確認</h2>
+        <table>
+          <thead>
+            <tr><th>確認項目</th><th>チェック方法</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>最高使用温度</td><td>T_hotspot = T_ambient + ΔT_self（ESR × I²_rms による温度上昇）<br>選定品の T_max ≥ T_hotspot を確認</td></tr>
+            <tr><td>安全認証</td><td>X2/Y2 用途 → VDE/UL/PSE 認証マークを確認</td></tr>
+            <tr><td>車載認定</td><td>AEC-Q200 Qualified 表示を確認</td></tr>
+            <tr><td>RoHS/REACH</td><td>データシートの「Compliance」欄で確認</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="step6-procurement">Step 6：メーカー・調達確認</h2>
+        <ul>
+          <li>DigiKey・Mouser・Farnell での在庫数・リードタイムを確認</li>
+          <li>セカンドソース（代替品）を事前に特定・登録しておく</li>
+          <li>量産必要数量に対し、メーカーの最低発注量（MOQ）が適切か確認</li>
+          <li>長期供給保証（製造終了通知期間）をメーカーに確認</li>
+        </ul>
+
+        <h2 id="quick-reference">用途別クイックリファレンス</h2>
+        <table>
+          <thead>
+            <tr><th>用途</th><th>誘電体</th><th>定格電圧目安</th><th>容量目安</th><th>精度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AC EMI X2 フィルタ</td><td>PP（MKP）</td><td>AC 275/305 V</td><td>0.1〜0.47 μF</td><td>±10〜20%</td></tr>
+            <tr><td>スイッチング電源スナバ</td><td>PP（MKP）</td><td>DC 600〜1200 V</td><td>1〜100 nF</td><td>±10〜20%</td></tr>
+            <tr><td>DC バスリンク（産業）</td><td>PP（MKP）含浸</td><td>DC 800〜1200 V</td><td>数百 μF〜mF</td><td>±10〜20%</td></tr>
+            <tr><td>EV DC バスリンク</td><td>PP（MKP）</td><td>DC 500〜1000 V</td><td>100〜900 μF</td><td>±10〜20%</td></tr>
+            <tr><td>オーディオ結合</td><td>PP（MKP/KP）</td><td>DC 100〜630 V</td><td>0.1〜10 μF</td><td>±5〜10%</td></tr>
+            <tr><td>汎用結合・タイミング</td><td>PET（MKT）</td><td>DC 63〜400 V</td><td>1 nF〜10 μF</td><td>±10〜20%</td></tr>
+            <tr><td>SMD 高温・車載</td><td>PPS</td><td>DC 50〜630 V</td><td>100 pF〜2.2 μF</td><td>±1〜5%</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="../08_standards/automotive.html" class="prev">← 車載規格</a>
+        <a href="derating.html" class="next">デレーティング →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

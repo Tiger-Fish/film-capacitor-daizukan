@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの回路特性を概説。等価回路モデル・周波数特性・各種回路用途（EMIフィルタ・スナバ・結合・力率改善）への適用を俯瞰するガイドページ。">
+  <title>回路特性 概要 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="../04_types/overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item active" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#05_circuits">回路特性</a><span class="sep">/</span>
+        <span class="current">回路特性概要</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-1</div>
+        <h1>フィルムコンデンサの回路特性<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Circuit Characteristics Overview</small></h1>
+        <p class="hero-desc">フィルムコンデンサを回路で使いこなすための基礎知識。等価回路モデルから始まり、EMI フィルタ・スナバ・結合・力率改善まで、各回路用途で何が重要かを体系的に解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">等価回路</span><span class="tag">ESR</span><span class="tag">ESL</span>
+          <span class="tag">SRF</span><span class="tag">インピーダンス</span><span class="tag">周波数特性</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="model">コンデンサの実用等価回路</h2>
+        <p>
+          理想コンデンサは容量 C のみで表せますが、実際のコンデンサには
+          <strong>ESR（等価直列抵抗）</strong>と<strong>ESL（等価直列インダクタンス）</strong>が存在し、
+          周波数特性・損失・共振特性に大きく影響します。
+        </p>
+
+        <!-- SVG: 等価回路 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="520" height="130" viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <!-- 端子 -->
+            <line x1="30" y1="65" x2="80" y2="65" stroke="#333" stroke-width="2"/>
+            <!-- ESR -->
+            <rect x="80" y="50" width="80" height="30" rx="4" fill="#fde8cc" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="120" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">ESR</text>
+            <!-- ESL コイル -->
+            <line x1="160" y1="65" x2="185" y2="65" stroke="#333" stroke-width="2"/>
+            <path d="M185,65 q8,-18 16,0 q8,-18 16,0 q8,-18 16,0" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <line x1="233" y1="65" x2="258" y2="65" stroke="#333" stroke-width="2"/>
+            <text x="209" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#9b59b6">ESL</text>
+            <!-- C（コンデンサ） -->
+            <line x1="258" y1="65" x2="308" y2="65" stroke="#333" stroke-width="2"/>
+            <line x1="308" y1="45" x2="308" y2="85" stroke="#4a6fa5" stroke-width="3"/>
+            <line x1="318" y1="45" x2="318" y2="85" stroke="#4a6fa5" stroke-width="3"/>
+            <line x1="318" y1="65" x2="380" y2="65" stroke="#333" stroke-width="2"/>
+            <text x="313" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6fa5">C</text>
+            <!-- IR（絶縁抵抗） -->
+            <line x1="340" y1="45" x2="340" y2="20" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="286" y1="45" x2="286" y2="20" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+            <rect x="286" y="8" width="54" height="18" rx="3" fill="#d5f5e3" stroke="#27ae60" stroke-width="1"/>
+            <text x="313" y="21" text-anchor="middle" font-size="10" fill="#27ae60">IR</text>
+            <!-- 右端子 -->
+            <line x1="380" y1="65" x2="490" y2="65" stroke="#333" stroke-width="2"/>
+            <!-- 端子ラベル -->
+            <circle cx="30" cy="65" r="5" fill="#333"/>
+            <circle cx="490" cy="65" r="5" fill="#333"/>
+            <text x="30" y="90" text-anchor="middle" font-size="11" fill="#555">+</text>
+            <text x="490" y="90" text-anchor="middle" font-size="11" fill="#555">−</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">コンデンサの実用等価回路（直列 ESR・ESL ＋ 並列 IR）</figcaption>
+        </figure>
+
+        <h2 id="impedance">インピーダンス周波数特性</h2>
+        <p>
+          等価回路全体のインピーダンス Z は次式で表されます：
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">コンデンサのインピーダンス</div>
+          <div class="formula-content">Z(f) = ESR + j(2πf·ESL − 1/(2πf·C))</div>
+          <div class="formula-note">
+            低周波域：容量性（1/ωC が支配）<br>
+            自己共振周波数 SRF = 1/(2π√(ESL·C)) でインピーダンス最小（= ESR のみ）<br>
+            高周波域：誘導性（ωESL が支配）
+          </div>
+        </div>
+
+        <h2 id="srf">自己共振周波数（SRF）と使用周波数</h2>
+        <p>
+          コンデンサが「コンデンサとして機能する」のは SRF 以下の周波数帯に限られます。
+          SRF を超えると素子はインダクタとして振る舞い、旁路効果が得られなくなります。
+        </p>
+        <table>
+          <thead>
+            <tr><th>コンデンサ種別</th><th>ESL の目安</th><th>SRF（C=100nF）</th><th>実用最高周波数</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>巻回型リード品</td><td>20〜50 nH</td><td>2〜4 MHz</td><td>〜1 MHz</td></tr>
+            <tr><td>積層 SMD（1206）</td><td>2〜5 nH</td><td>7〜11 MHz</td><td>〜5 MHz</td></tr>
+            <tr><td>積層 SMD（0402）</td><td>0.3〜1 nH</td><td>28〜58 MHz</td><td>〜20 MHz</td></tr>
+            <tr><td>RF 専用品</td><td>&lt;0.5 nH</td><td>&gt;70 MHz</td><td>〜GHz 帯</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="applications-map">回路用途マップ</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:24px 0;">
+          <a href="equivalent_circuit.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">🔌</div>
+              <div style="font-weight:700;margin-bottom:6px;">等価回路</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">ESR/ESL/IR の詳細モデル。周波数依存性・測定方法も解説。</div>
+            </div>
+          </a>
+          <a href="filter.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">📡</div>
+              <div style="font-weight:700;margin-bottom:6px;">EMI フィルタ</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">差動・コモンモードノイズ抑制。X2/Y2 コンデンサの使い方。</div>
+            </div>
+          </a>
+          <a href="resonance.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">〰️</div>
+              <div style="font-weight:700;margin-bottom:6px;">共振特性</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">直列・並列共振。Q 値・帯域幅の計算と実設計への応用。</div>
+            </div>
+          </a>
+          <a href="snubber.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">⚡</div>
+              <div style="font-weight:700;margin-bottom:6px;">スナバ回路</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">スイッチングサージ吸収。RC/RCD スナバの設計式と部品選定。</div>
+            </div>
+          </a>
+          <a href="coupling.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">🔗</div>
+              <div style="font-weight:700;margin-bottom:6px;">結合・バイパス</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">信号結合・DC カット・電源デカップリング。容量値の選定根拠。</div>
+            </div>
+          </a>
+          <a href="power_factor.html" style="text-decoration:none;">
+            <div class="card" style="padding:20px;cursor:pointer;">
+              <div style="font-size:1.4em;margin-bottom:8px;">📊</div>
+              <div style="font-weight:700;margin-bottom:6px;">力率改善</div>
+              <div style="font-size:0.88em;color:var(--color-text-secondary);">進相コンデンサ・無効電力補償。容量計算と投資回収。</div>
+            </div>
+          </a>
+        </div>
+
+        <h2 id="key-parameters">設計で押さえる主要パラメータ</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>記号</th><th>影響する特性</th><th>フィルムコンデンサの典型値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>静電容量</td><td>C</td><td>エネルギー蓄積・フィルタ周波数</td><td>1 pF〜数 mF</td></tr>
+            <tr><td>等価直列抵抗</td><td>ESR</td><td>損失・発熱・Q 値</td><td>0.5 mΩ〜数 Ω</td></tr>
+            <tr><td>等価直列インダクタンス</td><td>ESL</td><td>SRF・高周波インピーダンス</td><td>0.1 nH〜100 nH</td></tr>
+            <tr><td>絶縁抵抗</td><td>IR</td><td>DC 漏れ電流・低周波特性</td><td>10,000〜100,000 MΩ</td></tr>
+            <tr><td>誘電正接</td><td>tanδ</td><td>AC 損失・温度上昇</td><td>0.0001〜0.01</td></tr>
+            <tr><td>定格電圧</td><td>V<sub>R</sub></td><td>絶縁信頼性・寿命</td><td>10 V〜数 kV</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="../04_types/special_type.html" class="prev">← 特殊型</a>
+        <a href="equivalent_circuit.html" class="next">等価回路 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

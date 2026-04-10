@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="安全規格型フィルムコンデンサ（X/Yコンデンサ）を詳解。X1/X2クラスとY1/Y2クラスの違い、IEC 60384-14規格要件、EMIフィルタ設計での使い方。">
+  <title>安全規格型フィルムコンデンサ（X/Y） | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item active" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">安全規格型（X/Y）</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-6</div>
+        <h1>安全規格型コンデンサ（X/Y）<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Safety Capacitors — X / Y Class</small></h1>
+        <p class="hero-desc">AC 電源ラインに直結される安全コンデンサ。短絡破壊時でも感電・火災を起こさない「フェイルセーフ設計」が義務付けられ、IEC/UL/PSE 等の安全認証が必須です。X クラスと Y クラスの違いを徹底解説。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">X2コンデンサ</span><span class="tag">Y2コンデンサ</span><span class="tag">IEC 60384-14</span>
+          <span class="tag">EMIフィルタ</span><span class="tag">差動モード</span><span class="tag">コモンモード</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="why-safety">なぜ安全規格が必要か</h2>
+        <p>
+          AC 電源ライン（100〜240 V AC）に接続されるコンデンサが短絡破壊した場合、
+          通常の部品では発火・感電のリスクがあります。
+          <strong>安全規格型（セーフティコンデンサ）</strong>は、破壊時に開放モードで故障する
+          「フェイルセーフ」設計が求められ、各国の安全規格（IEC、UL、CQC 等）の認証が
+          法的に必要な機器カテゴリ（家電・医療機器・産業機器）に使用されます。
+        </p>
+
+        <h2 id="x-class">X クラス：ライン間コンデンサ</h2>
+        <p>
+          X クラスコンデンサは AC 電源の <strong>Line（L）— Neutral（N）間</strong>（差動モードノイズ抑制）に接続されます。
+          短絡破壊した場合に火花・発火が起きないことが要件です（開放破壊モード）。
+        </p>
+
+        <!-- SVG: X/Y 接続位置 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="580" height="200" viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="290" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">AC 電源フィルタにおける X/Y コンデンサの接続位置</text>
+            <!-- L ライン -->
+            <line x1="30" y1="70" x2="550" y2="70" stroke="#c0392b" stroke-width="2.5"/>
+            <text x="15" y="75" font-size="12" fill="#c0392b" font-weight="bold">L</text>
+            <!-- N ライン -->
+            <line x1="30" y1="140" x2="550" y2="140" stroke="#4a6fa5" stroke-width="2.5"/>
+            <text x="15" y="145" font-size="12" fill="#4a6fa5" font-weight="bold">N</text>
+            <!-- FG（アース） -->
+            <line x1="30" y1="175" x2="550" y2="175" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="8" y="180" font-size="12" fill="#27ae60" font-weight="bold">FG</text>
+            <!-- Xコンデンサ(L-N間) -->
+            <line x1="200" y1="70" x2="200" y2="108" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="200" y1="108" x2="185" y2="108" stroke="#333" stroke-width="2"/>
+            <line x1="200" y1="108" x2="215" y2="108" stroke="#333" stroke-width="2"/>
+            <line x1="200" y1="114" x2="185" y2="114" stroke="#333" stroke-width="2"/>
+            <line x1="200" y1="114" x2="215" y2="114" stroke="#333" stroke-width="2"/>
+            <line x1="200" y1="114" x2="200" y2="140" stroke="#4a6fa5" stroke-width="1.5"/>
+            <rect x="170" y="90" width="60" height="30" rx="4" fill="#fde8cc" stroke="#e67e22" stroke-width="1.5" opacity="0.8"/>
+            <text x="200" y="110" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">X2</text>
+            <!-- Yコンデンサ(L-FG間) -->
+            <line x1="350" y1="70" x2="350" y2="143" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="350" y1="143" x2="335" y2="143" stroke="#333" stroke-width="2"/>
+            <line x1="350" y1="143" x2="365" y2="143" stroke="#333" stroke-width="2"/>
+            <line x1="350" y1="149" x2="335" y2="149" stroke="#333" stroke-width="2"/>
+            <line x1="350" y1="149" x2="365" y2="149" stroke="#333" stroke-width="2"/>
+            <line x1="350" y1="149" x2="350" y2="175" stroke="#27ae60" stroke-width="1.5"/>
+            <rect x="320" y="125" width="60" height="26" rx="4" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" opacity="0.8"/>
+            <text x="350" y="143" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Y2</text>
+            <!-- Yコンデンサ(N-FG間) -->
+            <line x1="430" y1="140" x2="430" y2="153" stroke="#4a6fa5" stroke-width="1.5"/>
+            <line x1="430" y1="153" x2="415" y2="153" stroke="#333" stroke-width="2"/>
+            <line x1="430" y1="153" x2="445" y2="153" stroke="#333" stroke-width="2"/>
+            <line x1="430" y1="159" x2="415" y2="159" stroke="#333" stroke-width="2"/>
+            <line x1="430" y1="159" x2="445" y2="159" stroke="#333" stroke-width="2"/>
+            <line x1="430" y1="159" x2="430" y2="175" stroke="#27ae60" stroke-width="1.5"/>
+            <rect x="400" y="140" width="60" height="26" rx="4" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5" opacity="0.8"/>
+            <text x="430" y="158" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Y2</text>
+            <!-- ラベル -->
+            <text x="200" y="188" text-anchor="middle" font-size="10" fill="#e67e22">差動モード</text>
+            <text x="390" y="188" text-anchor="middle" font-size="10" fill="#27ae60">コモンモード（2個対称）</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">AC 電源フィルタにおける X2（L-N 間）と Y2（ライン-FG 間）の配置</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>クラス</th><th>最大ピーク電圧</th><th>定格 AC 電圧</th><th>破壊モード要件</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>X1</strong></td><td>≤ 4 kV</td><td>≤ 440 V</td><td>開放（発火不可）</td><td>三相動力・重工業</td></tr>
+            <tr><td><strong>X2</strong></td><td>≤ 2.5 kV</td><td>≤ 305 V</td><td>開放（発火不可）</td><td>家電・OA 機器（最普及）</td></tr>
+            <tr><td><strong>X3</strong></td><td>≤ 1.2 kV</td><td>≤ 250 V</td><td>開放</td><td>低電圧補助回路</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="y-class">Y クラス：ライン−アース間コンデンサ</h2>
+        <p>
+          Y クラスコンデンサは <strong>ライン（L/N）— アース（FG）間</strong>（コモンモードノイズ抑制）に接続されます。
+          短絡破壊した場合に感電事故につながるため、<strong>開放モード故障</strong>のみならず
+          漏れ電流の制限も厳格です（IEC 60335-1 の感電保護要件）。
+        </p>
+        <table>
+          <thead>
+            <tr><th>クラス</th><th>最大ピーク電圧</th><th>最大漏れ電流</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Y1</strong></td><td>≤ 8 kV</td><td>—</td><td>二重絶縁機器（クラス II）</td></tr>
+            <tr><td><strong>Y2</strong></td><td>≤ 5 kV</td><td>≤ 0.25 mA（医療）/ 3.5 mA（家電）</td><td>一般家電・OA（最普及）</td></tr>
+            <tr><td><strong>Y3</strong></td><td>≤ 5 kV</td><td>—</td><td>接地なし回路</td></tr>
+            <tr><td><strong>Y4</strong></td><td>≤ 2.5 kV</td><td>—</td><td>低圧補助回路</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="regulations">安全認証と規制</h2>
+        <table>
+          <thead>
+            <tr><th>規格</th><th>機関</th><th>対象市場</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IEC 60384-14</td><td>IEC</td><td>国際標準（欧州・アジア）</td></tr>
+            <tr><td>UL 60384-14 / UL 1414</td><td>UL（Underwriters Laboratories）</td><td>北米</td></tr>
+            <tr><td>PSE（電安法）</td><td>経済産業省（日本）</td><td>日本</td></tr>
+            <tr><td>CCC（CQC）</td><td>中国国家認証</td><td>中国</td></tr>
+            <tr><td>ENEC</td><td>欧州電気試験機関連合</td><td>欧州（CE マーク支援）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="selection">X/Y コンデンサ選定のポイント</h2>
+        <ul>
+          <li><strong>クラスの確認</strong> — 接続位置（L-N 間 → X2、L-FG 間 → Y2）で決定</li>
+          <li><strong>定格電圧</strong> — 実回路の最大 AC 電圧より十分高い定格を選択（通常 275 V AC or 305 V AC）</li>
+          <li><strong>容量値</strong> — 差動モード用 X2: 0.1〜0.47 μF、コモンモード用 Y2: 1〜10 nF が一般的</li>
+          <li><strong>認証マーク</strong> — 対象市場の認証ロゴ（VDE・UL・PSE 等）が印字されていること</li>
+          <li><strong>誘電体材質</strong> — X2 は MKP（低 tanδ）または MKT、Y2 は MKP（低漏れ電流）が主流</li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">安全コンデンサの代替は不可</div>
+          <p>
+            安全規格が必要な回路位置に汎用フィルムコンデンサや MLCC を代替使用することは
+            法令違反になる場合があります。必ず当該市場向けの安全認証品を使用してください。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="power_type.html" class="prev">← 電力用</a>
+        <a href="special_type.html" class="next">特殊型 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

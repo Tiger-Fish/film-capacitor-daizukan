@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IEC 60384規格の詳細解説。フィルムコンデンサの国際規格体系・各パートの試験方法・品質グレード・容量表示コード・温度係数記号の読み方を詳述。">
+  <title>IEC 60384 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item active" href="iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item" href="safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">規格概要</a><span class="sep">/</span>
+        <span class="current">IEC 60384</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📋 規格 08-2</div>
+        <h1>IEC 60384<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Fixed Capacitors for Use in Electronic Equipment</small></h1>
+        <p class="hero-desc">電子機器用固定コンデンサの国際規格 IEC 60384 シリーズ。通則・各誘電体別規格・品質評価レベルの体系、容量値コード・精度コード・温度係数記号の読み方を詳解します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">IEC 60384-1</span><span class="tag">品質グレード</span><span class="tag">容量コード</span>
+          <span class="tag">精度コード</span><span class="tag">温度係数</span><span class="tag">試験方法</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="structure">IEC 60384 の構成</h2>
+        <p>
+          IEC 60384 は「通則（Part 1）」と各誘電体・用途別の「個別規格（Part 2 以降）」
+          で構成される規格ファミリーです。
+        </p>
+        <table>
+          <thead>
+            <tr><th>パート</th><th>タイトル</th><th>フィルムコンデンサとの関連</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Part 1</td><td>通則（General and Guide）</td><td>試験方法・表示規則・品質グレードの基本を規定</td></tr>
+            <tr><td>Part 11</td><td>PET メタライズドフィルム（MKT）</td><td>tanδ・温度係数・耐電圧・寿命試験条件</td></tr>
+            <tr><td>Part 13</td><td>PP メタライズドフィルム（MKP）</td><td>低 tanδ・温度安定性・自己回復</td></tr>
+            <tr><td>Part 14</td><td>安全コンデンサ（X/Y クラス）</td><td>X1/X2/Y1/Y2 の定義と安全試験</td></tr>
+            <tr><td>Part 16</td><td>固定コンデンサ（通信機器用）</td><td>品質グレード E・U の高信頼品規定</td></tr>
+            <tr><td>Part 17</td><td>AC 電源用 PP 含浸フィルム</td><td>電力用・含浸型の特別試験</td></tr>
+            <tr><td>Part 21</td><td>固定アルミ電解（参考）</td><td>フィルムとの比較参照用</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="quality-grades">品質評価レベル（EIA / IEC）</h2>
+        <p>
+          IEC 60384 では品質評価レベルを「EIA 品質レベル」と「IEC 品質グレード」で定義しています。
+        </p>
+        <table>
+          <thead>
+            <tr><th>IEC 品質グレード</th><th>EIA 品質レベル</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>—</td><td>D（Design）</td><td>設計承認レベル。最小の品質評価</td></tr>
+            <tr><td>—</td><td>Q（Qualification）</td><td>認定試験通過。一般産業向け標準</td></tr>
+            <tr><td>E</td><td>—</td><td>拡張品質グレード。通信・計測向け</td></tr>
+            <tr><td>U</td><td>—</td><td>最高品質グレード。航空・宇宙・防衛</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="capacitance-code">容量値コード（EIA コード）</h2>
+        <p>
+          コンデンサの容量はデータシートおよび部品本体に
+          3 桁の数字コードで表示されることがあります（単位：pF）。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">3 桁容量コードの読み方</div>
+          <div class="formula-content">上 2 桁 × 10^(3 桁目) pF</div>
+          <div class="formula-note">
+            例：104 → 10 × 10⁴ = 100,000 pF = 0.1 μF<br>
+            例：473 → 47 × 10³ = 47,000 pF = 47 nF<br>
+            例：222 → 22 × 10² = 2,200 pF = 2.2 nF
+          </div>
+        </div>
+
+        <h2 id="tolerance-code">容量精度コード</h2>
+        <table>
+          <thead>
+            <tr><th>コード文字</th><th>精度</th><th>主な用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>B</td><td>±0.1 pF（小容量）/ ±0.1%（大容量）</td><td>超高精度計測・RF</td></tr>
+            <tr><td>C</td><td>±0.25 pF / ±0.25%</td><td>高精度フィルタ</td></tr>
+            <tr><td>D</td><td>±0.5 pF / ±0.5%</td><td>精密回路</td></tr>
+            <tr><td>F</td><td>±1%</td><td>高精度・計測・オーディオ選別品</td></tr>
+            <tr><td>G</td><td>±2%</td><td>精密フィルタ</td></tr>
+            <tr><td>J</td><td>±5%</td><td>汎用・フィルタ・標準品</td></tr>
+            <tr><td>K</td><td>±10%</td><td>汎用・デカップリング</td></tr>
+            <tr><td>M</td><td>±20%</td><td>汎用・バイパス・最低コスト</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="temperature-coefficient">温度係数コード（EIA）</h2>
+        <p>
+          セラミックコンデンサほど複雑ではありませんが、
+          フィルムコンデンサのデータシートにも温度係数が記載されます。
+          PP（MKP）は約 −200 ppm/°C（容量が温度上昇で微減）、
+          PET（MKT）は約 +400〜+600 ppm/°C（温度上昇で容量増）です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>温度係数（ppm/°C）</th><th>温度範囲内の容量変化</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PP（MKP）</td><td>−200（標準）</td><td>−40〜+85°C で ±2.5% 以内</td></tr>
+            <tr><td>PET（MKT）</td><td>+400〜+600</td><td>−40〜+85°C で −5〜+10%</td></tr>
+            <tr><td>PPS</td><td>±100</td><td>−55〜+150°C で ±5% 以内</td></tr>
+            <tr><td>PTFE</td><td>−50〜−200</td><td>広温度域で極めて安定</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="marking">部品表示規則（IEC 60384-1）</h2>
+        <p>IEC 60384-1 では部品本体またはリール包装に以下の表示を求めています：</p>
+        <ul>
+          <li><strong>メーカー名またはロゴ</strong></li>
+          <li><strong>型番（製品識別コード）</strong></li>
+          <li><strong>容量値</strong>（数値 + 単位、または 3 桁コード）</li>
+          <li><strong>容量精度コード</strong>（J/K/M 等）</li>
+          <li><strong>定格電圧</strong>（DC または AC、V 単位）</li>
+          <li><strong>製造ロット番号</strong>（トレーサビリティ用）</li>
+          <li><strong>RoHS 対応マーク</strong>（該当品）</li>
+        </ul>
+
+        <h2 id="test-conditions">主要試験条件（IEC 60384-11/13）</h2>
+        <table>
+          <thead>
+            <tr><th>試験項目</th><th>MKT（Part 11）</th><th>MKP（Part 13）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>耐電圧（Hi-Pot）</td><td>定格 DC × 1.5〜2.5 倍 / 2〜60 s</td><td>定格 DC × 1.5〜2.5 倍 / 2〜60 s</td></tr>
+            <tr><td>tanδ 上限</td><td>≤ 0.010（1 kHz、+20°C）</td><td>≤ 0.001（1 kHz、+20°C）</td></tr>
+            <tr><td>絶縁抵抗</td><td>≥ 15,000 MΩ または ≥ 750 MΩ·μF</td><td>≥ 100,000 MΩ または ≥ 4,000 MΩ·μF</td></tr>
+            <tr><td>高温負荷（寿命）</td><td>最高温度 × V_R × 1000 h</td><td>最高温度 × V_R × 1000 h</td></tr>
+            <tr><td>湿中負荷</td><td>40°C / 93% RH × 56 日</td><td>40°C / 93% RH × 56 日</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">IEC 規格の入手方法</div>
+          <p>
+            IEC 規格は IEC のウェブサイト（webstore.iec.ch）から有償購入できます。
+            日本ではJIS（日本工業規格）として一部が翻訳・採用されており、
+            JIS C 5101-11（MKT に対応）などとして日本規格協会から入手可能です。
+            データシートの引用は「準拠（Compliant with）IEC 60384-xx」と記載されます。
+          </p>
+        </div>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="overview.html" class="prev">← 規格概要</a>
+        <a href="safety.html" class="next">安全規格 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

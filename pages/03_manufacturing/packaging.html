@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの梱包・出荷工程を解説。テーピング・リール梱包・バルク梱包・防湿包装の規格、輸送環境条件、トレーサビリティラベルの要件を詳述。">
+  <title>梱包・出荷 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <a class="sidebar-item" href="deposition_pattern.html"><span class="item-num">03-3</span>蒸着パターン</a>
+      <a class="sidebar-item" href="slitting.html"><span class="item-num">03-4</span>スリット工程</a>
+      <a class="sidebar-item" href="winding.html"><span class="item-num">03-5</span>巻取り工程</a>
+      <a class="sidebar-item" href="stacking.html"><span class="item-num">03-6</span>積層工程</a>
+      <a class="sidebar-item" href="metallikon.html"><span class="item-num">03-7</span>メタリコン</a>
+      <a class="sidebar-item" href="resin_filling.html"><span class="item-num">03-8</span>樹脂充填・封止</a>
+      <a class="sidebar-item" href="vacuum_drying.html"><span class="item-num">03-9</span>真空乾燥</a>
+      <a class="sidebar-item" href="impregnation.html"><span class="item-num">03-10</span>含浸処理</a>
+      <a class="sidebar-item" href="inspection.html"><span class="item-num">03-11</span>検査工程</a>
+      <a class="sidebar-item active" href="packaging.html"><span class="item-num">03-12</span>梱包・出荷</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="../../index.html#03_manufacturing">製造工程</a><span class="sep">/</span>
+        <span class="current">梱包・出荷</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">🏭 製造工程 03-12</div>
+        <h1>梱包・出荷<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Packaging &amp; Shipping</small></h1>
+        <p class="hero-desc">製造工程の最終段階。テーピング・リール・バルク各梱包形態の規格、防湿・静電対策、ラベル情報管理から輸送環境条件まで、出荷品質を守るすべての要素を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">テーピング</span><span class="tag">リール</span><span class="tag">EIA-481</span>
+          <span class="tag">防湿梱包</span><span class="tag">MSL</span><span class="tag">ラベル</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="package-types">梱包形態の種類</h2>
+        <p>
+          フィルムコンデンサの梱包形態は製品形状・数量・実装方法によって選択されます。
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>梱包形態</th><th>対象製品</th><th>特長</th><th>標準規格</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>テーピング/リール</strong></td>
+              <td>SMD チップ型・小型リード品</td>
+              <td>自動実装機対応。高密度梱包</td>
+              <td>EIA-481 / IEC 60286-3</td>
+            </tr>
+            <tr>
+              <td><strong>バルク（バラ）</strong></td>
+              <td>リード付き汎用品</td>
+              <td>低コスト・手挿実装向け</td>
+              <td>メーカー仕様</td>
+            </tr>
+            <tr>
+              <td><strong>トレイ（マガジン）</strong></td>
+              <td>大型・ケース型</td>
+              <td>重量品の整列・保護</td>
+              <td>JEDEC MO-058 等</td>
+            </tr>
+            <tr>
+              <td><strong>個別箱・ポリ袋</strong></td>
+              <td>電力用・大型単品</td>
+              <td>個別保護・高価品向け</td>
+              <td>メーカー仕様</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="taping">テーピング・リール梱包の規格</h2>
+        <p>
+          SMD フィルムコンデンサのテーピングは <strong>EIA-481</strong>（JEDEC）規格に準拠します。
+          テープ幅（8/12/16/24/32/44/56 mm）・キャビティピッチ・スプロケット穴寸法が規定されており、
+          世界標準の自動実装機（マウンター）との互換性を保証します。
+        </p>
+
+        <!-- SVG: テーピングリール断面 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="620" height="200" viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="310" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">EIA-481 テーピング構造</text>
+            <!-- カバーテープ -->
+            <rect x="40" y="50" width="540" height="12" fill="#f39c12" opacity="0.5" stroke="#f39c12" stroke-width="1"/>
+            <text x="310" y="43" text-anchor="middle" font-size="10" fill="#f39c12">カバーテープ（Cover Tape）</text>
+            <!-- キャリアテープ -->
+            <rect x="40" y="62" width="540" height="60" fill="#dce8f5" stroke="#4a6fa5" stroke-width="1.5"/>
+            <text x="310" y="145" text-anchor="middle" font-size="10" fill="#4a6fa5">キャリアテープ（Carrier Tape）</text>
+            <!-- キャビティ（部品ポケット） -->
+            <rect x="60" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="75" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <rect x="148" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="163" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <rect x="236" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="251" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <rect x="324" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="339" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <rect x="412" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="427" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <rect x="500" y="65" width="50" height="54" rx="3" fill="#fff" stroke="#4a6fa5" stroke-width="1"/>
+            <rect x="515" y="75" width="20" height="30" rx="2" fill="#4a6fa5" opacity="0.6"/>
+            <!-- スプロケット穴 -->
+            <circle cx="85" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <circle cx="173" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <circle cx="261" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <circle cx="349" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <circle cx="437" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <circle cx="525" cy="138" r="5" fill="#888" stroke="#666" stroke-width="1"/>
+            <text x="310" y="168" text-anchor="middle" font-size="10" fill="#888">スプロケット穴（送り用）</text>
+            <!-- ピッチ表示 -->
+            <defs><marker id="arrp" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="#e74c3c"/></marker>
+            <marker id="arrp2" markerWidth="6" markerHeight="4" refX="0" refY="2" orient="auto"><polygon points="6 0,0 2,6 4" fill="#e74c3c"/></marker></defs>
+            <line x1="85" y1="185" x2="171" y2="185" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrp)" marker-start="url(#arrp2)"/>
+            <text x="128" y="197" text-anchor="middle" font-size="10" fill="#e74c3c">ピッチ P</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">EIA-481 テーピング構造。キャビティに部品を収納しカバーテープで密封</figcaption>
+        </figure>
+
+        <h2 id="moisture">防湿梱包と MSL 管理</h2>
+        <p>
+          はんだリフロー対応の SMD フィルムコンデンサでは、
+          開封後の吸湿管理（MSL: Moisture Sensitivity Level）が重要です。
+          ただしフィルムコンデンサは MLCC・電解コンデンサと比べて吸湿による劣化が小さく、
+          通常 <strong>MSL 1（無制限）〜 MSL 3（168 時間以内実装）</strong>に分類されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>MSL レベル</th><th>開封後実装可能時間</th><th>床置き条件</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MSL 1</td><td>無制限</td><td>≤ 30°C / 85% RH</td></tr>
+            <tr><td>MSL 2</td><td>1年</td><td>≤ 30°C / 60% RH</td></tr>
+            <tr><td>MSL 3</td><td>168 時間</td><td>≤ 30°C / 60% RH</td></tr>
+          </tbody>
+        </table>
+        <p>
+          電力用・高電圧用品は個別梱包または防湿袋（乾燥剤＋湿度指示カード入り）で出荷します。
+        </p>
+
+        <h2 id="label">ラベル・マーキング要件</h2>
+        <p>
+          出荷ラベルには以下の情報を記載します（JESD31 / AEC-Q200 要求）：
+        </p>
+        <ul>
+          <li>メーカー名・ロゴ</li>
+          <li>品番（Part Number）</li>
+          <li>製造ロット番号・製造年週（Date Code）</li>
+          <li>数量</li>
+          <li>RoHS / REACH 対応表示</li>
+          <li>MSL レベル（該当品）</li>
+          <li>2D バーコード（QR または DataMatrix）— トレーサビリティ用</li>
+        </ul>
+
+        <h2 id="shipping">輸送環境条件</h2>
+        <p>
+          梱包後の輸送・保管環境は製品信頼性に影響します。
+          JEDEC J-STD-033 および IEC 60068-2 系試験に対応した輸送条件を設定します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>管理項目</th><th>保管条件</th><th>輸送条件（短期）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>温度</td><td>5〜40°C</td><td>−25〜+70°C</td></tr>
+            <tr><td>湿度</td><td>≤ 70% RH</td><td>≤ 95% RH（結露なし）</td></tr>
+            <tr><td>振動</td><td>なし</td><td>IEC 60068-2-6 準拠</td></tr>
+            <tr><td>静電気</td><td>ESD 管理不要（非敏感部品）</td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">保管期間と初期特性保証</div>
+          <p>
+            フィルムコンデンサの保管期間は一般に出荷から <strong>2〜5 年</strong>（メーカー・品種による）が
+            初期特性保証期間として設定されます。
+            PP フィルム製品は吸湿性が極めて低く、適切な保管（温湿度管理・直射日光回避）下では
+            5 年以上の保管後も特性劣化がほとんど見られません。
+          </p>
+        </div>
+
+        <h2 id="summary">03 製造工程 まとめ</h2>
+        <p>
+          フィルムコンデンサの製造は、真空蒸着から始まり梱包・出荷まで12の工程から構成されます。
+          各工程が密接に関連しており、一工程の管理不備が最終品質に連鎖的に影響します。
+        </p>
+        <table>
+          <thead>
+            <tr><th>工程</th><th>最重要管理パラメータ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>蒸着</td><td>シート抵抗均一性・真空度</td></tr>
+            <tr><td>蒸着パターン</td><td>ヘビーエッジ/セグメント精度</td></tr>
+            <tr><td>スリット</td><td>幅精度・端面品質</td></tr>
+            <tr><td>巻取り/積層</td><td>テンション・オフセット精度</td></tr>
+            <tr><td>メタリコン</td><td>溶射密着強度・接触抵抗</td></tr>
+            <tr><td>樹脂封止</td><td>ボイドレス充填・難燃性</td></tr>
+            <tr><td>真空乾燥</td><td>残留水分量</td></tr>
+            <tr><td>含浸</td><td>含浸量・PD 特性</td></tr>
+            <tr><td>検査</td><td>全数電気検査・耐電圧</td></tr>
+            <tr><td>梱包・出荷</td><td>防湿・トレーサビリティ</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="inspection.html" class="prev">← 検査工程</a>
+        <a href="../04_types/overview.html" class="next">コンデンサの種類へ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

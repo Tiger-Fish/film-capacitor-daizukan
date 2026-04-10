@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサ安全規格の詳細解説。IEC 60384-14のX1/X2/Y1/Y2クラス定義・試験要件・VDE/UL/PSE認証の違い・安全コンデンサ選定の実務ポイント。">
+  <title>安全規格 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">規格・選定・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">08-1</span>規格概要</a>
+      <a class="sidebar-item" href="iec60384.html"><span class="item-num">08-2</span>IEC 60384</a>
+      <a class="sidebar-item active" href="safety.html"><span class="item-num">08-3</span>安全規格</a>
+      <a class="sidebar-item" href="automotive.html"><span class="item-num">08-4</span>車載規格</a>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <a class="sidebar-item" href="../09_selection/derating.html"><span class="item-num">09-2</span>デレーティング</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>公式集</a>
+      <a class="sidebar-item" href="../10_reference/faq.html"><span class="item-num">10-3</span>FAQ</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">規格概要</a><span class="sep">/</span>
+        <span class="current">安全規格</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📋 規格 08-3</div>
+        <h1>安全規格<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Safety Standards — IEC 60384-14</small></h1>
+        <p class="hero-desc">AC 電源ラインに接続されるフィルムコンデンサに必須の安全規格。X1/X2/Y1/Y2 クラスの定義・故障モード要件・試験項目、VDE・UL・PSE 各認証の相違点、実務的な選定判断を詳解します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">X2クラス</span><span class="tag">Y2クラス</span><span class="tag">IEC 60384-14</span>
+          <span class="tag">VDE</span><span class="tag">UL</span><span class="tag">PSE</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="why-safety">安全コンデンサが必要な理由</h2>
+        <p>
+          AC 電源ラインに接続されるコンデンサが絶縁破壊した場合、
+          接続位置によって以下の危険が生じます：
+        </p>
+        <ul>
+          <li><strong>X 位置（L-N 間）</strong>：短絡 → 過電流・発火リスク。故障時は<strong>開放（Open）</strong>することが必要</li>
+          <li><strong>Y 位置（L/N-PE 間）</strong>：地絡 → 感電リスク。故障時は<strong>開放</strong>かつ<strong>漏れ電流が制限値以下</strong>であることが必要</li>
+        </ul>
+        <p>
+          安全コンデンサはこれらの要件を満たすよう
+          <strong>自己回復性（Self-healing）</strong>と
+          <strong>フェイルセーフ開放</strong>機構を持ちます。
+          汎用フィルムコンデンサを安全コンデンサの代用として使うことは
+          <strong>絶対に禁止</strong>されています。
+        </p>
+
+        <!-- SVG: X/Y 接続位置 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="560" height="200" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="280" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2744">安全コンデンサの接続位置（X・Y クラス）</text>
+            <!-- L線 -->
+            <line x1="30" y1="70" x2="530" y2="70" stroke="#e74c3c" stroke-width="2.5"/>
+            <text x="15" y="74" font-size="12" font-weight="bold" fill="#e74c3c">L</text>
+            <!-- N線 -->
+            <line x1="30" y1="130" x2="530" y2="130" stroke="#3498db" stroke-width="2.5"/>
+            <text x="15" y="134" font-size="12" font-weight="bold" fill="#3498db">N</text>
+            <!-- PE線 -->
+            <line x1="30" y1="185" x2="530" y2="185" stroke="#27ae60" stroke-width="2"/>
+            <text x="15" y="188" font-size="11" font-weight="bold" fill="#27ae60">PE</text>
+            <!-- X1コンデンサ（L-N間、左） -->
+            <line x1="120" y1="70" x2="120" y2="100" stroke="#e67e22" stroke-width="2"/>
+            <rect x="108" y="100" width="24" height="8" rx="2" fill="#e67e22"/>
+            <rect x="108" y="112" width="24" height="8" rx="2" fill="#e67e22"/>
+            <line x1="120" y1="120" x2="120" y2="130" stroke="#e67e22" stroke-width="2"/>
+            <text x="150" y="103" font-size="10" fill="#e67e22" font-weight="bold">Cx1</text>
+            <text x="150" y="116" font-size="10" fill="#e67e22">（X1/X2）</text>
+            <!-- CMCコイル -->
+            <rect x="210" y="60" width="30" height="20" rx="4" fill="#9b59b6" stroke="#9b59b6"/>
+            <rect x="210" y="120" width="30" height="20" rx="4" fill="#9b59b6" stroke="#9b59b6"/>
+            <text x="225" y="57" text-anchor="middle" font-size="9" fill="#9b59b6">CMC</text>
+            <!-- X2コンデンサ（L-N間、右） -->
+            <line x1="310" y1="70" x2="310" y2="100" stroke="#e67e22" stroke-width="2"/>
+            <rect x="298" y="100" width="24" height="8" rx="2" fill="#e67e22"/>
+            <rect x="298" y="112" width="24" height="8" rx="2" fill="#e67e22"/>
+            <line x1="310" y1="120" x2="310" y2="130" stroke="#e67e22" stroke-width="2"/>
+            <text x="340" y="103" font-size="10" fill="#e67e22" font-weight="bold">Cx2</text>
+            <text x="340" y="116" font-size="10" fill="#e67e22">（X2）</text>
+            <!-- Y1コンデンサ（L-PE間） -->
+            <line x1="420" y1="70" x2="420" y2="147" stroke="#27ae60" stroke-width="2"/>
+            <rect x="408" y="147" width="24" height="8" rx="2" fill="#27ae60"/>
+            <rect x="408" y="159" width="24" height="8" rx="2" fill="#27ae60"/>
+            <line x1="420" y1="167" x2="420" y2="185" stroke="#27ae60" stroke-width="2"/>
+            <text x="450" y="153" font-size="10" fill="#27ae60" font-weight="bold">Cy1</text>
+            <text x="450" y="166" font-size="10" fill="#27ae60">（Y1/Y2）</text>
+            <!-- Y2コンデンサ（N-PE間） -->
+            <line x1="490" y1="130" x2="490" y2="167" stroke="#27ae60" stroke-width="2"/>
+            <rect x="478" y="147" width="24" height="8" rx="2" fill="#27ae60"/>
+            <rect x="478" y="159" width="24" height="8" rx="2" fill="#27ae60"/>
+            <line x1="490" y1="167" x2="490" y2="185" stroke="#27ae60" stroke-width="2"/>
+            <text x="450" y="182" font-size="10" fill="#27ae60">Cy2（Y2）</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">EMI フィルタにおける X クラス（L-N 間）と Y クラス（L/N-PE 間）コンデンサの配置</figcaption>
+        </figure>
+
+        <h2 id="x-class">X クラス（差動モード抑制）</h2>
+        <table>
+          <thead>
+            <tr><th>クラス</th><th>最大ピーク電圧</th><th>故障モード要件</th><th>代表的用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>X1</strong></td><td>4.0 kV（peak）</td><td>開放（Open circuit）</td><td>工業機器・ITE（高過電圧系統）</td></tr>
+            <tr><td><strong>X2</strong></td><td>2.5 kV（peak）</td><td>開放（Open circuit）</td><td>家電・スイッチング電源・LED ドライバ</td></tr>
+            <tr><td><strong>X3</strong></td><td>1.2 kV（peak）</td><td>開放または短絡</td><td>低電圧機器（現在ほぼ使用されない）</td></tr>
+          </tbody>
+        </table>
+        <p>
+          X2 が最も広く使用されており、一般の家庭用・産業用機器はほぼ X2 で対応できます。
+          雷サージや工業系統の高過電圧が想定される場合は X1 を選択します。
+        </p>
+
+        <h2 id="y-class">Y クラス（コモンモード抑制）</h2>
+        <table>
+          <thead>
+            <tr><th>クラス</th><th>最大ピーク電圧</th><th>漏れ電流上限</th><th>代表的用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Y1</strong></td><td>8.0 kV（peak）</td><td>0.25 mA（医療）/ 3.5 mA（一般）</td><td>医療機器・高絶縁要求機器</td></tr>
+            <tr><td><strong>Y2</strong></td><td>5.0 kV（peak）</td><td>3.5 mA（一般家電）</td><td>一般家電・ITE・スイッチング電源</td></tr>
+            <tr><td><strong>Y3</strong></td><td>—</td><td>—</td><td>（現在ほぼ使用されない）</td></tr>
+            <tr><td><strong>Y4</strong></td><td>2.5 kV（peak）</td><td>0.5 mA</td><td>IT 機器・低漏れ電流要求</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="key-tests">主要安全試験（IEC 60384-14）</h2>
+        <table>
+          <thead>
+            <tr><th>試験名</th><th>条件</th><th>目的</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>耐電圧試験（Hi-Pot）</td><td>X2: AC 2000 V × 60 s / Y2: AC 4000 V × 60 s</td><td>絶縁耐力確認</td></tr>
+            <tr><td>絶縁抵抗</td><td>DC 100 V または 500 V 印加後</td><td>絶縁品質確認</td></tr>
+            <tr><td>インパルス耐量</td><td>X2: 4 kV（1.2/50 μs）× 5 回 / Y2: 8 kV</td><td>雷サージ・スイッチングサージ耐力</td></tr>
+            <tr><td>過負荷試験</td><td>定格電圧の 1.5 倍 × 100 時間</td><td>マージン確認</td></tr>
+            <tr><td>耐湿試験</td><td>40°C / 93% RH × 21 日（通電）</td><td>湿度環境での絶縁確認</td></tr>
+            <tr><td>故障モード確認</td><td>過電圧印加での故障時挙動観察</td><td>開放故障（失火しない）確認</td></tr>
+            <tr><td>燃焼性（難燃性）</td><td>UL 94 V-2 以上（X2）/ V-0（Y2 推奨）</td><td>失火しても延焼しない</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="certification-differences">VDE・UL・PSE の違い</h2>
+        <table>
+          <thead>
+            <tr><th>認証</th><th>機関</th><th>対象市場</th><th>試験規格</th><th>マーク</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VDE</td><td>VDE Prüf- und Zertifizierungsinstitut（独）</td><td>欧州（特にドイツ）</td><td>DIN VDE 0565 / IEC 60384-14</td><td>VDE</td></tr>
+            <tr><td>ENEC</td><td>欧州認定機関ネットワーク</td><td>EU 全域</td><td>EN 60384-14</td><td>ENEC + 機関番号</td></tr>
+            <tr><td>UL</td><td>UL LLC（米）</td><td>北米（米・加）</td><td>UL 60384-14</td><td>UL Listed</td></tr>
+            <tr><td>CSA</td><td>CSA Group（加）</td><td>カナダ</td><td>CAN/CSA C22.2 No. 384-14</td><td>CSA</td></tr>
+            <tr><td>PSE</td><td>経済産業省（日本）</td><td>日本</td><td>J 60384-14 / 電安法</td><td>PSE（丸型）</td></tr>
+            <tr><td>CQC</td><td>中国品質認証センター</td><td>中国</td><td>GB/T 14472</td><td>CQC</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">安全コンデンサの代用禁止</div>
+          <p>
+            安全コンデンサ（X2/Y2）が必要な回路に汎用フィルムコンデンサを
+            代用することは<strong>絶対に禁止</strong>です。
+            汎用品は故障時に短絡または発火する可能性があり、
+            感電・火災の重大事故につながります。
+            データシートに「X2」「Y2」「Safety Approved」の記載と
+            認証機関マークが明示されている製品のみを使用してください。
+          </p>
+        </div>
+
+        <h2 id="selection-checklist">X2/Y2 選定チェックリスト</h2>
+        <ol>
+          <li>系統電圧に合わせたクラス選択（AC 250 V 系統 → X2 AC 275 V 品）</li>
+          <li>販売市場に対応した認証マーク取得（EU → VDE/ENEC、北米 → UL/CSA、日本 → PSE）</li>
+          <li>最高使用温度の確認（LED ドライバ密閉器具では 110°C 品を選択）</li>
+          <li>容量選定（差動モード EMI 抑制 → 0.1〜0.47 μF が一般的）</li>
+          <li>リード間ピッチが PCB パターンと一致するか</li>
+          <li>難燃性グレード（UL 94 V-2 以上）の確認</li>
+        </ol>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="iec60384.html" class="prev">← IEC 60384</a>
+        <a href="automotive.html" class="next">車載規格 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

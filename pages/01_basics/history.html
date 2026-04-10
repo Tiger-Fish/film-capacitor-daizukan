@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フィルムコンデンサの歴史。1940年代の紙コンデンサから始まり、PETフィルム・メタライゼーション・PPフィルム・車載・パワエレ応用まで技術変遷を年表で解説。">
+  <title>フィルムコンデンサの歴史 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    /* タイムライン */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 32px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--color-accent), var(--color-primary));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      border: 3px solid var(--bg-base);
+      box-shadow: 0 0 0 2px var(--color-accent);
+    }
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .timeline-body {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .timeline-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .badge-era-1 { background: #e3f2fd; color: #0d47a1; }
+    .badge-era-2 { background: #e8f5e9; color: #1b5e20; }
+    .badge-era-3 { background: #fff3e0; color: #bf360c; }
+    .badge-era-4 { background: #f3e5f5; color: #4a148c; }
+    .badge-era-5 { background: #fce4ec; color: #880e4f; }
+  </style>
+</head>
+<body>
+
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+
+  <header class="site-header">
+    <a href="../../index.html" class="logo">
+      <div class="logo-icon">FC</div>
+      <div class="logo-text">
+        <span class="logo-main">フィルムコンデンサ大図鑑</span>
+        <span class="logo-sub">Film Capacitor Encyclopedia</span>
+      </div>
+    </a>
+    <div class="header-search" role="search">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off" aria-label="サイト内検索">
+      <div id="header-search-results" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <a href="../09_selection/guide.html" class="btn-header">選定ガイド</a>
+      <a href="../10_reference/glossary.html" class="btn-header">用語集</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">基礎・材料</div>
+      <div class="sidebar-category"><span class="cat-icon">📖</span>01 基礎知識</div>
+      <a class="sidebar-item" href="what_is_film_capacitor.html"><span class="item-num">01-1</span>フィルムコンデンサとは</a>
+      <a class="sidebar-item active" href="history.html"><span class="item-num">01-2</span>歴史</a>
+      <a class="sidebar-item" href="comparison_with_others.html"><span class="item-num">01-3</span>他コンデンサとの比較</a>
+      <div class="sidebar-category"><span class="cat-icon">🧪</span>02 フィルム材料</div>
+      <a class="sidebar-item" href="../02_film_types/pp_film.html"><span class="item-num">02-1</span>ポリプロピレン（PP）</a>
+      <a class="sidebar-item" href="../02_film_types/pet_film.html"><span class="item-num">02-2</span>PET（ポリエステル）</a>
+      <a class="sidebar-item" href="../02_film_types/pps_film.html"><span class="item-num">02-3</span>PPS</a>
+      <a class="sidebar-item" href="../02_film_types/pen_film.html"><span class="item-num">02-4</span>PEN</a>
+      <a class="sidebar-item" href="../02_film_types/film_thickness.html"><span class="item-num">02-5</span>フィルム厚みと特性</a>
+      <div class="sidebar-section-title">製造・種類</div>
+      <div class="sidebar-category"><span class="cat-icon">🏭</span>03 製造工程</div>
+      <a class="sidebar-item" href="../03_manufacturing/overview.html"><span class="item-num">03-1</span>製造工程全体像</a>
+      <a class="sidebar-item" href="../03_manufacturing/deposition.html"><span class="item-num">03-2</span>蒸着（メタライゼーション）</a>
+      <div class="sidebar-category"><span class="cat-icon">🗂️</span>04 種類・用途別</div>
+      <a class="sidebar-item" href="../04_types/electronic_general.html"><span class="item-num">04-1</span>電子機器用（一般）</a>
+      <div class="sidebar-section-title">回路・応用</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路・接続</div>
+      <a class="sidebar-item" href="../05_circuits/snubber.html"><span class="item-num">05-1</span>スナバコンデンサ</a>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-2</span>DCリンクコンデンサ</a>
+      <div class="sidebar-category"><span class="cat-icon">🚗</span>06 用途・アプリケーション</div>
+      <a class="sidebar-item" href="../06_applications/ev_inverter.html"><span class="item-num">06-1</span>自動車（EV・HV）</a>
+      <div class="sidebar-section-title">メーカー・規格</div>
+      <div class="sidebar-category"><span class="cat-icon">🏢</span>07 メーカー</div>
+      <a class="sidebar-item" href="../07_manufacturers/overview.html"><span class="item-num">07-0</span>メーカー一覧・比較</a>
+      <div class="sidebar-category"><span class="cat-icon">📋</span>08 規格・標準</div>
+      <a class="sidebar-item" href="../08_standards/automotive.html"><span class="item-num">08-3</span>AEC-Q200（車載）</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <div class="sidebar-category"><span class="cat-icon">🔍</span>09 選定・設計ガイド</div>
+      <a class="sidebar-item" href="../09_selection/guide.html"><span class="item-num">09-1</span>選定ガイド</a>
+      <div class="sidebar-category"><span class="cat-icon">📚</span>10 リファレンス</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+      <a class="sidebar-item" href="../10_reference/formulas.html"><span class="item-num">10-2</span>計算式集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../index.html">ホーム</a>
+        <span class="sep">/</span>
+        <a href="../../index.html#01_basics">基礎知識</a>
+        <span class="sep">/</span>
+        <span class="current">フィルムコンデンサの歴史</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📖 基礎知識 01-2</div>
+        <h1>フィルムコンデンサの歴史<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">History of Film Capacitors</small></h1>
+        <p class="hero-desc">1940年代の紙コンデンサに始まり、プラスチックフィルムの登場・メタライゼーション技術・薄膜化・車載・パワーエレクトロニクス応用まで、80年以上の技術的変遷を年表で解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">歴史</span>
+          <span class="tag">紙コンデンサ</span>
+          <span class="tag">PETフィルム</span>
+          <span class="tag">メタライゼーション</span>
+          <span class="tag">PPフィルム</span>
+          <span class="tag">車載</span>
+          <span class="tag">パワエレ</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="overview">技術発展の全体像</h2>
+        <p>
+          フィルムコンデンサの歴史は、誘電体材料の進化と製造技術の革新によって大きく5つの時代に区分されます。
+          第二次世界大戦前後の<em>紙コンデンサ時代</em>から始まり、プラスチックフィルムへの置き換え、
+          真空蒸着によるメタライゼーション技術の確立、薄膜化による小型・大容量化、
+          そして21世紀のパワーエレクトロニクス・車載応用への展開まで、
+          各時代のブレークスルーが現代のフィルムコンデンサの基盤を形成しています。
+        </p>
+
+        <!-- 時代区分サマリー -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>時代</th><th>年代</th><th>主なトピック</th><th>キー技術</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-era-1">第1期</span> 紙コンデンサ時代</td>
+                <td>〜1950年代初</td>
+                <td>オイル含浸紙コンデンサの普及</td>
+                <td>紙誘電体・金属箔電極</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-era-2">第2期</span> プラスチックフィルム導入</td>
+                <td>1950〜1960年代</td>
+                <td>PET・PP フィルムの実用化</td>
+                <td>高分子フィルム成形技術</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-era-3">第3期</span> メタライゼーション確立</td>
+                <td>1960〜1980年代</td>
+                <td>真空蒸着・自己回復性の発見と活用</td>
+                <td>真空蒸着・メタリコン</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-era-4">第4期</span> 薄膜化・高性能化</td>
+                <td>1980〜2000年代</td>
+                <td>フィルム薄膜化・SMD化・EMC規制対応</td>
+                <td>延伸技術・スリット精度向上</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-era-5">第5期</span> 現代：EV・パワエレ時代</td>
+                <td>2000年代〜現在</td>
+                <td>EV用高電圧DCリンク・AEC-Q200車載対応</td>
+                <td>PPS/PEN材料・高温対応・大電流</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="era1">第1期：紙コンデンサの時代（〜1950年代初）</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1745年</div>
+            <div class="timeline-badge badge-era-1">前史</div>
+            <div class="timeline-title">ライデン瓶の発明</div>
+            <div class="timeline-body">
+              オランダのライデン大学でピーテル・ファン・ミュッセンブルークがライデン瓶を発明。
+              ガラスを誘電体とする世界初のコンデンサ原型。電気エネルギーを蓄えることが初めて実証された。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1874年頃</div>
+            <div class="timeline-badge badge-era-1">第1期</div>
+            <div class="timeline-title">紙コンデンサの登場</div>
+            <div class="timeline-body">
+              オイル含浸紙を誘電体、金属箔（スズ・アルミ）を電極に使用した紙コンデンサが実用化。
+              無線通信・電話・初期の電力設備に広く採用される。
+              高湿度環境での絶縁劣化・温度依存性・吸湿による容量変化が課題だった。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1930〜1940年代</div>
+            <div class="timeline-badge badge-era-1">第1期</div>
+            <div class="timeline-title">軍事・通信用途での大量需要</div>
+            <div class="timeline-body">
+              第二次世界大戦中、レーダー・無線機・軍事電子機器の急拡大に伴い、
+              コンデンサの大量生産技術が確立される。
+              この時期、より安定した誘電体材料の需要が高まり、プラスチックフィルムへの移行が始まる布石となった。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="era2">第2期：プラスチックフィルムの導入（1950〜1960年代）</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1952年頃</div>
+            <div class="timeline-badge badge-era-2">第2期</div>
+            <div class="timeline-title">PET（ポリエステル）フィルムコンデンサの実用化</div>
+            <div class="timeline-body">
+              デュポン社が開発したポリエチレンテレフタレート（PET）フィルム "Mylar®" を誘電体に使用したコンデンサが欧米で商業化。
+              紙コンデンサに比べて耐湿性・絶縁性・温度特性が大幅に改善され、
+              民生・産業電子機器への採用が急拡大した。
+              PETフィルムの比誘電率（ε<sub>r</sub>≈3.3）は紙に近く、移行が容易だった。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1954年頃</div>
+            <div class="timeline-badge badge-era-2">第2期</div>
+            <div class="timeline-title">ポリスチレン（PS）フィルムコンデンサ</div>
+            <div class="timeline-body">
+              ポリスチレンを誘電体とするコンデンサが精密計測・音響機器向けに登場。
+              低損失・優れた温度安定性（負の温度係数）が特長だが、
+              最高使用温度が約70℃と低く、後にPPに置き換えられていく。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1958年頃</div>
+            <div class="timeline-badge badge-era-2">第2期</div>
+            <div class="timeline-title">ポリプロピレン（PP）フィルムコンデンサの登場</div>
+            <div class="timeline-body">
+              ポリプロピレンの二軸延伸フィルムを誘電体に使用したコンデンサが開発される。
+              tanδ &lt; 0.0002 という極めて低い誘電損失と、高耐電圧を両立。
+              高周波・パルス回路向けとして注目される。ただし当初はフィルム成形技術の未成熟から、
+              均質な薄膜製造が難しく、本格的な普及は1970年代以降となる。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="era3">第3期：メタライゼーション技術の確立（1960〜1980年代）</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1960年代前半</div>
+            <div class="timeline-badge badge-era-3">第3期</div>
+            <div class="timeline-title">真空蒸着（メタライゼーション）技術の実用化</div>
+            <div class="timeline-body">
+              真空チャンバー内でアルミニウムをフィルム表面に蒸着する技術が工業的に確立。
+              金属箔電極（箔型）に代わってフィルム表面に直接電極膜を形成できるようになり、
+              コンデンサの小型化・軽量化が一気に進む。
+              蒸着膜厚は数十 nm という極薄膜で、箔型の1/1000以下の質量を実現した。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1960年代後半</div>
+            <div class="timeline-badge badge-era-3">第3期</div>
+            <div class="timeline-title">自己回復性（Self-healing）の発見と活用</div>
+            <div class="timeline-body">
+              メタライズドフィルムコンデンサで電圧印加時に局所欠陥が自動修復される
+              「自己回復（self-healing）」現象が発見・解明される。
+              フィルムの絶縁欠陥（ピンホール）が電流による局所発熱で蒸着膜ごと蒸発・消失し、
+              絶縁が回復するメカニズム。これにより箔型に比べて製造歩留まりと長期信頼性が向上。
+              メタライズド型が一気に主流へ移行する転換点となった。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1970年代</div>
+            <div class="timeline-badge badge-era-3">第3期</div>
+            <div class="timeline-title">メタリコン（端面電極溶射）技術の確立</div>
+            <div class="timeline-body">
+              素子の端面に亜鉛を溶射（メタリコン）して電極を形成する技術が普及。
+              これにより電極面積を最大化しつつ、低接触抵抗でリード線との溶接が可能になった。
+              現代のフィルムコンデンサの基本製造フローが確立された時代。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1970〜1980年代</div>
+            <div class="timeline-badge badge-era-3">第3期</div>
+            <div class="timeline-title">PPフィルムの量産技術確立と高圧用途への採用</div>
+            <div class="timeline-body">
+              二軸延伸PP（Biaxially Oriented Polypropylene, BOPP）フィルムの均質大量生産技術が確立。
+              低損失・高耐電圧の特性から、電力系統の力率改善コンデンサ・高電圧パルス電源・
+              電力変換装置への採用が本格化した。日本では指月電機・ニチコン等が電力用を展開。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="era4">第4期：薄膜化・小型化・標準化（1980〜2000年代）</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1980年代</div>
+            <div class="timeline-badge badge-era-4">第4期</div>
+            <div class="timeline-title">フィルム薄膜化と容量密度向上</div>
+            <div class="timeline-body">
+              延伸・成形技術の向上により、PETフィルムは2〜3 μm、PPフィルムは3〜6 μm という
+              極薄フィルムの量産が可能になる。
+              容量密度（単位体積あたりの静電容量）が大幅に向上し、電子機器の小型化トレンドに対応。
+              マージン技術（電極端部の蒸着なし領域）の精密制御により、耐電圧と自己回復性を最適化。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1980年代後半</div>
+            <div class="timeline-badge badge-era-4">第4期</div>
+            <div class="timeline-title">SMD（表面実装型）フィルムコンデンサの登場</div>
+            <div class="timeline-body">
+              電子機器の自動実装化に伴い、チップ型（SMD）フィルムコンデンサが開発される。
+              積層型（スタック型）構造で実現した直方体形状は、リフローはんだ実装に対応。
+              ただしPET・PP系は耐熱性の制約から、はんだ付け温度（260℃ピーク）への対応が課題となる。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1990年代</div>
+            <div class="timeline-badge badge-era-4">第4期</div>
+            <div class="timeline-title">EMC規制強化とXコンデンサ・Yコンデンサの標準化</div>
+            <div class="timeline-body">
+              欧米・日本でのEMC（電磁両立性）規制の強化を受け、電源ラインのノイズ除去用
+              安全コンデンサ（Xコンデンサ・Yコンデンサ）の規格（IEC60384-14）が整備される。
+              PET・PPフィルムコンデンサがXコンデンサとして広く採用され、
+              電源機器への搭載が事実上必須となった。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1990〜2000年代</div>
+            <div class="timeline-badge badge-era-4">第4期</div>
+            <div class="timeline-title">ヘビーエッジ蒸着パターンとセグメント構造の実用化</div>
+            <div class="timeline-body">
+              端部（ヘビーエッジ）の蒸着膜を厚くして電流集中を防ぐ「ヘビーエッジ構造」や、
+              電極をフューズで区切る「セグメント構造」が量産ラインに導入される。
+              これにより自己回復性が向上し、部分放電耐量が大幅に改善された。
+              現代のメタライズドフィルムコンデンサの標準的な構造となっている。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="era5">第5期：EV・パワエレ時代（2000年代〜現在）</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2000年代前半</div>
+            <div class="timeline-badge badge-era-5">第5期</div>
+            <div class="timeline-title">ハイブリッド車（HV）向けDCリンクコンデンサの本格採用</div>
+            <div class="timeline-body">
+              トヨタ・プリウスを筆頭とするハイブリッド車（HV）の普及に伴い、
+              インバータのDCリンク（直流母線）平滑用として高電圧（200〜650 V）・
+              大容量・耐熱（105〜125 ℃）のPPフィルムコンデンサが車載採用される。
+              電解コンデンサに比べてリプル電流耐量・耐熱性・寿命で優れ、
+              インバータの信頼性向上に大きく貢献した。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2000年代後半</div>
+            <div class="timeline-badge badge-era-5">第5期</div>
+            <div class="timeline-title">PPSフィルムコンデンサの登場（SMD耐熱対応）</div>
+            <div class="timeline-body">
+              ポリフェニレンサルファイド（PPS）フィルムを誘電体に用いたコンデンサが実用化。
+              最高使用温度150℃・鉛フリーはんだリフロー対応（260℃ピーク）を達成し、
+              SMD型車載コンデンサとして急速に普及。パナソニックのECHUシリーズなどが先駆け。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2010年代</div>
+            <div class="timeline-badge badge-era-5">第5期</div>
+            <div class="timeline-title">AEC-Q200認定の一般化と車載信頼性要求の高度化</div>
+            <div class="timeline-body">
+              自動車エレクトロニクス評議会（AEC）が策定したAEC-Q200（受動部品の信頼性規格）が、
+              車載フィルムコンデンサの事実上の必須認定となる。
+              125℃高温負荷・温度サイクル（−40〜+125℃）・耐湿・耐振動の全試験クリアが求められ、
+              各メーカーのAEC-Q200対応製品ラインナップが充実した。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2010〜2020年代</div>
+            <div class="timeline-badge badge-era-5">第5期</div>
+            <div class="timeline-title">再生可能エネルギー・HVDC向けの大型コンデンサ需要拡大</div>
+            <div class="timeline-body">
+              太陽光・風力発電のパワーコンディショナー（PCS）や
+              高圧直流送電（HVDC）向けに、数百μF〜mF級の大型PPフィルムコンデンサの需要が急拡大。
+              水冷式コンデンサ・積み上げ型バンクコンデンサなど特殊構造品も登場。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2020年代〜現在</div>
+            <div class="timeline-badge badge-era-5">第5期</div>
+            <div class="timeline-title">EV（電気自動車）普及とSiC/GaN対応コンデンサの高性能化</div>
+            <div class="timeline-body">
+              EV（純電気自動車）の急速普及に伴い、800 V系対応・高温動作（125〜150 ℃）・
+              超低ESL（&lt;5 nH）のDCリンクコンデンサへの要求が高まる。
+              SiC・GaN パワー半導体の高速スイッチング（数百 kHz）に対応するため、
+              低ESL・低ESR のコンデンサ設計が急務となっている。
+              PEN フィルムや新規高分子材料を用いた次世代フィルムコンデンサの研究開発が進行中。
+            </div>
+          </div>
+        </div>
+
+        <h2 id="japan">日本のフィルムコンデンサ産業の歴史</h2>
+        <p>
+          日本のフィルムコンデンサ産業は、1950年代の家電・通信産業の急成長とともに発展しました。
+          松下電器（現パナソニック）・ニチコン・指月電機・双信電機・日本ケミコン・ルビコンなど、
+          多くの専業メーカーが1960〜1970年代に製品ラインを確立しています。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>メーカー</th><th>フィルムコンデンサ事業の主な変遷</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>パナソニック（松下電器）</strong></td>
+                <td>1960年代より民生・産業用を展開。PPSフィルムSMD品（ECHUシリーズ）で車載市場をリード。</td>
+              </tr>
+              <tr>
+                <td><strong>ニチコン</strong></td>
+                <td>力率改善用高圧コンデンサで国内シェア高い。電力系統・産業機器向けが強み。</td>
+              </tr>
+              <tr>
+                <td><strong>指月電機製作所</strong></td>
+                <td>大型パワエレ向けDCリンク・スナバコンデンサを強みとする専業メーカー。鉄道・風力分野で実績。</td>
+              </tr>
+              <tr>
+                <td><strong>双信電機</strong></td>
+                <td>EMCフィルタ用X/Yコンデンサで高いシェア。医療・通信向けにも展開。</td>
+              </tr>
+              <tr>
+                <td><strong>村田製作所</strong></td>
+                <td>MLCCで世界的に著名だが、PPS系SMDフィルムコンデンサも展開。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="future">今後の技術動向</h2>
+        <p>フィルムコンデンサの技術開発は、以下の方向で活発に続いています。</p>
+        <ul>
+          <li><strong>さらなる高温対応</strong>：EV・産業用途での150〜175℃動作を目指し、新規高分子フィルムの研究開発が進む。</li>
+          <li><strong>超低ESL化</strong>：SiC/GaN高速スイッチングに対応するため、ESL 1 nH以下の超低インダクタンス構造の研究が進行。</li>
+          <li><strong>小型・大容量化</strong>：フィルム厚みの1μm以下への挑戦と、積層技術の高密度化。</li>
+          <li><strong>バイオ由来プラスチック</strong>：環境規制を背景に、植物由来原料を用いたフィルム材料の開発研究も始まっている。</li>
+          <li><strong>固体電解コンデンサとのハイブリッド</strong>：容量と損失特性の相補性から、MLCCやアルミ固体電解との並列使用設計が増加。</li>
+        </ul>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div class="callout-body">
+            <strong>技術の連続性</strong>
+            現代のフィルムコンデンサの製造工程（蒸着→巻取り→メタリコン→封止→検査）は、
+            1960〜1970年代に確立された基本フローを今も踏襲しています。
+            材料と精度が劇的に向上した現代でも、先人が確立した「メタライゼーション＋自己回復」という
+            コンセプトは変わっていません。
+          </div>
+        </div>
+
+      </article>
+
+      <nav class="page-nav" aria-label="前後のページ">
+        <a class="page-nav-item prev" href="what_is_film_capacitor.html">
+          <span class="nav-label">← 前へ</span>
+          <span class="nav-title">フィルムコンデンサとは</span>
+        </a>
+        <a class="page-nav-item next" href="comparison_with_others.html">
+          <span class="nav-label">次へ →</span>
+          <span class="nav-title">他のコンデンサとの比較</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>基礎知識</h4>
+          <a href="what_is_film_capacitor.html">フィルムコンデンサとは</a>
+          <a href="history.html">歴史</a>
+          <a href="comparison_with_others.html">他コンデンサとの比較</a>
+        </div>
+        <div class="footer-col">
+          <h4>フィルム材料</h4>
+          <a href="../02_film_types/pp_film.html">PPフィルム</a>
+          <a href="../02_film_types/pet_film.html">PETフィルム</a>
+          <a href="../02_film_types/pps_film.html">PPSフィルム</a>
+        </div>
+        <div class="footer-col">
+          <h4>回路・応用</h4>
+          <a href="../05_circuits/snubber.html">スナバコンデンサ</a>
+          <a href="../06_applications/ev_inverter.html">EV・HV向け</a>
+        </div>
+        <div class="footer-col">
+          <h4>ツール</h4>
+          <a href="../09_selection/guide.html">選定ガイド</a>
+          <a href="../10_reference/glossary.html">用語集</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 フィルムコンデンサ大図鑑</span>
+        <span>技術情報は各種公開資料・規格文書を参考に作成。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+</body>
+</html>

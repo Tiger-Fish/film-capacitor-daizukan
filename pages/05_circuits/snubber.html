@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="スナバ回路の設計を解説。RCスナバ・RCDスナバのサージ電圧抑制原理、コンデンサ容量・抵抗値の計算式、フィルムコンデンサ選定のポイント。">
+  <title>スナバ回路 | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expand="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item active" href="snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">回路特性</a><span class="sep">/</span>
+        <span class="current">スナバ回路</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">⚡ 回路特性 05-5</div>
+        <h1>スナバ回路<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Snubber Circuit</small></h1>
+        <p class="hero-desc">スイッチング素子のオフ時に発生するサージ電圧を吸収・抑制するスナバ回路。RC スナバ・RCD スナバの設計計算式と、フィルムコンデンサの低 ESL・高 dV/dt 耐量が果たす役割を解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">スナバ</span><span class="tag">サージ電圧</span><span class="tag">RCスナバ</span>
+          <span class="tag">RCDスナバ</span><span class="tag">dV/dt</span><span class="tag">IGBT</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="why-snubber">スナバが必要な理由</h2>
+        <p>
+          スイッチング素子（IGBT・MOSFET・ダイオード）がターンオフするとき、
+          配線インダクタンス L<sub>s</sub> に蓄積したエネルギーが
+          <strong>V<sub>surge</sub> = L<sub>s</sub> × (dI/dt)</strong>
+          のサージ電圧を発生させます。
+          このサージが素子の耐圧を超えると素子破壊につながります。
+          スナバ回路はこのサージエネルギーを吸収・消費します。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">サージ電圧の推算</div>
+          <div class="formula-content">V<sub>surge</sub> = L<sub>s</sub> × (ΔI / Δt)</div>
+          <div class="formula-note">
+            例：L<sub>s</sub> = 50 nH、ΔI = 100 A、Δt = 100 ns（SiC-FET 相当）の場合<br>
+            V<sub>surge</sub> = 50×10⁻⁹ × 100/100×10⁻⁹ = <strong>50 V</strong><br>
+            DC バス 800 V の回路では合計 850 V → 素子耐圧（例: 1200 V）を考慮して設計
+          </div>
+        </div>
+
+        <!-- SVG: RCスナバ回路図 -->
+        <figure style="text-align:center;margin:32px 0;">
+          <svg width="560" height="200" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#f8f9fa;border-radius:8px;">
+            <text x="280" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a2744">RC スナバ回路（スイッチ並列型）</text>
+            <!-- スイッチ（IGBT） -->
+            <rect x="230" y="60" width="100" height="80" rx="6" fill="#dce8f5" stroke="#4a6fa5" stroke-width="2"/>
+            <text x="280" y="97" text-anchor="middle" font-size="12" fill="#4a6fa5" font-weight="bold">SW</text>
+            <text x="280" y="112" text-anchor="middle" font-size="10" fill="#888">(IGBT/MOSFET)</text>
+            <!-- 上バス -->
+            <line x1="60" y1="60" x2="230" y2="60" stroke="#c0392b" stroke-width="2"/>
+            <line x1="330" y1="60" x2="500" y2="60" stroke="#c0392b" stroke-width="2"/>
+            <!-- 下バス -->
+            <line x1="60" y1="140" x2="230" y2="140" stroke="#4a6fa5" stroke-width="2"/>
+            <line x1="330" y1="140" x2="500" y2="140" stroke="#4a6fa5" stroke-width="2"/>
+            <!-- Ls（配線インダクタンス） -->
+            <path d="M80,60 q6,-12 12,0 q6,-12 12,0 q6,-12 12,0" fill="none" stroke="#9b59b6" stroke-width="2"/>
+            <text x="104" y="48" text-anchor="middle" font-size="10" fill="#9b59b6">Ls</text>
+            <!-- RC スナバ（右側並列） -->
+            <line x1="420" y1="60" x2="420" y2="88" stroke="#333" stroke-width="1.5"/>
+            <!-- R -->
+            <rect x="405" y="88" width="30" height="22" rx="3" fill="#fde8cc" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="420" y="103" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">Rs</text>
+            <!-- C -->
+            <line x1="420" y1="110" x2="420" y2="124" stroke="#333" stroke-width="1.5"/>
+            <line x1="406" y1="124" x2="434" y2="124" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="406" y1="130" x2="434" y2="130" stroke="#4a6fa5" stroke-width="2.5"/>
+            <line x1="420" y1="130" x2="420" y2="140" stroke="#333" stroke-width="1.5"/>
+            <text x="445" y="130" font-size="11" fill="#4a6fa5" font-weight="bold">Cs</text>
+            <!-- ラベル -->
+            <text x="60" y="55" font-size="10" fill="#c0392b">V+</text>
+            <text x="60" y="155" font-size="10" fill="#4a6fa5">V−</text>
+            <!-- 矢印でスナバを示す -->
+            <text x="420" y="175" text-anchor="middle" font-size="10" fill="#e67e22">RCスナバ</text>
+          </svg>
+          <figcaption style="font-size:0.85em;color:#666;margin-top:8px;">RC スナバをスイッチング素子に並列接続する基本構成</figcaption>
+        </figure>
+
+        <h2 id="rc-snubber">RC スナバの設計</h2>
+        <p>
+          RC スナバは抵抗 R<sub>s</sub> とコンデンサ C<sub>s</sub> を直列にしてスイッチに並列接続します。
+          ターンオフ時のサージエネルギーを C<sub>s</sub> に吸収し、R<sub>s</sub> で消費します。
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">RC スナバの設計式</div>
+          <div class="formula-content">C<sub>s</sub> = L<sub>s</sub> × I<sub>off</sub>² / (V<sub>surge,allow</sub>² − V<sub>DC</sub>²)</div>
+          <div class="formula-note">
+            L<sub>s</sub>: 配線インダクタンス、I<sub>off</sub>: ターンオフ電流<br>
+            V<sub>surge,allow</sub>: 許容サージ電圧、V<sub>DC</sub>: DC バス電圧<br>
+            R<sub>s</sub> の目安: R<sub>s</sub> ≈ √(L<sub>s</sub>/C<sub>s</sub>)（臨界減衰条件）<br>
+            損失 P<sub>snubber</sub> = C<sub>s</sub> × V<sub>DC</sub>² × f<sub>sw</sub>
+          </div>
+        </div>
+
+        <h2 id="rcd-snubber">RCD スナバ</h2>
+        <p>
+          RCD（抵抗+コンデンサ+ダイオード）スナバはターンオフ時にダイオードで
+          コンデンサに電荷を充電し、次のターンオン時に抵抗でエネルギーを消費します。
+          RC スナバより損失を低減できますが回路が複雑になります。
+        </p>
+        <table>
+          <thead>
+            <tr><th>スナバ種類</th><th>回路複雑さ</th><th>損失</th><th>適用スイッチング速度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RC スナバ</td><td>低</td><td>中〜高</td><td>低〜中速（IGBT）</td></tr>
+            <tr><td>RCD スナバ</td><td>中</td><td>低〜中</td><td>中速</td></tr>
+            <tr><td>能動スナバ</td><td>高</td><td>極低（エネルギー回収）</td><td>高速（SiC/GaN）</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="capacitor-requirements">スナバ用コンデンサの要件</h2>
+        <p>スナバコンデンサには以下の特性が必要です：</p>
+        <ul>
+          <li><strong>低 ESL</strong> — 高速 dI/dt に追従できる低インダクタンス</li>
+          <li><strong>高 dV/dt 耐量</strong> — サージ電圧の急峻な変化（数十〜数百 V/ns）に耐える</li>
+          <li><strong>低 ESR</strong> — スナバ抵抗値との整合（過大 ESR は設計を崩す）</li>
+          <li><strong>自己回復性</strong> — サージによる局所破壊後も機能継続（MKP が優秀）</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <div class="callout-title">SiC/GaN 対応スナバの注意点</div>
+          <p>
+            SiC-MOSFET は dV/dt が 50〜100 V/ns に達し、
+            従来の巻回型フィルムコンデンサ（ESL 20〜50 nH）では
+            追従できない場合があります。
+            SiC/GaN 対応スナバには ESL ≤ 5 nH の積層型フィルムコンデンサや
+            低インダクタンス専用品を選択してください。
+          </p>
+        </div>
+
+        <h2 id="design-example">設計例</h2>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DC バス電圧 V<sub>DC</sub></td><td>600 V</td></tr>
+            <tr><td>ターンオフ電流 I<sub>off</sub></td><td>50 A</td></tr>
+            <tr><td>配線インダクタンス L<sub>s</sub></td><td>30 nH</td></tr>
+            <tr><td>許容サージ電圧 V<sub>surge</sub></td><td>800 V（素子耐圧 1200 V × 0.8 デレーティング）</td></tr>
+            <tr><td>算出 C<sub>s</sub></td><td>30×10⁻⁹ × 50² / (800²−600²) ≈ <strong>10.7 nF → 10 nF 選定</strong></td></tr>
+            <tr><td>算出 R<sub>s</sub></td><td>√(30×10⁻⁹/10×10⁻⁹) ≈ <strong>1.7 Ω → 1.8 Ω 選定</strong></td></tr>
+            <tr><td>スナバ損失（f=20 kHz）</td><td>10×10⁻⁹ × 600² × 20×10³ ≈ <strong>72 mW</strong></td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="resonance.html" class="prev">← 共振特性</a>
+        <a href="coupling.html" class="next">結合・バイパス →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="特殊型フィルムコンデンサを詳解。高周波・高温・超低tanδ・パルス専用・超高精度型など特殊用途向け品種の特性と代表製品。">
+  <title>特殊型フィルムコンデンサ | フィルムコンデンサ大図鑑</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--color-accent);z-index:9999;width:0%;transition:width 0.1s linear;"></div>
+  <header class="site-header">
+    <a href="../../index.html" class="logo"><div class="logo-icon">FC</div><div class="logo-text"><span class="logo-main">フィルムコンデンサ大図鑑</span><span class="logo-sub">Film Capacitor Encyclopedia</span></div></a>
+    <div class="header-search" role="search"><span class="search-icon">🔍</span><input type="search" id="header-search-input" placeholder="キーワードを検索…" autocomplete="off"><div id="header-search-results" role="listbox"></div></div>
+    <div class="header-actions"><a href="../09_selection/guide.html" class="btn-header">選定ガイド</a><a href="../10_reference/glossary.html" class="btn-header">用語集</a><button class="hamburger" id="hamburger" aria-label="メニュー" aria-expanded="false">☰</button></div>
+  </header>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:850;"></div>
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="../../index.html" class="sidebar-item">🏠 ホーム</a>
+      <div class="sidebar-section-title">種類・回路</div>
+      <div class="sidebar-category"><span class="cat-icon">📦</span>04 コンデンサの種類</div>
+      <a class="sidebar-item" href="overview.html"><span class="item-num">04-1</span>種類概要</a>
+      <a class="sidebar-item" href="wound_type.html"><span class="item-num">04-2</span>巻回型</a>
+      <a class="sidebar-item" href="stacked_type.html"><span class="item-num">04-3</span>積層型</a>
+      <a class="sidebar-item" href="smd_type.html"><span class="item-num">04-4</span>SMD型</a>
+      <a class="sidebar-item" href="power_type.html"><span class="item-num">04-5</span>電力用</a>
+      <a class="sidebar-item" href="safety_type.html"><span class="item-num">04-6</span>安全規格型（X/Y）</a>
+      <a class="sidebar-item active" href="special_type.html"><span class="item-num">04-7</span>特殊型</a>
+      <div class="sidebar-category"><span class="cat-icon">⚡</span>05 回路特性</div>
+      <a class="sidebar-item" href="../05_circuits/overview.html"><span class="item-num">05-1</span>回路特性概要</a>
+      <a class="sidebar-item" href="../05_circuits/equivalent_circuit.html"><span class="item-num">05-2</span>等価回路</a>
+      <a class="sidebar-item" href="../05_circuits/filter.html"><span class="item-num">05-3</span>EMIフィルタ</a>
+      <a class="sidebar-item" href="../05_circuits/resonance.html"><span class="item-num">05-4</span>共振特性</a>
+      <a class="sidebar-item" href="../05_circuits/snubber.html"><span class="item-num">05-5</span>スナバ回路</a>
+      <a class="sidebar-item" href="../05_circuits/coupling.html"><span class="item-num">05-6</span>結合・バイパス</a>
+      <a class="sidebar-item" href="../05_circuits/power_factor.html"><span class="item-num">05-7</span>力率改善</a>
+      <div class="sidebar-section-title">ツール・参考</div>
+      <a class="sidebar-item" href="../10_reference/glossary.html"><span class="item-num">10-1</span>用語集</a>
+    </nav>
+  </aside>
+
+  <div class="layout">
+    <main class="main-content">
+      <nav class="breadcrumb">
+        <a href="../../index.html">ホーム</a><span class="sep">/</span>
+        <a href="overview.html">コンデンサの種類</a><span class="sep">/</span>
+        <span class="current">特殊型</span>
+      </nav>
+
+      <div class="page-hero">
+        <div class="category-badge">📦 コンデンサの種類 04-7</div>
+        <h1>特殊型フィルムコンデンサ<br><small style="font-size:0.5em;font-weight:400;opacity:0.7;">Special Purpose Types</small></h1>
+        <p class="hero-desc">高周波・高温・超低損失・パルス専用・超高精度など、汎用品では対応できない特殊用途向けフィルムコンデンサ。航空宇宙・医療・研究機器・レーザー電源での採用事例も含め解説します。</p>
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">高周波</span><span class="tag">高温動作</span><span class="tag">低ESL</span>
+          <span class="tag">パルス放電</span><span class="tag">超高精度</span><span class="tag">航空宇宙</span>
+        </div>
+      </div>
+
+      <div id="toc-auto"></div>
+
+      <article class="content-body">
+
+        <h2 id="rf-type">高周波型（RF コンデンサ）</h2>
+        <p>
+          数十 MHz〜数 GHz 帯の RF 回路に使用されるフィルムコンデンサは、
+          超低 ESL（&lt;1 nH）と低 ESR が必要です。
+          専用構造として <strong>リードレス積層チップ</strong> や
+          <strong>同軸端子型</strong>（外部端子が同軸構造で高周波インピーダンスを最小化）が採用されます。
+        </p>
+        <table>
+          <thead>
+            <tr><th>パラメータ</th><th>汎用 SMD 品</th><th>RF 専用品</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ESL</td><td>1〜10 nH</td><td>0.1〜1 nH</td></tr>
+            <tr><td>SRF</td><td>5〜50 MHz</td><td>100 MHz〜数 GHz</td></tr>
+            <tr><td>Q 値（10 MHz）</td><td>100〜500</td><td>1000〜5000</td></tr>
+            <tr><td>容量精度</td><td>±5〜10%</td><td>±0.5〜2%</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="high-temp">高温対応型</h2>
+        <p>
+          エンジンルーム近傍・工業炉制御・地下油井探査など
+          125°C を超える環境では特殊誘電体が必要です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>誘電体</th><th>最高使用温度</th><th>容量変化率（−55〜最高温）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PPS（ポリフェニレンサルファイド）</td><td>150°C</td><td>≤ ±3%</td></tr>
+            <tr><td>PEN（ポリエチレンナフタレート）</td><td>150°C</td><td>≤ ±5%</td></tr>
+            <tr><td>PI（ポリイミド）</td><td>200°C</td><td>≤ ±5%</td></tr>
+            <tr><td>PTFE（テフロン）</td><td>200°C</td><td>≤ ±2%</td></tr>
+            <tr><td>特殊セラミック複合</td><td>250°C+</td><td>≤ ±5%</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-info">
+          <div class="callout-title">PTFE フィルムコンデンサ</div>
+          <p>
+            ポリテトラフルオロエチレン（PTFE / テフロン）を誘電体とするコンデンサは
+            tanδ が極めて低く（10 kHz で &lt;0.0002）、最高 200°C で動作可能です。
+            ただし PTFE フィルムの加工難度と高コストのため、マイクロ波回路・精密計測・
+            航空宇宙など特殊用途に限定されます。
+          </p>
+        </div>
+
+        <h2 id="pulse-type">パルス放電専用型</h2>
+        <p>
+          レーザー電源・電磁パルス（EMP）装置・パルスパワー研究など、
+          短時間に大電荷を放出する用途では通常の連続電流耐量では不十分です。
+          パルス専用品は以下を最適化しています：
+        </p>
+        <ul>
+          <li><strong>低 ESL</strong> — 放電ピーク電流 = V<sub>charge</sub> / √(ESL/C) を最大化</li>
+          <li><strong>低 ESR</strong> — パルス損失最小化・温度上昇抑制</li>
+          <li><strong>高 dV/dt 耐量</strong> — 急峻な電圧立ち上がり/立ち下がりに対する絶縁耐性</li>
+          <li><strong>金属箔（Foil）電極</strong> — 大電流時の電極消失を防ぐためメタライズドより箔電極が有利</li>
+        </ul>
+
+        <h2 id="precision-type">超高精度型</h2>
+        <p>
+          計測機器・基準電圧源・精密フィルタでは容量精度 ±0.1% 以下、
+          温度係数 ±10 ppm/°C 以下の超高精度品が必要です。
+        </p>
+        <table>
+          <thead>
+            <tr><th>グレード</th><th>容量精度</th><th>温度係数</th><th>誘電体</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>汎用</td><td>±5〜10%</td><td>±200〜400 ppm/°C</td><td>PET / PP</td></tr>
+            <tr><td>精密</td><td>±1〜2%</td><td>±100 ppm/°C</td><td>PP</td></tr>
+            <tr><td>高精度</td><td>±0.5%</td><td>±50 ppm/°C</td><td>PP（選別品）</td></tr>
+            <tr><td>超高精度</td><td>±0.1%</td><td>±10〜20 ppm/°C</td><td>PP / PTFE</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="aerospace">航空宇宙・防衛用途</h2>
+        <p>
+          MIL-PRF-19978（米軍規格）や ESCC（欧州宇宙）規格に適合するフィルムコンデンサは、
+          宇宙放射線耐性・振動耐性（20 g 以上）・広温度範囲（−65〜+175°C）を満足します。
+          ScreeningレベルはS（スペース）/ B（軍用）/ M（工業）に分類されます。
+        </p>
+
+        <h2 id="medical">医療機器用途</h2>
+        <p>
+          植込み型医療機器（ペースメーカー・ICD）の除細動パルス回路では、
+          体内埋め込みのため超小型・超高信頼性・生体適合性が必要です。
+          特殊 PP フィルムコンデンサが採用され、
+          10 年以上の体内動作寿命が保証されます。
+        </p>
+
+        <h2 id="summary-comparison">特殊型比較まとめ</h2>
+        <table>
+          <thead>
+            <tr><th>特殊型カテゴリ</th><th>重視特性</th><th>代表誘電体</th><th>代表メーカー</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>RF・高周波</td><td>低ESL・高Q</td><td>PP / PTFE</td><td>Vishay, AVX, Murata</td></tr>
+            <tr><td>高温動作</td><td>高 Tg・安定容量</td><td>PPS / PI / PTFE</td><td>Panasonic, KEMET</td></tr>
+            <tr><td>パルス放電</td><td>低ESL・高dV/dt</td><td>PP 箔型</td><td>Cornell Dubilier, Aerovox</td></tr>
+            <tr><td>超高精度</td><td>±0.1%・低TCF</td><td>PP / PTFE</td><td>Vishay Roederstein, WIMA</td></tr>
+            <tr><td>航空宇宙</td><td>MIL 規格・放射線</td><td>PP / PTFE</td><td>Vishay, API Technologies</td></tr>
+          </tbody>
+        </table>
+
+      </article>
+
+      <nav class="page-nav">
+        <a href="safety_type.html" class="prev">← 安全規格型（X/Y）</a>
+        <a href="../05_circuits/overview.html" class="next">回路特性へ →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">フィルムコンデンサ大図鑑</div>
+      <p class="footer-copy">© 2024 Film Capacitor Encyclopedia. Educational use only.</p>
+    </div>
+  </footer>
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof buildBreadcrumb === 'function') buildBreadcrumb();
+      if (typeof buildTOC === 'function') buildTOC();
+      if (typeof initScrollSpy === 'function') initScrollSpy();
+      if (typeof initHamburger === 'function') initHamburger();
+      if (typeof initScrollHeader === 'function') initScrollHeader();
+      if (typeof initProgressBar === 'function') initProgressBar();
+      if (typeof FilmCapacitorSearch === 'function') new FilmCapacitorSearch('header-search-input', 'header-search-results');
+    });
+  </script>
+</body>
+</html>
