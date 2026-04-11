@@ -592,18 +592,36 @@ class FilmCapacitorSearch {
     const headerInput = document.getElementById('header-search-input');
     if (headerInput && !headerInput._filmCapSearchBound) {
       headerInput._filmCapSearchBound = true;
-      this._setupInput(headerInput, document.getElementById('header-search-results'));
+      this._setupInput(headerInput, document.getElementById('header-search-results'), false);
     }
 
     const heroInput = document.getElementById('hero-search-input');
     if (heroInput && !heroInput._filmCapSearchBound) {
       heroInput._filmCapSearchBound = true;
-      this._setupInput(heroInput, document.getElementById('hero-search-results'));
+      this._setupInput(heroInput, document.getElementById('hero-search-results'), true);
     }
   }
 
-  _setupInput(input, resultsEl) {
+  // ヒーロー検索結果をfixed配置で位置合わせする
+  _positionHeroResults(input, resultsEl) {
+    const rect = input.getBoundingClientRect();
+    const dropW = Math.min(720, window.innerWidth * 0.92);
+    const left = rect.left + rect.width / 2 - dropW / 2;
+    const clampedLeft = Math.max(8, Math.min(left, window.innerWidth - dropW - 8));
+    resultsEl.style.position = 'fixed';
+    resultsEl.style.top = (rect.bottom + 8) + 'px';
+    resultsEl.style.left = clampedLeft + 'px';
+    resultsEl.style.width = dropW + 'px';
+    resultsEl.style.maxHeight = (window.innerHeight - rect.bottom - 24) + 'px';
+  }
+
+  _setupInput(input, resultsEl, isHero) {
     if (!resultsEl) return;
+
+    if (isHero) {
+      resultsEl.style.position = 'fixed';
+      resultsEl.style.zIndex = '9999';
+    }
 
     let debounceTimer;
 
@@ -611,15 +629,29 @@ class FilmCapacitorSearch {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
         const results = this.search(input.value);
+        if (isHero) this._positionHeroResults(input, resultsEl);
         this._renderResults(results, resultsEl, input.value);
       }, 200);
     });
 
     input.addEventListener('focus', () => {
       if (input.value.trim().length >= this.minQueryLen) {
+        if (isHero) this._positionHeroResults(input, resultsEl);
         resultsEl.classList.add('visible');
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (isHero && resultsEl.classList.contains('visible')) {
+        this._positionHeroResults(input, resultsEl);
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (isHero && resultsEl.classList.contains('visible')) {
+        this._positionHeroResults(input, resultsEl);
+      }
+    }, { passive: true });
 
     document.addEventListener('click', e => {
       if (!input.contains(e.target) && !resultsEl.contains(e.target)) {

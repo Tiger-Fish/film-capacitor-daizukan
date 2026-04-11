@@ -850,16 +850,14 @@ pre code {
   max-width: 520px;
 }
 
-/* ヒーロー検索結果：入力欄より広く展開 */
+/* ヒーロー検索結果：JSでposition:fixedに切替・座標計算するため
+   ここではデザインのみ定義 */
 #hero-search-results {
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  width: min(720px, 92vw);
-  background: #ffffff;
-  border: none;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  background: var(--bg-card);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28);
   border-radius: 12px;
+  border: 1px solid var(--border-light);
+  overflow-y: auto;
 }
 
 .search-result-item {
